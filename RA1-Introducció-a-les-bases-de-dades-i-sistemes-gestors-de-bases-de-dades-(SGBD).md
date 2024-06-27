@@ -55,6 +55,21 @@ Definim **què** volem guardar en el nivell lògic i el SGBD ens ajuda a definir
 > Redundància: 1. Abundància excessiva.
 >              2. _INFORMÀTICA_ Duplicació voluntària, per raons de seguretat, de les informacions d’un fitxer o d’una base de dades.
 
-+ Vetllar per la integritat de les dades  
++ Vetllar per la integritat de les dades 
+
+Podem definir regles semàntiques sobre determinades dades, el SGBD exigeix en tot moment el compliment d’aquestes per mantenir la integritat de dades. 
+
 + Accés concurrent
+
+Implementa diferents mecanismes per facilitar l’accés concurrent a les dades (múltiples usuaris treballant sobre la mateixa BD).
+
+> Concurrència: 3. Coincidència en el temps. 
+>               4. Rivalitat d’interessos entre persones que pretenen una mateixa cosa; competència.
+
 + Seguretat
+
+Proporciona mecanismes per la definició d’usuaris i permisos sobre la base de dades.
+Proporciona mecanismes d'encriptació de les dades.
+L’encarregat de gestionar aquests permisos és un usuari especial anomenat Administrador de la base de dades.
+
+
