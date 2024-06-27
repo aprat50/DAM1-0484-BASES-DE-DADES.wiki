@@ -54,8 +54,8 @@ L'arquitectura ANSI-SPARC és un model conceptual utilitzat per la majoria de si
 
 Esquema ANSI-SPARC:
 
-
-de Vries, Arjen. (1999). Content And Multimedia Database Management Systems
+![ANSI-SPARC Architecture](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA1%20Intro%20bases%20de%20dades%20i%20SGBD/Recursos/The-three-schema-or-ANSI-SPARC-architecture.png)
+<sub>de Vries, Arjen. (1999). Content And Multimedia Database Management Systems</sub>
   
 ## AVANTATGES D'UN SGBD
 
