@@ -97,7 +97,7 @@ Esquema ANSI-SPARC:
   Proporciona mecanismes d'encriptació de les dades.
   L’encarregat de gestionar aquests permisos és un usuari especial anomenat Administrador de la base de dades.
 
-## PROPIETATS ACID D'UN SGBD
+## PROPIETATS ACID
 
   És desitjable que les bases de dades compleixin des del punt de vista del treball amb transaccions les 4 característiques que recull l'acrònim ACID (de l'anglès Atomicity, Consistency, Isolation, Durability), en català Atomicitat, Consistència, Aïllament i Durabilitat.
 
