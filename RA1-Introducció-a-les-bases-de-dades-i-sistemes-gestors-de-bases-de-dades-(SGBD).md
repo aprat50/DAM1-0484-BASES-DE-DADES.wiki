@@ -54,7 +54,7 @@ L'arquitectura ANSI-SPARC és un model conceptual utilitzat per la majoria de si
 
 Esquema ANSI-SPARC:
 
-![ANSI-SPARC Architecture](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA1%20Intro%20bases%20de%20dades%20i%20SGBD/Recursos/The-three-schema-or-ANSI-SPARC-architecture.png)
+![ANSI-SPARC Architecture](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA1%20Intro%20bases%20de%20dades%20i%20SGBD/Recursos/The-three-schema-or-ANSI-SPARC-architecture.png)  
 <sub>de Vries, Arjen. (1999). Content And Multimedia Database Management Systems</sub>
   
 ## AVANTATGES D'UN SGBD
@@ -98,5 +98,17 @@ Esquema ANSI-SPARC:
   Proporciona mecanismes per la definició d’usuaris i permisos sobre la base de dades.
   Proporciona mecanismes d'encriptació de les dades.
   L’encarregat de gestionar aquests permisos és un usuari especial anomenat Administrador de la base de dades.
+
+## PROPIETATS ACID D'UN SGBD
+
+  És desitjable que les bases de dades compleixin des del punt de vista del treball amb transaccions les 4 característiques que recull l'acrònim ACID (de l'anglès Atomicity, Consistency, Isolation, Durability), en català Atomicitat, Consistència, Aïllament i Durabilitat.
+
+> Definició de transacció:  
+> Una transacció de bases de dades consisteix en una sèrie d'una o més operacions executades com una única unitat atòmica de treball.
+
+  + Atomicitat: És l'habilitat d'un SGBD de garantir que, o són executades totes les tasques que intervenen en una transacció, o bé no se n'executa cap.  
+  + Consistència: La consistència es refereix al fet que la base de dades ha d'estar en un estat quan acaba una transacció que ha de ser coherent amb l'estat que tenia en començar la transacció.  
+  + Aïllament: L'aïllament es refereix a l'habilitat de les aplicacions de fer que les operacions en una transacció estiguin aïllades de totes les altres operacions.  
+  + Durabilitat: La durabilitat es refereix a la garantia que un cop un usuari ha estat notificat de l'èxit d'una transacció, aquesta persistirà, no pot ser desfeta.  
 
 
