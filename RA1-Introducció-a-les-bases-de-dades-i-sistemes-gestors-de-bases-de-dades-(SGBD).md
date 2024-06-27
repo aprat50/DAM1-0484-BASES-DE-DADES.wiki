@@ -39,9 +39,22 @@ Per poder treballar amb la informació continguda en una base de  dades (crear l
 ## AVANTATGES D'UN SGBD
 
 + Realitzar consultes no predefinides i complexes
-+ La independència física de les dades
-+ La independència lògica de les dades  
+
+Proporcionen mecanismes per manipular dades (alta,  baixa, modificació i consulta) i definir-ne de noves.
+
++ La independència física i lògica de les dades
+
+Els canvis dins d'un nivell no tenen efectes sobre un altre nivell.
+**Independència física de dades**: Un canvi sobre l’esquema físic no afecta els esquemes lògic ni extern.
+**Independència lògica de dades**: Un canvi sobre l’esquema lògic no afecta els esquemes físic ni extern.
+
 + Minimitzar la redundància de dades  
+
+Definim **què** volem guardar en el nivell lògic i el SGBD ens ajuda a definir com s’acaba guardant en el nivell físic. Tant la forma d’enregistrar les dades com el manteniment de les relacions entre aquestes, sovint van orientades a minimitzar la redundància (característica no desitjable).
+
+> Redundància: 1. Abundància excessiva.
+>              2. _INFORMÀTICA_ Duplicació voluntària, per raons de seguretat, de les informacions d’un fitxer o d’una base de dades.
+
 + Vetllar per la integritat de les dades  
 + Accés concurrent
 + Seguretat
