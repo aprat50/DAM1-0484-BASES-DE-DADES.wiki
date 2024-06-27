@@ -40,22 +40,23 @@ Per poder treballar amb la informació continguda en una base de  dades (crear l
 
 + Realitzar consultes no predefinides i complexes
 
-Proporcionen mecanismes per manipular dades (alta, baixa, modificació i consulta) i definir-ne de noves.
+  Proporcionen mecanismes per manipular dades (alta, baixa, modificació i consulta) i definir-ne de noves.
 
 + La independència física i lògica de les dades
 
-Els canvis dins d'un nivell no tenen efectes sobre un altre nivell.
+  Els canvis dins d'un nivell no tenen efectes sobre un altre nivell.
 
-     + **Independència física de dades**: Un canvi sobre l’esquema físic no afecta els esquemes lògic ni extern.
-     + **Independència lògica de dades**: Un canvi sobre l’esquema lògic no afecta els esquemes físic ni extern.
+  * **Independència física de dades**: Un canvi sobre l’esquema físic no afecta els esquemes lògic ni extern.
+  * **Independència lògica de dades**: Un canvi sobre l’esquema lògic no afecta els esquemes físic ni extern.
 
 + Minimitzar la redundància de dades  
 
-Definim **què** volem guardar en el nivell lògic i el SGBD ens ajuda a definir **com** s’acaba guardant en el nivell físic. Tant la forma d’enregistrar les dades com el manteniment de les relacions entre aquestes, sovint van orientades a minimitzar la redundància (característica no desitjable).
+  Definim **què** volem guardar en el nivell lògic i el SGBD ens ajuda a definir **com** s’acaba guardant en el nivell físic. Tant la forma d’enregistrar les dades com el manteniment de les relacions entre aquestes, sovint van orientades a minimitzar la redundància (característica no desitjable).
 
-> Definició de redundància: 
->              1. Abundància excessiva.
->              2. _INFORMÀTICA_ Duplicació voluntària, per raons de seguretat, de les informacions d’un fitxer o d’una base de dades.
+  > Definició de redundància:    
+  > 1. Abundància excessiva.  
+  > 2. _INFORMÀTICA_ Duplicació voluntària, per raons de seguretat, de les informacions d’un fitxer o d’una base de dades.
+ 
 
 + Vetllar per la integritat de les dades 
 
@@ -64,16 +65,16 @@ Definim **què** volem guardar en el nivell lògic i el SGBD ens ajuda a definir
 
 + Accés concurrent
 
-Implementa diferents mecanismes per facilitar l’accés concurrent a les dades (múltiples usuaris treballant sobre la mateixa base de dades).
+  Implementa diferents mecanismes per facilitar l’accés concurrent a les dades (múltiples usuaris treballant sobre la mateixa base de dades).
 
-> Definició de concurrència: 
->               3. Coincidència en el temps. 
->               4. Rivalitat d’interessos entre persones que pretenen una mateixa cosa; competència.
+  > Definició de concurrència:  
+  >   3. Coincidència en el temps.  
+  >   4. Rivalitat d’interessos entre persones que pretenen una mateixa cosa; competència.
 
 + Seguretat
 
-Proporciona mecanismes per la definició d’usuaris i permisos sobre la base de dades.
-Proporciona mecanismes d'encriptació de les dades.
-L’encarregat de gestionar aquests permisos és un usuari especial anomenat Administrador de la base de dades.
+  Proporciona mecanismes per la definició d’usuaris i permisos sobre la base de dades.
+  Proporciona mecanismes d'encriptació de les dades.
+  L’encarregat de gestionar aquests permisos és un usuari especial anomenat Administrador de la base de dades.
 
 
