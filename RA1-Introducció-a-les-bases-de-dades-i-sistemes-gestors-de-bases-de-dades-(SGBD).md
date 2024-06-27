@@ -68,6 +68,7 @@ Per poder treballar amb la informació continguda en una base de  dades (crear l
   Implementa diferents mecanismes per facilitar l’accés concurrent a les dades (múltiples usuaris treballant sobre la mateixa base de dades).
 
   > Definició de concurrència:  
+  >  
   >   3. Coincidència en el temps.  
   >   4. Rivalitat d’interessos entre persones que pretenen una mateixa cosa; competència.
 
