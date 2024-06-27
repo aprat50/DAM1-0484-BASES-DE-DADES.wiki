@@ -36,6 +36,26 @@ Per poder treballar amb la informació continguda en una base de  dades (crear l
 + Proporcionar una forma d'emmagatzemar i recuperar la  informació d'una base de dades de manera pràctica i eficient.
 + Oferir als usuaris una visió abstracta de les dades. El sistema oculta certs detalls en la forma en què s'emmagatzemen i es mantenen les dades.
 
+## ARQUITECTURA ANSI-SPARC
+
+L'arquitectura ANSI-SPARC és un model conceptual utilitzat per la majoria de sistemes gestors de bases de dades comercials, que estableix una divisió en tres nivells (o capes) per a l'estructura d'una base de dades. Aquests nivells són: 
+
++ Nivell extern o Vista d'usuari.
+
+  Aquest nivell es refereix a les vistes que tenen els usuaris de la base de dades. Una vista d'usuari descriu una part de la base de dades que és rellevant per un usuari en particular.
+
++ Nivell conceptual.
+
+  Representa l'estructura lògica de la base de dades. És una forma de descriure les dades que s'emmagatzemen dins de la base de dades i com aquestes es relacionen entre si.
+
++ Nivell intern o físic.
+
+  El nivell intern representa la forma en què la base de dades es representa físicament en el sistema d'emmagatzematge informàtic, és a dir, en un suport físic.
+
+Esquema ANSI-SPARC:
+
+
+  
 ## AVANTATGES D'UN SGBD
 
 + Realitzar consultes no predefinides i complexes
