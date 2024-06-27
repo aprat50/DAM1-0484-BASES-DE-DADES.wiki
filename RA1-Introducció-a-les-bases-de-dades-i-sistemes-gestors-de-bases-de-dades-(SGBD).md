@@ -21,7 +21,7 @@ Exemples d'aplicacions que utilitzen bases de dades pel seu funcionament:
 
 ## ELEMENTS QUE CARACTERITZEN LES INFORMACIONS
 
-1. **Les entitats** són els objectes del món real que conceptualitzem.  Són identificables, és a dir, distingibles els uns dels altres. I ens  interessen algunes (com a mínim una) de les seves propietats.
+1. **Les entitats** són els objectes del món real que conceptualitzem. Són identificables, és a dir, distingibles els uns dels altres. I ens interessen algunes (com a mínim una) de les seves propietats.
 2. **Els atributs** són les propietats de les entitats que ens interessen.
 3. **Els valors** són els continguts concrets dels atributs, les  determinacions concretes que assoleixen.
 
@@ -33,37 +33,41 @@ Per poder treballar amb la informació continguda en una base de  dades (crear l
 
 ## OBJECTIUS D'UN SGBD
 
-+ Proporcionar una forma d'emmagatzemar i recuperar la  informació d'una Base de Dades de manera pràctica i  eficient.
-+ Oferir als usuaris una visió abstracta de les dades. El  sistema oculta certs detalls en la forma en què s'emmagatzemen i es mantenen les dades.
++ Proporcionar una forma d'emmagatzemar i recuperar la  informació d'una base de dades de manera pràctica i eficient.
++ Oferir als usuaris una visió abstracta de les dades. El sistema oculta certs detalls en la forma en què s'emmagatzemen i es mantenen les dades.
 
 ## AVANTATGES D'UN SGBD
 
 + Realitzar consultes no predefinides i complexes
 
-Proporcionen mecanismes per manipular dades (alta,  baixa, modificació i consulta) i definir-ne de noves.
+Proporcionen mecanismes per manipular dades (alta, baixa, modificació i consulta) i definir-ne de noves.
 
 + La independència física i lògica de les dades
 
 Els canvis dins d'un nivell no tenen efectes sobre un altre nivell.
-**Independència física de dades**: Un canvi sobre l’esquema físic no afecta els esquemes lògic ni extern.
-**Independència lògica de dades**: Un canvi sobre l’esquema lògic no afecta els esquemes físic ni extern.
+
+     + **Independència física de dades**: Un canvi sobre l’esquema físic no afecta els esquemes lògic ni extern.
+     + **Independència lògica de dades**: Un canvi sobre l’esquema lògic no afecta els esquemes físic ni extern.
 
 + Minimitzar la redundància de dades  
 
-Definim **què** volem guardar en el nivell lògic i el SGBD ens ajuda a definir com s’acaba guardant en el nivell físic. Tant la forma d’enregistrar les dades com el manteniment de les relacions entre aquestes, sovint van orientades a minimitzar la redundància (característica no desitjable).
+Definim **què** volem guardar en el nivell lògic i el SGBD ens ajuda a definir **com** s’acaba guardant en el nivell físic. Tant la forma d’enregistrar les dades com el manteniment de les relacions entre aquestes, sovint van orientades a minimitzar la redundància (característica no desitjable).
 
-> Redundància: 1. Abundància excessiva.
+> Definició de redundància: 
+>              1. Abundància excessiva.
 >              2. _INFORMÀTICA_ Duplicació voluntària, per raons de seguretat, de les informacions d’un fitxer o d’una base de dades.
 
 + Vetllar per la integritat de les dades 
 
-Podem definir regles semàntiques sobre determinades dades, el SGBD exigeix en tot moment el compliment d’aquestes per mantenir la integritat de dades. 
+  Podem definir regles semàntiques sobre determinades dades, el SGBD exigeix en tot moment el compliment d’aquestes per mantenir la integritat de 
+ les dades. 
 
 + Accés concurrent
 
-Implementa diferents mecanismes per facilitar l’accés concurrent a les dades (múltiples usuaris treballant sobre la mateixa BD).
+Implementa diferents mecanismes per facilitar l’accés concurrent a les dades (múltiples usuaris treballant sobre la mateixa base de dades).
 
-> Concurrència: 3. Coincidència en el temps. 
+> Definició de concurrència: 
+>               3. Coincidència en el temps. 
 >               4. Rivalitat d’interessos entre persones que pretenen una mateixa cosa; competència.
 
 + Seguretat
