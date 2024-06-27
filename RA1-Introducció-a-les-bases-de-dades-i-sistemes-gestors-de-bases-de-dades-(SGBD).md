@@ -36,4 +36,12 @@ Per poder treballar amb la informació continguda en una base de  dades (crear l
 + Proporcionar una forma d'emmagatzemar i recuperar la  informació d'una Base de Dades de manera pràctica i  eficient.
 + Oferir als usuaris una visió abstracta de les dades. El  sistema oculta certs detalls en la forma en què s'emmagatzemen i es mantenen les dades.
 
+## AVANTATGES D'UN SGBD
 
++ Realitzar consultes no predefinides i complexes
++ La independència física de les dades
++ La independència lògica de les dades  
++ Minimitzar la redundància de dades  
++ Vetllar per la integritat de les dades  
++ Accés concurrent
++ Seguretat
