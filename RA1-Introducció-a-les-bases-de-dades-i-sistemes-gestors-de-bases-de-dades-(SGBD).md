@@ -123,7 +123,16 @@ Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre difer
 
 ## COMPONENTS FUNCIONALS D'UN SGBD
 
+[Arquitectura d'un SGBD]
 
+1. Gestor d’emmagatzemament  
+
++ **Gestor d’autoritzacions i d’integritat**. Comprova que se satisfacin tant les restriccions d’integritat com les autoritzacions dels usuaris per accedir a les dades.  
++ **Gestor de transaccions**. Assegura que la BD es mantingui en un estat de consistència malgrat les fallades del sistema, i també que les transaccions concurrents no s’interfereixin entre elles.  
++ **Gestor d’arxius**. Gestiona la reserva d’espai d’emmagatzemament en disc i les estructures de dades utilitzades per representar la informació emmagatzemada en disc.
++ **Gestor de memòria intermèdia**. Transfereix les dades des del disc a la memòria principal, i decideix quines dades s’han de tractar en memòria cau. Permet al sistema tractar amb dades de grandària molt superior a la memòria principal. A part utilitza unes estructures de dades com arxius de dades, diccionari de dades i índexs.
+
+2. Processador de consultes
 
 ## HISTÒRIA DE LES BASES DE DADES
 
