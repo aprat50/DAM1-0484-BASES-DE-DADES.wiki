@@ -121,13 +121,32 @@ Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre difer
 
 +  Usuaris d'aplicacions. Són els usuaris que utilitzen les aplicacions desenvolupades pels programadors.
 
+## COMPONENTS FUNCIONALS D'UN SGBD
+
+
+
 ## HISTÒRIA DE LES BASES DE DADES
 
 En els següents enllaços podem visualitzar diferents vídeos sobre la història de les bases de dades, així com característiques de les bases de dades no SQL.
 
 [Database History](https://youtu.be/KG-mqHoXOXY?si=6QEO7DeqsMvwYVZV)
 
-[Database Paradigms](https://youtu.be/W2Z7fbCLSTw?si=Ajym0KHfu5x53znK)
+[7 Database Paradigms](https://youtu.be/W2Z7fbCLSTw?si=Ajym0KHfu5x53znK)
+
+## BIG DATA I BUSINESS INTELLIGENCE (BI)
+
+S’anomena **Big Data**, dades massives o macrodades, als conjunts d'informació el volum de les quals sobrepassa les capacitats de les eines convencionals de processament de dades.
+
+També es refereix a la recopilació de totes aquestes dades i la nostra capacitat d'utilitzar-les a favor nostre en una àmplia gamma 
+d'àrees, des dels negocis fins a la política.
+
+El **Business Intelligence**, BI o la intel·ligència de negocis combina anàlisis de negocis, mineria, visualització, eines i infraestructura de dades, a més de pràctiques recomanades per ajudar les empreses a prendre decisions basades en les dades. A la pràctica, implementar la intel·ligència de negocis moderna implica tenir una vista integral de totes les dades de l'organització. A més, consisteix a fer servir aquestes dades per impulsar el canvi, eliminar les ineficiències i adaptar-se ràpidament als canvis del mercat o la demanda.
+
+En els següents enllaços podem visualitzar diferents vídeos sobre Big Data i Business Intelligence (BI):
+
+-------------> POSAR ELS ENLLAÇOS
+
+
 
 
 
