@@ -138,8 +138,8 @@ Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre difer
 
 2. Processador de consultes
 
-+  **Intèrpret del llenguatge de definició de dades (DDL)**. Interpreta les instruccions del llengutage de definició de dades i registra les definicions al diccionari de dades.
-+  **Compilador del llenguatge de modificació de dades (DML)**. Tradueix les instruccions de llenguatge de modificació de dades en un llenguatge de consultes a un pla d'avaluació que consisteix en instruccions de baix nivell que entén el motor davaluació de consultes.
++ **Intèrpret del llenguatge de definició de dades (DDL)**. Interpreta les instruccions del llengutage de definició de dades i registra les definicions al diccionari de dades.
++ **Compilador del llenguatge de modificació de dades (DML)**. Tradueix les instruccions de llenguatge de modificació de dades en un llenguatge de consultes a un pla d'avaluació que consisteix en instruccions de baix nivell que entén el motor davaluació de consultes.  
 
   A part utilitza un **motor d'avaluació de consultes**, que executa les instruccions de baix nivell generades pel compilador del LMD.
 
