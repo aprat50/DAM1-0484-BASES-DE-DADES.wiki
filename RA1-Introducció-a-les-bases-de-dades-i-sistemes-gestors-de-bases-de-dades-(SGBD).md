@@ -121,3 +121,13 @@ Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre difer
 
 +  Usuaris d'aplicacions. Són els usuaris que utilitzen les aplicacions desenvolupades pels programadors.
 
+## HISTÒRIA DE LES BASES DE DADES
+
+En els següents enllaços podem visualitzar diferents vídeos sobre la història de les bases de dades, així com característiques de les bases de dades no SQL.
+
+[Database History](https://youtu.be/KG-mqHoXOXY?si=6QEO7DeqsMvwYVZV)
+
+[Database Paradigms](https://youtu.be/W2Z7fbCLSTw?si=Ajym0KHfu5x53znK)
+
+
+
