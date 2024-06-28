@@ -130,9 +130,16 @@ Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre difer
 + **Gestor d’autoritzacions i d’integritat**. Comprova que se satisfacin tant les restriccions d’integritat com les autoritzacions dels usuaris per accedir a les dades.  
 + **Gestor de transaccions**. Assegura que la BD es mantingui en un estat de consistència malgrat les fallades del sistema, i també que les transaccions concurrents no s’interfereixin entre elles.  
 + **Gestor d’arxius**. Gestiona la reserva d’espai d’emmagatzemament en disc i les estructures de dades utilitzades per representar la informació emmagatzemada en disc.
-+ **Gestor de memòria intermèdia**. Transfereix les dades des del disc a la memòria principal, i decideix quines dades s’han de tractar en memòria cau. Permet al sistema tractar amb dades de grandària molt superior a la memòria principal. A part utilitza unes estructures de dades com arxius de dades, diccionari de dades i índexs.
++ **Gestor de memòria intermèdia**. Transfereix les dades des del disc a la memòria principal, i decideix quines dades s’han de tractar en memòria cau. Permet al sistema tractar amb dades de grandària molt superior a la memòria principal. 
+
+  A part utilitza unes estructures de dades com arxius de dades, diccionari de dades i índexs.
 
 2. Processador de consultes
+
++  **Intèrpret del llenguatge de definició de dades (DDL)**. Interpreta les instruccions del llengutage de definició de dades i registra les definicions al diccionari de dades.
++  **Compilador del llenguatge de modificació de dades (DML)**. Tradueix les instruccions de llenguatge de modificació de dades en un llenguatge de consultes a un pla d'avaluació que consisteix en instruccions de baix nivell que entén el motor davaluació de consultes.
+
+  A part utilitza un **motor d'avaluació de consultes**, que executa les instruccions de baix nivell generades pel compilador del LMD.
 
 ## HISTÒRIA DE LES BASES DE DADES
 
