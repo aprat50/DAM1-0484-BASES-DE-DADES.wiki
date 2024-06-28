@@ -123,7 +123,9 @@ Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre difer
 
 ## COMPONENTS FUNCIONALS D'UN SGBD
 
-![Arquitectura d'un SGBD](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA1%20Intro%20bases%20de%20dades%20i%20SGBD/Recursos/arquitecturasgbd.jpg)
+![Arquitectura d'un SGBD](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA1%20Intro%20bases%20de%20dades%20i%20SGBD/Recursos/arquitecturasgbd.jpg)  
+
+<sub>font: https://luzemywonka.wordpress.com/2014/05/06/arquitectura-de-un-sgbd/</sub>  
 
 1. Gestor d’emmagatzemament  
 
