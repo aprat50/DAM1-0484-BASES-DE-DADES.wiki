@@ -109,4 +109,15 @@ Esquema ANSI-SPARC:
   + Aïllament: L'aïllament es refereix a l'habilitat de les aplicacions de fer que les operacions en una transacció estiguin aïllades de totes les altres operacions.  
   + Durabilitat: La durabilitat es refereix a la garantia que un cop un usuari ha estat notificat de l'èxit d'una transacció, aquesta persistirà, no pot ser desfeta.  
 
+## TIPUS D'USUARIS
+
+Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre diferents tipologies d'usuaris:
+
++ Administradors de bases de dades. Són els tècnics informàtics encarregats de la instal·lació i el manteniment del sistema de gestió de bases de dades. També es solen ocupar de la gestió de l'accés i permisos a les bases de dades i del pla de manteniment (còpies de seguretat, emmagatzematge físic, etc.) d'aquestes. En algunes ocasions fins i tot es poden encarregar de les operacions de creació i les bases de dades i dels seus objectes (taules, vistes, índexs...).
+
++ Programadors d'aplicacions. Són els tècnics informàtics que desenvolupen aplicacions que utilitzaran les bases de dades. És habitual que siguin ells qui s'encarreguin de crear les bases de dades i objectes de la mateixa.
+
++ Usuaris especialitzats. Són usuaris amb coneixements d'informàtica, o tècnics informàtics, especialitzats en realitzar determinades tasques amb el suport de les bases de dades. Poden accedir a les dades de la base de dades directament mitjançant comandes SQL, enllaçar dades en documents ofimàtics,  etc.  
+
++  Usuaris d'aplicacions. Són els usuaris que utilitzen les aplicacions desenvolupades pels programadors.
 
