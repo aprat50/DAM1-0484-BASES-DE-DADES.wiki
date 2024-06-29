@@ -147,7 +147,7 @@ Quan parlem de Sistemes Gestors de Bases de Dades hem de diferenciar entre difer
 
 En els següents enllaços podem visualitzar diferents vídeos sobre la història de les bases de dades, així com característiques de les bases de dades no SQL.
 
-[Database History](https://youtu.be/KG-mqHoXOXY?si=6QEO7DeqsMvwYVZV)
+[Database History](https://youtu.be/KG-mqHoXOXY?si=6QEO7DeqsMvwYVZV){:target="_blank" rel="noopener"}
 
 [7 Database Paradigms](https://youtu.be/W2Z7fbCLSTw?si=Ajym0KHfu5x53znK)
 
