@@ -162,7 +162,7 @@ El **Business Intelligence**, BI o la intel·ligència de negocis combina anàli
 
 En els següents enllaços podem visualitzar diferents vídeos sobre Big Data i Business Intelligence (BI):
 
-[Big Data](https://youtu.be/bAyrObl7TYE?si=yEbM-LgJOFYyWysH)
+[Big Data](https://youtu.be/bAyrObl7TYE?si=yEbM-LgJOFYyWysH)  
 [Business Intelligence](https://youtu.be/hDJdkcdG1iA?si=rIEFzjiJ2LUaJJd3)
 
 
