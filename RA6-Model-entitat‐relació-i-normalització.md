@@ -139,7 +139,27 @@ Una entitat d’A	està relacionada amb un número qualsevol d’entitats de B i
 
 **Participació parcial:** no totes les entitats d’A estan relacionades amb entitats de B.   
 >Exemple: En un departament hi treballen un o més empleats, però podem tenir empleats que no treballin a cap departament (ex: bidell, telefonista,  personal de neteja).   
-> ![Exemple participacio parcial](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%201%20a%20N%20parcial.PNG)    
+> ![Exemple participacio parcial](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%201%20a%20N%20parcial.PNG)  
+
+## ENTITATS FEBLES
+
+En certs casos haurem de representar algunes entitats amb una notació diferent, tot indicant que són **entitats febles**. 
+Les entitats febles compleixen les següents característiques:
+
++ No disposen de prou atributs per formar la clau primària.   
+
++ S’han d’associar amb una altra entitat -> “Entitat forta”.   
+
++ La relació entre una entitat feble i la seva forta té sempre cardinalitat 1:N. La forta sempre és al costat 1 i la feble al costat N.
+
++ L’entitat feble no té clau primària, però sí que disposa d’un atribut o conjunt d’atributs que conformen el **discriminant**. Aquests atributs juntament amb la clau primària de l'entitat forta amb qui es relaciona identificaran de forma unívoca qualsevol instància d'aquesta.   
+
+>Exemple: un préstec i els diversos pagaments que es van fent. El pagament no pot existir per i mateix si no tenim un préstec relacionat.
+
+>Exemple: si tenim identificats els despatxos amb un número, aquests es podrien repetir per cada planta.
+
+
+ 
 
 
 
