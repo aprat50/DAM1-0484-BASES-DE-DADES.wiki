@@ -89,6 +89,15 @@ Per a representar gràficament un diagrama ER utilitzarem la següent notació:
 
 ## NOTACIÓ DELS DIAGRAMES ER - PART II
 
+![Notació relacions amb conjunts](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Notaci%C3%B3%20conjunts.PNG)  
+<sub>Representació en forma de conjunts</sub>
+
+![Notació relacions ER](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Notaci%C3%B3%20ER%20Relacions.PNG)   
+<sub>Representació en el model ER</sub>
+
+![Notació atributs relacions ER](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Notaci%C3%B3%20ER%20Relacions%20Atribut.PNG)    
+<sub>Representació d'atributs en les relacions en el model ER</sub>
+
 
 
 
