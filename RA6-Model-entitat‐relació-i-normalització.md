@@ -36,3 +36,42 @@ Finalment, es fa la implementació física de la base de dades.
 + Assignació de l’espai inicial per a les taules, i previsió del seu creixement ulterior.
 + Selecció de la mida de les memòries intermèdies.
 + Parametrització del SGBD segons les opcions que aquest ofereixi.
+
+## CONCEPTES BÀSICS DEL MODEL ENTITAT/RELACIÓ (O MODEL ER)  
+
++ **Entitat:** quelcom sobre el que el sistema ha de guardar informació i és diferenciable dels altres.  
+>Ex: un alumne, un producte, una transacció bancària...  
+
++ **Atribut:** cadascuna de les propietats/característiques que  descriuen una entitat.  
+>Ex: atributs entitat alumne: DNI, nom, cognoms, data naixement, telèfon...  
+
++ **Conjunt d’entitats:** Defineix un conjunt d’entitats amb els  mateixos atributs.   
+>Ex: tots els alumnes del centre, tots els mòduls o assignatures...  
+
++ **Valor d’un atribut:** representa la informació que descriu  aquell atribut per aquella entitat.    
+>Ex: el valor de l’atribut nom per una entitat Alumne és Pere, per un altre entitat Alumne serà Maria...  
+
++ **Domini d’un atribut:** representa el conjunt de valors admesos per aquest  atribut.  
+>Ex: el domini de l’atribut data de naixement és una data lògica i el de l’atribut NIF consta de 8 dígits numèrics seguits d’una lletra.  
+
++ **Clau primària:** atribut o conjunt d’atributs tal que els seus	valors identifiquen  de manera unívoca a una entitat.  
+>Ex: el número de matrícula dels alumnes, el DNI, el NIF, el nº de SS, el codi de mòdul...  
+
++ **Atributs multivaluats:** Atributs que poden	tenir diferents valors.  
+>[!important] 
+>NO ELS FAREM SERVIR, el model relacional no els permet. 
+
+>Ex: Mòduls que cursa un alumne, telèfons de l’alumne...  
+
++ **Atributs compostos:** Atributs que es poden dividir.  
+>Ex: nom complert d’una persona: nom + cognom 1 + cognom2, una adreça postal: nom de la via pública + número + escala + pis + porta...  
+
++ **Atributs derivats:** que es poden obtenir a partir d’un altre atribut. No es solen guardar.
+>Ex: l’edat, es pot obtenir a partir de la data de naixement...   
+
+## NOTACIÓ DELS DIAGRAMES ER
+
+Per a representar gràficament un diagrama ER utilitzarem la següent notació:
+
+
+
