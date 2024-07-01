@@ -129,7 +129,19 @@ Una entitat d’A està relacionada amb un nombre qualsevol d’entitats de B, m
 Una entitat d’A	està relacionada amb un número qualsevol d’entitats de B i viceversa.
 
 >Exemple: un alumne està matriculat a diversos mòduls i un mòdul té molts alumnes matriculats.
-> ![Exemple molts a molts](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%20N%20a%20M.PNG)   
+> ![Exemple molts a molts](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%20N%20a%20M.PNG)  
+
+### **Restricció de participació:** indica si totes les entitats d’ambdós conjunts d’entitats participen en la relació o si	només ho fan algunes.
+
+**Participació total:** tota entitat d’A està relacionada amb alguna entitat de B.
+>Exemle: En un departament hi treballen un o més empleats, un empleat sempre treballa en un únic departament.
+> ![Exemple participacio total](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%201%20a%20N.PNG)     
+
+**Participació parcial:** no totes les entitats d’A estan relacionades amb entitats de B.   
+>Exemple: En un departament hi treballen un o més empleats, però podem tenir empleats que no treballin a cap departament (ex: bidell, telefonista,  personal de neteja).   
+> ![Exemple participacio parcial](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%201%20a%20N%20parcial.PNG)    
+
+
 
 
 
