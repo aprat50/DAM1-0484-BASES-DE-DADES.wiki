@@ -1,1 +1,2 @@
-## pendent
+## ETAPES EN EL DISSENY D'UNA BASE DE DADES
+
