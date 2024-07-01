@@ -87,6 +87,11 @@ Per a representar gràficament un diagrama ER utilitzarem la següent notació:
 
 + **Atributs de les relacions:** una relació pot tenir atributs específics.
 
+>[!Important]
+>Tot sovint ens referirem a:   
+>L’**entitat** Alumne entenent que fem referència al conjunt d’ocurrències d’Alumnes.   
+>La **relació** “estar matriculat” entenent que fem referència al conjunt de relacions “estar matriculat”.   
+
 ## NOTACIÓ DELS DIAGRAMES ER - PART II
 
 ![Notació relacions amb conjunts](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Notaci%C3%B3%20conjunts.PNG)  
@@ -96,7 +101,41 @@ Per a representar gràficament un diagrama ER utilitzarem la següent notació:
 <sub>Representació en el model ER</sub>
 
 ![Notació atributs relacions ER](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Notaci%C3%B3%20ER%20Relacions%20Atribut.PNG)    
-<sub>Representació d'atributs en les relacions en el model ER</sub>
+<sub>Representació d'atributs en les relacions en el model ER</sub>  
+
+## RESTRICCIONS SOBRE ELS TIPUS DE RELACIONS
+
+**La cardinalitat d’assignació:** especifica el nombre d’ocurrències d’entitats que  participen en una relació. En les relacions binàries tenim els casos següents:
+   + Relacions un a un (1:1)
+   + Relacions un a molts (1:N)
+   + Relacions molts a molts (N:M)
+
+### Relacions un a un (1:1)
+
+Una entitat d’A està relacionada, com a molt, amb una  entitat de B i viceversa.
+
+>Exemple: un departament només pot tenir un director i aquest només pot ser-ho en un departament.   
+> ![Exemple un a un](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%201%20a%201.PNG)   
+
+### Relacions un a molts (1:N)  
+
+Una entitat d’A està relacionada amb un nombre qualsevol d’entitats de B, mentre que una entitat de B està relacionada com a màxi  amb una única entitat d’A.   
+
+>Exemple: un departament té un o més empleats i un empleat sempre pertany a un únic departament.
+> ![Exemple un a molts](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%201%20a%20N.PNG)   
+
+### Relacions de molts a molts (N:M)
+
+Una entitat d’A	està relacionada amb un número qualsevol d’entitats de B i viceversa.
+
+>Exemple: un alumne està matriculat a diversos mòduls i un mòdul té molts alumnes matriculats.
+> ![Exemple molts a molts](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Exemple%20ER%20N%20a%20M.PNG)   
+
+
+
+
+
+
 
 
 
