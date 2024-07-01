@@ -155,8 +155,11 @@ Les entitats febles compleixen les següents característiques:
 + L’entitat feble no té clau primària, però sí que disposa d’un atribut o conjunt d’atributs que conformen el **discriminant**. Aquests atributs juntament amb la clau primària de l'entitat forta amb qui es relaciona identificaran de forma unívoca qualsevol instància d'aquesta.   
 
 >Exemple: un préstec i els diversos pagaments que es van fent. El pagament no pot existir per i mateix si no tenim un préstec relacionat.
+> ![Exemple entitat feble 1](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Entitat%20feble%20exemple%201.PNG)   
 
 >Exemple: si tenim identificats els despatxos amb un número, aquests es podrien repetir per cada planta.
+> ![Exemple entitat feble 2](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Entitat%20feble%20exemple%202.PNG)  
+
 
 
  
