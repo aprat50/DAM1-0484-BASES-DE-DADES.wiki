@@ -37,7 +37,7 @@ Finalment, es fa la implementació física de la base de dades.
 + Selecció de la mida de les memòries intermèdies.
 + Parametrització del SGBD segons les opcions que aquest ofereixi.
 
-## CONCEPTES BÀSICS DEL MODEL ENTITAT/RELACIÓ (O MODEL ER)  
+## CONCEPTES BÀSICS DEL MODEL ENTITAT/RELACIÓ (O MODEL ER) - PART I  
 
 + **Entitat:** quelcom sobre el que el sistema ha de guardar informació i és diferenciable dels altres.  
 >Ex: un alumne, un producte, una transacció bancària...  
@@ -69,9 +69,29 @@ Finalment, es fa la implementació física de la base de dades.
 + **Atributs derivats:** que es poden obtenir a partir d’un altre atribut. No es solen guardar.
 >Ex: l’edat, es pot obtenir a partir de la data de naixement...   
 
-## NOTACIÓ DELS DIAGRAMES ER
+## NOTACIÓ DELS DIAGRAMES ER - PART I
 
 Per a representar gràficament un diagrama ER utilitzarem la següent notació:
+
+![Notació model ER](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Notaci%C3%B3%20ER.PNG)
+
+## CONCEPTES BÀSICS DE MODEL ENTITAT/RELACIÓ (O MODEL ER) - PART II  
+
++ **Relació:** associació entre diverses entitats. Sempre tenen un nom.  
+>Ex: Hi ha una relació (matricula) entre el conjunt d’entitats Alumne i el conjunt d’entitats Mòduls. Un alumne es pot matricular en diversos mòduls...   
+
++ **Grau d’una relació:** és el nombre de conjunts d’entitats que intervenen en una relació.  
+>Ex: En la relació matricula intervenen el conjunt d’entitats Alumne i el conjunt d’entitats Mòduls, per tant parlem d’una relació binària o de grau 2.   
+
++ **Conjunt de relacions:** conjunt que conté totes les relacions del mateix tipus.  
+
++ **Atributs de les relacions:** una relació pot tenir atributs específics.
+
+## NOTACIÓ DELS DIAGRAMES ER - PART II
+
+
+
+
 
 
 
