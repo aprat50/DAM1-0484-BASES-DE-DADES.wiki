@@ -170,7 +170,17 @@ Existeix una relació entre instàncies d’un determinat conjunt d’entitats i
 > + Hi ha empleats que no tenen supervisor, com a mínim el Gerent.   
 > ![Exemple entitat unària](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Relaci%C3%B3%20un%C3%A0ria%20exemple.PNG)   
 
- 
+## RELACIONS N-ÀRIES
+
+Hi ha relacions on intervenen més de dos entitats: tres, quatre… (A la pràctica solen ser com a màxim ternàries).
+Poden ser de tipus 1:1:1, 1:1:N, 1:N:M, N:M:P
+
+>Exemple:
+> + Considerem diferents proveïdors que subministren components per a un projecte. Cada component només és subministrat per un proveïdor.   
+> + Obtenim la relació “subministrar” (per exemple, amb un atribut de relació: quantitat)   
+> + Relaciona els proveïdors (atributs: número de proveïdor, etc.) que subministren components (atribut: número de component, etc.) per un projecte (atribut: número del projecte, etc.)   
+> + És una relació ternària ja que intervenen tres tipus d’entitats.
+> ![Relació n-aria exemple]()
 
 
 
