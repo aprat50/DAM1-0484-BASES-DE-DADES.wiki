@@ -167,7 +167,7 @@ Existeix una relació entre instàncies d’un determinat conjunt d’entitats i
 >Exemple: + Hi ha empleats que supervisen la feina d’altres empleats (encarregats, directors, caps d’àrea, etc).  
 >         + Òbviament no tots els empleats són supervisors.  
 >         + Hi ha empleats que no tenen supervisor, com a mínim el Gerent.   
-> ![Exemple entitat unària](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Relaci%C3%B3%20unaria%20exemple.PNG)   
+> ![Exemple entitat unària](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Relaci%C3%B3%20un%C3%A0ria%20exemple.PNG)   
 
  
 
