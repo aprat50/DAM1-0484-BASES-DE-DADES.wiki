@@ -180,7 +180,11 @@ Poden ser de tipus 1:1:1, 1:1:N, 1:N:M, N:M:P
 > + Obtenim la relació “subministrar” (per exemple, amb un atribut de relació: quantitat)   
 > + Relaciona els proveïdors (atributs: número de proveïdor, etc.) que subministren components (atribut: número de component, etc.) per un projecte (atribut: número del projecte, etc.)   
 > + És una relació ternària ja que intervenen tres tipus d’entitats.   
-> ![Relació n-aria exemple](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Relacio%20n-aria%20exemple.PNG)   
+> ![Relació n-aria exemple](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Relacio%20ternaria%20exemple.PNG)    
+
+## MODEL ER ESTÈS
+
+  
 
 
 
