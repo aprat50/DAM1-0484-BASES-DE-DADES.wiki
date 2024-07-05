@@ -202,12 +202,37 @@ Poden ser de tipus 1:1:1, 1:1:N, 1:N:M, N:M:P
 + Anomenarem **subclasse** a les entitats especialitzades.   
 + Conté els atributs propis de cada especialització.  
  
+> Exemple:   
+> ![Model ER estès](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20est%C3%A8s.PNG)    
+
 ### MODEL ER-ESTÈS GENERALITZACIÓ
 
 + També anomenat top-down; primer s’identifica la superclasse i posteriorment es troben les subclasses.
 
-> Exemple: 
-> ![Model ER estès](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20est%C3%A8s%20exemple.PNG)   
+### MODEL ER-ESTÈS ESPECIALITZACIÓ
+
++ També anomenat bottom-up; primer s’observen les subclasses i llavors la superclasse.
+
+### MODEL ER-ESTÈS (DISJUNT/SOLAPAT - PARTICIPACIÓ PARCIAL/TOTAL)
+
+Direm que la generalització/especialització pot ser **Disjunta (D)** quan un exemplar només pot aparèixer en una subclasse, i **Solapada (S)** quan un exemplar pot aparèixer en vàries subclasses.   
+
+Direm que la generalització/especialització té participació **Total (T)** si qualsevol exemplar de la superclasse ha de pertànyer a una	subclasse i **Parcial (P)** si no és necessari algun exemplar de la superclasse aparegui en una subclasse.    
+
+### MODEL ER-ESTÈS EXEMPLE   
+
+> Una empresa dedicada a la venda de vehicles, necessita organitzar les dades de la següent manera:   
+> + Tenim una sèrie de vehicles dels que volem guardar un número de  bastidor i un preu.    
+> + Cada	vehicle	ve d’un	fabricant del que es guardaran les dades principals.    
+> + Un fabricant pot fabricar molts vehicles.   
+> + Els vehicles poden ser de varis tipus: motos, cotxes o camions.   
+> + Dels camions ens interessa guardar també el tonatge i	el número d’eixos.    
+> + Dels cotxes volem tenir el número de portes i el número de places.    
+> + De les motos volem guardar la cilindrada.    
+> + Algunes motos porten assignat un sidecar. Si en tenen, volem guardar el color, la mida, el  costat al que s’enganxa i el número de rodes. No es té mai un sidecar sense ser assignat a una motocicleta. 
+
+![Model ER estès exemple](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20est%C3%A8s%20exemple.PNG)    
+  
 
   
 
