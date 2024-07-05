@@ -192,15 +192,13 @@ Poden ser de tipus 1:1:1, 1:1:N, 1:N:M, N:M:P
 >   + Tècnics: carrera i formació; relacionat amb projectes.   
 >   + Tots ells comparteixen atributs d’empleats (DNI, nom, telèfon, etc.)   
 
->[!Information]   
+>[!Note]   
 > Solució:   
 > + Emprar els conceptes de generalització / especialització.   
 
-+ Anomenarem **superclasse** a l'entitat vàlida per tots els exemplars.   
-+ Conté els atributs comuns a tots els exemplars de l’entitat.  
++ Anomenarem **superclasse** a l'entitat vàlida per tots els exemplars. Conté els atributs comuns a tots els exemplars de l’entitat.  
 
-+ Anomenarem **subclasse** a les entitats especialitzades.   
-+ Conté els atributs propis de cada especialització.  
++ Anomenarem **subclasse** a les entitats especialitzades. Conté els atributs propis de cada especialització.  
  
 > Exemple:   
 > ![Model ER estès](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20est%C3%A8s.PNG)    
@@ -217,7 +215,15 @@ Poden ser de tipus 1:1:1, 1:1:N, 1:N:M, N:M:P
 
 Direm que la generalització/especialització pot ser **Disjunta (D)** quan un exemplar només pot aparèixer en una subclasse, i **Solapada (S)** quan un exemplar pot aparèixer en vàries subclasses.   
 
-Direm que la generalització/especialització té participació **Total (T)** si qualsevol exemplar de la superclasse ha de pertànyer a una	subclasse i **Parcial (P)** si no és necessari algun exemplar de la superclasse aparegui en una subclasse.    
+Direm que la generalització/especialització té participació **Total (T)** si qualsevol exemplar de la superclasse ha de pertànyer a una	subclasse i **Parcial (P)** si no és necessari algun exemplar de la superclasse aparegui en una subclasse. 
+
+> Exemple, model estès Disjunt amb participació Total.
+> Haurem de considerar disjuntes les subclasses de PERSONA si els reglaments de funcionament del centre no permeten que cap professor s’hi matriculi com a alumne, simultàniament amb l’exercici de la seva tasca docent. Al mateix temps, les considerarem totals si la nostra BD registra exclusivament les dades de professors i d’alumnes, sense ocupar-se d’altres categories de persones (com podria ser el personal administratiu, de manteniment, de neteja, etc.).   
+![Model estes DT](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20DT.png)    
+
+> Exemple, model estès Solapat amb participació Parcial.
+> Haurem de considerar solapades les subclasses de PROFESSOR si volem reflectir el fet que alguns professors, tot i exercir com a tals amb una especialitat concreta en un curs acadèmic, poden tenir altres especialitats. Per tant, un professor podrà ser simultàniament INFORMATIC i ADMINISTRATIU. D’altra banda, les considerarem parcials perquè al nostre institut hi podrà haver, amb tota seguretat, professors d’altres especialitats (com ara electròniques, comercials, etc.), que no seran ni informàtics ni administratius.   
+![Model estès SP](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20SP.png)   
 
 ### MODEL ER-ESTÈS EXEMPLE   
 
