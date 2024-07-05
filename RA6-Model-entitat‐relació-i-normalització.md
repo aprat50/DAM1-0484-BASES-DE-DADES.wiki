@@ -184,6 +184,31 @@ Poden ser de tipus 1:1:1, 1:1:N, 1:N:M, N:M:P
 
 ## MODEL ER ESTÈS
 
+>[!Note]  
+> Problemàtica:  
+> + Què fem quan hi ha entitats amb alguns atributs comuns i altres específics per cada entitat?   
+> + Exemple: en una empresa tenim diferents tipus de treballadors dels que ens interessa identificar algunes característiques:   
+>   + Camioners; tipus de carnet; relacionat amb camions.   
+>   + Tècnics: carrera i formació; relacionat amb projectes.   
+>   + Tots ells comparteixen atributs d’empleats (DNI, nom, telèfon, etc.)   
+
+>[!Information]   
+> Solució:   
+> + Emprar els conceptes de generalització / especialització.   
+
++ Anomenarem **superclasse** a l'entitat vàlida per tots els exemplars.   
++ Conté els atributs comuns a tots els exemplars de l’entitat.  
+
++ Anomenarem **subclasse** a les entitats especialitzades.   
++ Conté els atributs propis de cada especialització.  
+ 
+### MODEL ER-ESTÈS GENERALITZACIÓ
+
++ També anomenat top-down; primer s’identifica la superclasse i posteriorment es troben les subclasses.
+
+> Exemple: 
+> ![Model ER estès](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20est%C3%A8s%20exemple.PNG)   
+
   
 
 
