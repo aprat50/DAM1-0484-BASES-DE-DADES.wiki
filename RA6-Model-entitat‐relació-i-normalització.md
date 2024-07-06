@@ -268,7 +268,29 @@ La teoria de la normalització defineix les formes normals com a indicadors per 
 Hi ha diferents graus de normalitat i, per tant, de formes normals, les quals compleixen la relació d’inclusió, a mesura que augmenta el nivell de
 la forma normal, la relació ha de complir un conjunt de condicions més restrictiu i, per tant, continua verificant les condicions de les formes normals de nivell inferior.
 
-![Diagrama formes normals](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Diagrama%20Formes%20Normals.png)   
+![Diagrama formes normals](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Diagrama%20Formes%20Normals.png) 
+
+En aquest curs veurem fins a la 3<sup>a</sup> forma normal.
+
+### 1FN - PRIMERA FORMA NORMAL   
+
+Una relació està en primera forma normal (1FN) **si tots els atributs són atòmics. Un atribut és atòmic si els elements del domini son simples e indivisibles**.   
+
+### 2FN - SEGONA FORMA NORMAL   
+
+Una relació està en segona forma normal (2FN) **si està en 1FN i tot atribut que no pertany a la clau té dependència funcional total de la clau**. És a dir, tot atribut que no son clau principal han de dependre únicament de la clau principal.   
+
+>[!Note]   
+> Una dependencia funcional 𝑥→𝑦 és completament funcional si en eliminar els atributs A de X significa que la dependencia no es mantinguda, això és que ![image](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/791efc2a-cd14-4ceb-8ded-81e5967980a2)
+
+### 3FN - TERCERA FORMA NORMAL
+
+Una relació està en tercera forma normal (3FN) **si està en 2FN i cap atribut que no pertany a la clau depèn transitivament de la clau**. 
+
+> [!Note]
+> Una dependencia funcional X → Y en un esquema de relació R és una dependencia transitiva si existeix un conjunt d'atributs Z que no és un subconjunt d'alguna clau de R, on es manté X → Z i Z → Y.
+
+El procés que s’ha de seguir per assolir una 3FN és dividir la relació (conservant la informació i les dependències) en noves relacions més simples, de manera que cada relació verifiqui que cap dels seus atributs no clau depèn transitivament de la clau.
 
 
   
