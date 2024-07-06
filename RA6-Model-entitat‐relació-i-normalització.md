@@ -241,6 +241,35 @@ Direm que la generalització/especialització té participació **Total (T)** si
 
 ![Model ER estès exemple](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Model%20ER%20est%C3%A8s%20exemple.PNG)    
   
+## NORMALITZACIÓ
+
+El disseny d’una base de dades pot ser una tasca molt complexa. Hi ha diferents metodologies que permeten abordar el problema de trobar l’esquema relacional que representi millor la realitat que es vol modelitzar.   
+
+Coneixem el model ER i el procés de traducció un model relacional. Si es segueix aquesta metodologia el model final serà el correcte. Però no sempre serà així ja que a vegades hi ha dissenyadors que no voldran perdre el temps en un model ER o perquè s’ha hagut de modificar la base de dades per noves funcionalitats.   
+
+Situacions derivades de mals dissenys:   
+
++ Repetició de la informació.    
++ Impossibilitat de representar certa informació.   
+
+Situacions derivades de bons dissenys:
+
++ Emmagatzemar tota la informació necessària amb el mínim d’informació redundant.   
++ Millorar la consultabilitat de les dades.   
++ Minimitzar els problemes d’actualització.   
+
+La teoria de la **normalització** és un mètode que permet assegurar si un disseny relacional (tant si prové de la traducció d’un diagrama ER com si
+s’ha efectuat directament en el model relacional) és més o menys correcte.  
+
+La teoria de la normalització defineix les formes normals com a indicadors per avaluar el grau de normalitat de les relacions, i es diu que una relació està en una forma normal determinada quan satisfà un conjunt determinat de condicions.   
+
+### GRAUS DE NORMALITZACIÓ
+
+Hi ha diferents graus de normalitat i, per tant, de formes normals, les quals compleixen la relació d’inclusió, a mesura que augmenta el nivell de
+la forma normal, la relació ha de complir un conjunt de condicions més restrictiu i, per tant, continua verificant les condicions de les formes normals de nivell inferior.
+
+![Diagrama formes normals](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Diagrama%20Formes%20Normals.png)   
+
 
   
 
