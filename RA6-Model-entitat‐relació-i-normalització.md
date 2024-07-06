@@ -332,8 +332,7 @@ Una relació està en tercera forma normal (3FN) **si està en 2FN i cap atribut
 La desnormalització és pot definir com la introducció de redundàncies de forma controlada en una bases de dades, per tal de fer més eficients alguns
 processos que, altrament, farien que globalment el rendiment del sistema resultés poc òptim.
 
-El que hem vist de disseny de BD es des d’un punt de vista acadèmic.
-Moltes vegades haurem de “renunciar” a un disseny normalitzat per millorar rendiments o per complir requisits legals. 
+El que hem vist de disseny de bases de dades és des d’un punt de vista acadèmic. Moltes vegades haurem de “renunciar” a un disseny normalitzat per millorar rendiments o per complir requisits legals. 
 
 
 
