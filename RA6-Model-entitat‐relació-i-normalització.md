@@ -276,7 +276,18 @@ En aquest curs veurem fins a la 3<sup>a</sup> forma normal.
 
 Una relació està en primera forma normal (1FN) **si tots els atributs són atòmics**. 
 > [!Note]
-> Un atribut és atòmic si els elements del domini son simples e indivisibles.   
+> Un atribut és atòmic si els elements del domini son simples e indivisibles. 
+
+> [!Important]  
+> El procés que s’ha de seguir per assolir una 1FN és afegir tantes files com sigui necessari per a cadascun dels diferents valors del camp o camps que
+tinguin valors no atòmics.  
+
+> Exemple:  
+> Relació amb atributs multivalor, no està en 1FN.  
+> ![Exemple 1FNa](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/1FN%20Exemple%201.PNG)   
+> 
+> Relació actualitzada a 1FN   
+> ![Exempel 1FNb](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/1FN%20Exemple%202.PNG)   
 
 ### 2FN - SEGONA FORMA NORMAL   
 
@@ -284,7 +295,21 @@ Una relació està en segona forma normal (2FN) **si està en 1FN i tot atribut 
 
 >[!Note]   
 > Una dependencia funcional 𝑥→𝑦 és completament funcional si en eliminar els atributs A de X significa que la dependencia no es mantinguda, això és que:   
-![image](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/791efc2a-cd14-4ceb-8ded-81e5967980a2)
+![image](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/791efc2a-cd14-4ceb-8ded-81e5967980a2)  
+
+> [!Important]  
+> El procés que s’ha de seguir per assolir una 2FN és dividir la relació (conservant la informació i les dependències) en tantes relacions com sigui
+necessari de manera que cada relació verifiqui que els seus atributs no-clau tenen dependència funcional total de la clau.
+
+> Exemple:  
+> Relació anterior en 1FN:  
+> ![Exemple 1FNb](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/1FN%20Exemple%202.PNG)   
+> Relacions obtingudes en el procés de normalitzar a 2FN:
+> ![Exemple 2FNa](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/2FN%20Exemple%201.PNG)  
+>   
+> ![Exemple 2FNb](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/2FN%20Exemple%202.PNG)  
+>  
+> ![Exemple 2FNc](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/2FN%20Exemple%203.PNG)   
 
 ### 3FN - TERCERA FORMA NORMAL
 
@@ -293,7 +318,16 @@ Una relació està en tercera forma normal (3FN) **si està en 2FN i cap atribut
 > [!Note]
 > Una dependencia funcional X → Y en un esquema de relació R és una dependencia transitiva si existeix un conjunt d'atributs Z que no és un subconjunt d'alguna clau de R, on es manté X → Z i Z → Y.
 
-El procés que s’ha de seguir per assolir una 3FN és dividir la relació (conservant la informació i les dependències) en noves relacions més simples, de manera que cada relació verifiqui que cap dels seus atributs no clau depèn transitivament de la clau.
+> [!Important]
+> El procés que s’ha de seguir per assolir una 3FN és dividir la relació (conservant la informació i les dependències) en noves relacions més simples, de manera que cada relació verifiqui que cap dels seus atributs no clau depèn transitivament de la clau.
+
+> Exemple:   
+> Analitzem la relació Comanda de l'exemple anterior, està en 2FN però conté el país del proveïdor PaisProv, aquest atribut depèn transitivament de Num a través de NomProv, per tant no està en 3FN.   
+> Així doncs per passar a 3FN dividirem la relació creant noves relacions de manera que en cada una d'elles cap atribut no clau depengui transitivament de la clau.    
+> Aquestes serien les relacions obtingudes en 3FN:   
+> ![Exemple 3FN](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/3FN%20Exemple.PNG)   
+
+
 
 
   
