@@ -245,7 +245,7 @@ Direm que la generalització/especialització té participació **Total (T)** si
 
 El disseny d’una base de dades pot ser una tasca molt complexa. Hi ha diferents metodologies que permeten abordar el problema de trobar l’esquema relacional que representi millor la realitat que es vol modelitzar.   
 
-Coneixem el model ER i el procés de traducció un model relacional. Si es segueix aquesta metodologia el model final serà el correcte. Però no sempre serà així ja que a vegades hi ha dissenyadors que no voldran perdre el temps en un model ER o perquè s’ha hagut de modificar la base de dades per noves funcionalitats.   
+Coneixem el model ER i el procés de traducció a un model relacional. Si es segueix aquesta metodologia el model final serà el correcte. Però no sempre serà així ja que a vegades hi ha dissenyadors que no voldran perdre el temps en un model ER o perquè s’ha hagut de modificar la base de dades per noves funcionalitats.   
 
 Situacions derivades de mals dissenys:   
 
