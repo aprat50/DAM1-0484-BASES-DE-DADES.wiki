@@ -274,14 +274,17 @@ En aquest curs veurem fins a la 3<sup>a</sup> forma normal.
 
 ### 1FN - PRIMERA FORMA NORMAL   
 
-Una relació està en primera forma normal (1FN) **si tots els atributs són atòmics. Un atribut és atòmic si els elements del domini son simples e indivisibles**.   
+Una relació està en primera forma normal (1FN) **si tots els atributs són atòmics**. 
+> [!Note]
+> Un atribut és atòmic si els elements del domini son simples e indivisibles.   
 
 ### 2FN - SEGONA FORMA NORMAL   
 
 Una relació està en segona forma normal (2FN) **si està en 1FN i tot atribut que no pertany a la clau té dependència funcional total de la clau**. És a dir, tots els atributs que no son clau principal han de dependre únicament de la clau principal.   
 
 >[!Note]   
-> Una dependencia funcional 𝑥→𝑦 és completament funcional si en eliminar els atributs A de X significa que la dependencia no es mantinguda, això és que ![image](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/791efc2a-cd14-4ceb-8ded-81e5967980a2)
+> Una dependencia funcional 𝑥→𝑦 és completament funcional si en eliminar els atributs A de X significa que la dependencia no es mantinguda, això és que:   
+![image](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/791efc2a-cd14-4ceb-8ded-81e5967980a2)
 
 ### 3FN - TERCERA FORMA NORMAL
 
