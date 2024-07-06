@@ -325,7 +325,15 @@ Una relació està en tercera forma normal (3FN) **si està en 2FN i cap atribut
 > Analitzem la relació Comanda de l'exemple anterior, està en 2FN però conté el país del proveïdor PaisProv, aquest atribut depèn transitivament de Num a través de NomProv, per tant no està en 3FN.   
 > Així doncs per passar a 3FN dividirem la relació creant noves relacions de manera que en cada una d'elles cap atribut no clau depengui transitivament de la clau.    
 > Aquestes serien les relacions obtingudes en 3FN:   
-> ![Exemple 3FN](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/3FN%20Exemple.PNG)   
+> ![Exemple 3FN](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/3FN%20Exemple.PNG) 
+
+## DESNORMALITZACIÓ
+
+La desnormalització és pot definir com la introducció de redundàncies de forma controlada en una bases de dades, per tal de fer més eficients alguns
+processos que, altrament, farien que globalment el rendiment del sistema resultés poc òptim.
+
+El que hem vist de disseny de BD es des d’un punt de vista acadèmic.
+Moltes vegades haurem de “renunciar” a un disseny normalitzat per millorar rendiments o per complir requisits legals. 
 
 
 
