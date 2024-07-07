@@ -55,6 +55,29 @@ Per tal de resultar útil, l’emmagatzematge de la informació ha de permetre l
 **Superclau**: qualsevol subconjunt d’atributs que fan que no hi hagi tuples repetides.
 
 > Exemple: Donada la Relació ALUMNE( Codi, NIF, NSS, Nom, Cognoms, Telefon )
-> Superclaus posibles: {Codi, NIF, NSS, Nom, Cognoms, Telefon}, {Codi, NIF, NSS, Nom, Cognoms}, {Codi, NIF, NSS, Nom }, {Codi, NIF, NSS}, {Codi, NIF}, {Codi }, {NIF}, {NSS, Nom}...
+> Superclaus posibles: {Codi, NIF, NSS, Nom, Cognoms, Telefon}, {Codi, NIF, NSS, Nom, Cognoms}, {Codi, NIF, NSS, Nom }, {Codi, NIF, NSS}, {Codi, NIF}, {Codi }, {NIF}, {NSS, Nom}...   
+
+El problema de les superclaus és que podem tenir atributs que no són necessaris per tal d’identificar una tupla de manera única.
+
+**Claus candidates**: totes les superclaus mínimes d’una relació que permet identificar les tuples de manera única.
+
+> Exemple:   
+> Claus candidates de la relació ALUMNE(Codi, NSS, NIF, Nom, Cognom } -> {Codi}, {NSS}, {NIF}   
+
+> [!Important]
+**Clau primària**: és la clau candidata escollida pel dissenyador de la base de dades per identificar de manera única una tupla.   
+
+**Claus alternatives**: la resta de claus candidates descartades pel dissenyador.   
+
+> [!Important]
+**Claus foranes**: Una clau forana està constituïda per un atribut, o per un conjunt d’atributs, de l’esquema d’una relació, que serveix per relacionar les seves tuples amb les tuples d’una altra relació de la base de dades (o amb les tuples d’ella  mateixa, en alguns casos).
+
++ Tota clau forana sempre fa referència a una clau primària i ha de tenir el mateix nombre d’atributs que la clau primària a la qual referencia.
+
++ Els dominis dels atributs de la clau forana han de coincidir amb el domini dels atributs de la clau primària referenciada.
+
++ Entre els atributs de l’esquema d’una clau forana i els de la clau primària respectiva s’ha de poder establir una correspondència (concretament, una [bijecció](https://es.wikipedia.org/wiki/Biyecci%C3%B3n,_inyecci%C3%B3n_y_sobreyecci%C3%B3n)). Això vol dir que una clau forana sempre farà referència a una clau primària existent.
+
+
 
 
