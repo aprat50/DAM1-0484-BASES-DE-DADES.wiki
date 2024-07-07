@@ -422,7 +422,7 @@ GRANT ALL PRIVILEGES
 ON departments
 TO manuel; 
 ```   
-La clàusula PUBLIC indica que tothom (tots els rols de la base de dades) tindrà permisos, inclòs els rols que es puguin crear posteriorment.   
+La clàusula **PUBLIC** indica que tothom (tots els rols de la base de dades) tindrà permisos, inclòs els rols que es puguin crear posteriorment.   
 Per defecte en crear una base de dades s'atorguen permisos públics sobre l'esquema PUBLIC.  
 
 ## LA SENTÈNCIA REVOKE 
@@ -435,7 +435,10 @@ La sentència **REVOKE** ens permetrà treure permisos (o privilegis) sobre la b
 + Privilegis sobre les dades:    
 <img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/3e36c5ab-00cc-4029-b7a2-2ef07187757d" width=500">   
 
-Exemples:
+Les clàusules **CASCADE** o **RESTRICT** (per defecte) indiquen com s'han d'eliminar els possibles permisos que es revoquen a un usuari i que aquest pot haver donat a d'altres usuaris si té el privilegi WITH GRANT OPTION.
++ CASCADE: Elimina els permisos en cascada a tots els usuaris a qui se'ls ha donat i als que ells puguin haver donat.   
++ RESTRICT: No elimina el permis si hi ha d'altres usuaris que l'han rebut de l'usuari al que se li vol treure.    
+Exemples:   
 
 ```sql
 REVOKE ALL PRIVILEGES
