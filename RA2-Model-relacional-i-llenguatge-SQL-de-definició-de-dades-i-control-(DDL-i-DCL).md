@@ -363,19 +363,24 @@ La sentència **GRANT** ens permetrà atorgar permisos (o privilegis) sobre la b
 
 Exemples:
 ```sql
-GRANT USAGE ON SCHEMA hr TO calf;
+GRANT USAGE ON SCHEMA hr 
+TO calf;
 ```   
 
 ```sql
-GRANT CONNECT ON DATABASE hr TO hruser;
+GRANT CONNECT ON DATABASE hr 
+TO hruser;
 ```  
 
 ```sql
-GRANT CREATE, USAGE ON SCHEMA hr TO alice;
+GRANT CREATE, USAGE ON SCHEMA hr 
+TO alice;
 ```  
 
 ```sql
-GRANT ALL PRIVILEGES ON DATABASE hr TO dba WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON DATABASE hr 
+TO dba 
+WITH GRANT OPTION;
 ```  
 
 Clàusula **WITH GRANT OPTION**: Indica que el rol que rep els privilegis podrà atorgar aquests privilegis a d'altres usuaris, sense aquesta clàusula un  rol que rep determinats permisos no pot donar-los a altres rols.  
