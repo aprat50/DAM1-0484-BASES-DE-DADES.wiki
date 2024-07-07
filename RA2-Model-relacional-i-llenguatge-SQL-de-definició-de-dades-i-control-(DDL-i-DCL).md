@@ -171,6 +171,28 @@ Esquema bàsic de comunicació d'un SGBDR amb llenguatge SQL:
 
 ![Esquema SQL](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA2%20Model%20relacionsl%20i%20llenguatges%20DDL%20i%20DCL/Recursos/Esquema%20set%C3%A8ncia%20sql.png)   
 
+## SGBDR POSTGRESQL
+
+![LOGO](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/3b0db82e-9463-48b8-8cd7-fbd78488b68d)    
+
+**PostgreSQL** també anomenat Postgres és un sistema gestor de bases de dades relacional orientat a objectes i de codi obert. Està dissenyat per a gestionar una gran quantitat de càrregues de treball, des de màquines individuals fins a magatzems de dades o serveis web amb molts usuaris concurrents.   
+
+La primera versió va ser llançada el 1995, des de llavors hi ha una versió mínima anual, la darrera versió és la 16 (setembre 2023).   
+
+[Pàgina oficial Postgresql](https://www.postgresql.org/docs/16/index.html)    
+
+Perquè PostgreSQL?
+
+Ofereix una infraestructura (Bases de dades + programació) Opensource necessària per a desenvolupar i gestionar aplicacions que altres SGBD no disposen.
++ Escalable, robusta, fiable, disponible.
++ Ofereix un model de desenvolupament senzill.ç
++ Permet l'us d'SQL, PL/PgSQL, Perl i Python.
++ Ofereix una interfície gràfica de gestió: PgAdmin.
++ És molt similar al SBBD Oracle.
++ En altres mòduls més orientats a la programació es veu SqlServer i MySql.
+
+[Instal·lació i primeres passes amb PostgreSQL](https://drive.google.com/file/d/1PgmUFAq2lVmWVNs8JQ-cxB9yMfDJjTAV/view)
+
 
 
 
