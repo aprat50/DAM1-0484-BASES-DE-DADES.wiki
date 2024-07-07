@@ -130,3 +130,54 @@ EL SGBD vetllarà en tot moment per mantenir la integritat referencial, especial
   + Actualitzacions sobre atributs que formin part d’alguna clau primària referenciada -> Restricció, actualització en cascada o anul·lació.   
 
 <sup>* Els SGBD proporcionen mecanismes per indicar que un cert atribut pot contenir un  valor especial anomenat NUL. Significa que l’atribut no té un valor específic. Per exemple l’atribut NOTA d’un alumne en un mòdul ha de poder contenir un valor NUL, ja que al principi de curs no sabem quina nota tindrà aquell alumne. El valor NUL en  aquest cas significaria: “Aquest alumne encara no té nota assignada.”</sup> 
+
+## BASES DE DADES RELACIONALS I LLENGUATGE SQL (STRUCTURED QUERY LANGUAGE)
+
+## SISTEMES GESTORS DE BASES DE DADES RELACIONALS (RDBMS)
+
+Els sistemes gestors de bases de dades relacionals (RDBMS de l'anglès Relational DataBase Management System), són els que es basen en el model relacional estudiat en el punt anterior.
+
+Alguns sistemes gestors de bases de dades relacionals:
+
++ Professionals: Oracle, SqlServer, Db2, Postgresql, MySql, MariaDB, SQLite.
++ D'escriptori: MS-Access, LibreOffice Base, OpenOffice Base, Filemaker Pro.
+
+Esquema d'un sistema gestor de bases de dades relacional:
+
+![esquema RDBMS](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA2%20Model%20relacionsl%20i%20llenguatges%20DDL%20i%20DCL/Recursos/RDBMS%20Esquema.png)   
+
+### PROPIETATS D'ACID I SISTEMA DE GESTIÓ DE BASES DE DADES RELACIONALS   
+
+Són quatre les propietats fonamentals que defineixen les transaccions de les bases de dades relacionals: atomicitat, uniformitat, aïllament i durabilitat. Aquestes es coneixen amb l'acrònim ACID (de l'anglès Atomicity, Consistency, Isolation, Durability).   
+
+L'atomicitat defineix tots els elements que conformen una transacció completa de la base de dades.   
+La uniformitat defineix les regles per mantenir els punts de dades en un estat correcte després d'una transacció.   
+L'aïllament impedeix que l'efecte d'una transacció sigui visible als altres fins que aquesta acaba i s'han acceptat els canvis.   
+La durabilitat garanteix que els canvis en les dades es tornin permanents quan la transacció finalitza i s'han acceptat els canvis.   
+
+## LLENGUATGE SQL
+
+**[SQL](https://es.wikipedia.org/wiki/SQL)** (Structured Query Language) és un llenguatge de bases de dades estructurat i formatat dissenyat per a la gestió de dades en sistemes gestors de bases de dades relacionals.
+
+SQL és un llenguatge informàtic estandarditzat que va ser desenvolupat inicialment per IBM per a la consulta, alteració i definició de dades relacionals, utilitzant [sentències declaratives](https://www.ionos.es/digitalguide/paginas-web/desarrollo-web/programacion-declarativa/).   
+
+SQL es pot dividir en diferents subllenguatges: DDL (de l'anglès Data Definition Language) o llenguatge de definició de dades; DML (de l'anglès Data Manipulation Language) o llenguatge de manipulació de dades; i DCL (de l'anglès Data Control Language) o llenguatge de control de dades.
+
+Algunes sentències SQL:   
+
+![Sentencies SQL](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA2%20Model%20relacionsl%20i%20llenguatges%20DDL%20i%20DCL/Recursos/sent%C3%A8ncies%20sql%202.PNG)   
+
+Esquema bàsic de comunicació d'un SGBDR amb llenguatge SQL:   
+
+![Esquema SQL](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA2%20Model%20relacionsl%20i%20llenguatges%20DDL%20i%20DCL/Recursos/Esquema%20set%C3%A8ncia%20sql.png)   
+
+
+
+
+
+
+
+
+
+
+
