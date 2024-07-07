@@ -122,11 +122,11 @@ Per tal que les dades siguin íntegres, cal garantir que siguin correctes, i tam
 EL SGBD vetllarà en tot moment per mantenir la integritat referencial, especialment en els casos següents:   
 
 + Operacions sobre claus foranes:   
-++ Insercions de noves tuples -> Verificar la integritat.    
-++ Actualitzacions sobre atributs que formin part d’alguna clau forana -> Verificar la integritat.    
+  + Insercions de noves tuples -> Verificar la integritat.    
+  + Actualitzacions sobre atributs que formin part d’alguna clau forana -> Verificar la integritat.    
 
 + Operacions sobre claus primàries referenciades:   
-++ Esborrat de tuples -> Restricció, actualització en cascada o anul·lació.   
-++ Actualitzacions sobre atributs que formin part d’alguna clau primària referenciada -> Restricció, actualització en cascada o anul·lació.   
+  + Esborrat de tuples -> Restricció, actualització en cascada o anul·lació.   
+  + Actualitzacions sobre atributs que formin part d’alguna clau primària referenciada -> Restricció, actualització en cascada o anul·lació.   
 
 <sup>* Els SGBD proporcionen mecanismes per indicar que un cert atribut pot contenir un  valor especial anomenat NUL. Significa que l’atribut no té un valor específic. Per exemple l’atribut NOTA d’un alumne en un mòdul ha de poder contenir un valor NUL, ja que al principi de curs no sabem quina nota tindrà aquell alumne. El valor NUL en  aquest cas significaria: “Aquest alumne encara no té nota assignada.”</sup> 
