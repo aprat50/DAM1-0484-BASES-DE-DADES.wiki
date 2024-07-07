@@ -408,7 +408,8 @@ IN SCHEMA "public"
 TO joe;
 ```   
 ```sql
-GRANT SELECT ON employees
+GRANT SELECT 
+ON TABLE employees
 TO PUBLIC; 
 ```   
 ```sql
@@ -422,8 +423,38 @@ ON departments
 TO manuel; 
 ```   
 La clàusula PUBLIC indica que tothom (tots els rols de la base de dades) tindrà permisos, inclòs els rols que es puguin crear posteriorment.   
-Per defecte en crear una base de dades s'atorguen permisos públics sobre l'esquema PUBLIC.   
+Per defecte en crear una base de dades s'atorguen permisos públics sobre l'esquema PUBLIC.  
 
+## LA SENTÈNCIA REVOKE 
+
+La sentència **REVOKE** ens permetrà treure permisos (o privilegis) sobre la base de dades, esquemes i objectes de la mateixa.  
+
++ Privilegis de sistema:   
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/ea8f33dd-dce2-44ba-bdfa-6c904999e50a" width="500">   
+
++ Privilegis sobre les dades:    
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/3e36c5ab-00cc-4029-b7a2-2ef07187757d" width=500">   
+
+Exemples:
+
+```sql
+REVOKE ALL PRIVILEGES
+ON employees 
+FROM manuel; 
+```   
+```sql
+REVOKE INSERT
+ON films 
+FROM PUBLIC;
+```   
+```sql
+REVOKE GRANT OPTION FOR CONNECT 
+ON DATABASE hr
+FROM hruser CASCADE;
+```   
+
+
+  
 
 
 
