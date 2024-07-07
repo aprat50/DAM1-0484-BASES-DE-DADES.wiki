@@ -76,7 +76,21 @@ El problema de les superclaus és que podem tenir atributs que no són necessari
 
 + Els dominis dels atributs de la clau forana han de coincidir amb el domini dels atributs de la clau primària referenciada.
 
-+ Entre els atributs de l’esquema d’una clau forana i els de la clau primària respectiva s’ha de poder establir una correspondència (concretament, una [bijecció](https://es.wikipedia.org/wiki/Biyecci%C3%B3n,_inyecci%C3%B3n_y_sobreyecci%C3%B3n)). Això vol dir que una clau forana sempre farà referència a una clau primària existent.
++ Entre els atributs de l’esquema d’una clau forana i els de la clau primària respectiva s’ha de poder establir una correspondència (concretament, una [bijecció](https://es.wikipedia.org/wiki/Biyecci%C3%B3n,_inyecci%C3%B3n_y_sobreyecci%C3%B3n)). Això vol dir que una clau forana sempre farà referència a una clau primària existent.  
+
+> Exemple:  
+> Diagrama ER:  
+>     
+> ![Model er empleat dept](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/d56ed7df-40cf-4000-ba7e-0a6e405310e7)   
+> Model relacional:         
+>   
+>    EMPLEAT(CodiEmpl, Nom, Cognom, CodiDept) ON {CodiDept} REFERENCIA DEPARTAMENT    
+>    DEPARTAMENT (CodiDept, Nom)   
+
+
+
+
+
 
 
 
