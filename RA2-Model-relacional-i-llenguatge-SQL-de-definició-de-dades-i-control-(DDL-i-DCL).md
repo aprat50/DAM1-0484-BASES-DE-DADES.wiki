@@ -173,7 +173,7 @@ Esquema bàsic de comunicació d'un SGBDR amb llenguatge SQL:
 
 ## SGBDR POSTGRESQL
 
-![LOGO](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/3b0db82e-9463-48b8-8cd7-fbd78488b68d)    
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/3b0db82e-9463-48b8-8cd7-fbd78488b68d" height="150">    
 
 **PostgreSQL** també anomenat Postgres és un sistema gestor de bases de dades relacional orientat a objectes i de codi obert. Està dissenyat per a gestionar una gran quantitat de càrregues de treball, des de màquines individuals fins a magatzems de dades o serveis web amb molts usuaris concurrents.   
 
@@ -192,6 +192,99 @@ Ofereix una infraestructura (Bases de dades + programació) Opensource necessàr
 + En altres mòduls més orientats a la programació es veu SqlServer i MySql.
 
 [Instal·lació i primeres passes amb PostgreSQL](https://drive.google.com/file/d/1PgmUFAq2lVmWVNs8JQ-cxB9yMfDJjTAV/view)
+
+## POSTGRESQL - CREACIÓ D'UNA BASES DE DADES
+
+### LA SENTÈNCIA CREATE DATABASE
+
+La primera sentència SQL que veurem serà la que ens permetrà crear una base de dades.
+
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA2%20Model%20relacionsl%20i%20llenguatges%20DDL%20i%20DCL/Recursos/Create%20database%20sentencia.png" width="500">  
+
++ Serà necessari tenir privilegis per crear bases de dades (CREATEDB) o bé ser l’usuari administrador (postgres).     
++ El nom de la base de dades no pot existir en el mateix SGBD.   
++ Postgresql disposa d’una base de dades plantilla anomenada template1 si no s’especifica el contrari les bases de dades es crearan amb les mateixes
+característiques de template1.  
+
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/e8540804-9bc4-4377-8da4-b1519ab53cbb)" width="700">
+
++ **OWNER**: Assigna el rol que serà el propietari de la base de dades. Si no s’especifica serà l’usuari de la connexió des d’on s’executi la sentencia
+CREATE DATABASE.   
++ **TEMPLATE**: Especifica la base de dades 'model' a partir de la que es crearà la nova base de dades, per defecte template1.    
++ **ENCODING**: Determina la codificació alfanumèrica que utilitzarà la base de dades Normalment UTF 8 (Unicode 8 bits)    
++ **LC_COLLATE** i **LC_CTYPE**: Influeixen en l’ordenació de les dades en funció de la codificació alfanumèrica utilitzada i de la configuració regional. [Postgresql Collation](https://www.postgresql.org/docs/current/collation.html)   
++ **TABLESPACE**: Especifica el nom de l’espai de treball (tablespace) de la base de dades. Es refereix a l'espai físic de disc on s’emmagatzemen les dades. Per defecte PostgreSQL té dos tablespace:   
+  + pg_default: on es guarden les dades d’usuari.   
+  + pg_global: on es guarden les dades globals.   
++ **CONNECTION_LIMIT**: Especifica el número de connexions concurrents. Per defecte 1, sense límit.   
++ **ALLOW_CONNECTIONS**: Especifica si s’admeten connexions a la base de dades. Si el valor és *false* llavors no podem connectar a la base de dades.   
++ **IS_TEMPLATE**: Si el valor és *true* qualsevol usuari podrà utilitzar la base de dades com a plantilla per la creació d’una altra base de dades.   
+
+> Exemple:    
+`CREATE
+DATABASE hr WITH
+ENCODING = 'UTF8'
+OWNER hr
+CONNECTION LIMIT 100;`
+
+### ALTRES COMANDES
+
+ALTER DATABASE *database_name* SET *configuration_parameter* = *value*;   
+
+ALTER DATABASE *database_name* WITH *option*;  
+`ALTER DATABASE testhrdb WITH CONNECTION LIMIT 100;`   
+
+ALTER DATABASE *database_name* RENAME TO *new_database_name*;   
+`ALTER DATABASE testdb2 RENAME TO testhrdb;`   
+
+ALTER DATABASE *database_name* OWNER TO *new_owner* | *current_user* | *session_user*;   
+`ALTER DATABASE testhrdb OWNER TO hr;`   
+
+ALTER DATABASE *database_name* SET TABLESPACE *new_tablespace*;  
+`ALTER DATABASE testhrdb SET TABLESPACE hr_default;`   
+
+DROP DATABASE [IF EXISTS] *database_name*; -- Elimina la base de dades.   
+`DROP DATABASE testdb1;`   
+
+No podem eliminar una base de dades si tenim alguna sessió oberta (usuaris que estan treballant amb la base de dades). Mitjançant sentències de consulta del diccionari de dades podem esbrinar si tenim connexions a la base de dades obertes i, fins hi tot, eliminar totes les sessions actives.   
+
+`SELECT FROM pg_stat_activity WHERE datname =='testdb1';`    
+
+`SELECT pg_terminate_backend(pg_stat_activity.pid)
+FROM pg_stat_activity
+WHERE pg_stat_activity.datname =='testdb1';`   
+
+### ESQUEMES DE LA BASE DE DADES (SCHEMA)   
+
+Un esquema és una col·lecció lògica d’objectes (taules, vistes, seqüències, indexs, etc.), per defecte cada usuari accedeix als objectes del seu
+esquema i pot accedir als objectes d’un altre usuari si aquest li concedeix privilegis.   
+
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/5265583d-ffb7-49b4-8fd7-88cd89ffec7c" width="350">      
+    
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/a263add4-de8f-4071-80f4-5c72c9d70d98" width="500">  
+
+AUTHORIZATION serà el propietari (OWNER) del nou esquema.   
+
+Postgresql per defecte crea l’esquema *public*.
+Per referir-nos a una taula d’un determinat schema haurem de posar lo com a prefix *<nom de l'esquema>.<nom de la taula>*: public.staff
+Podem consultar en quin esquema estem treballant:   
+`SELECT
+current_schema();`   
+Postgresql disposa del paràmetre *search_path* on indiquem els esquemes on ha de cercar els objectes de la base de dades. (Per defecte els esquemes public i els que són propietat de l'usuari que ha iniciat sessió a la base de dades).   
+`SHOW search_path;`   
+
+ 
+
+
+ 
+
+
+
+
+
+
+
+
 
 
 
