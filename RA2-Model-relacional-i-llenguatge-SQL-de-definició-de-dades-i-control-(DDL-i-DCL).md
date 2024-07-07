@@ -433,11 +433,12 @@ La sentència **REVOKE** ens permetrà treure permisos (o privilegis) sobre la b
 <img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/ea8f33dd-dce2-44ba-bdfa-6c904999e50a" width="500">   
 
 + Privilegis sobre les dades:    
-<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/3e36c5ab-00cc-4029-b7a2-2ef07187757d" width=500">   
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/3e36c5ab-00cc-4029-b7a2-2ef07187757d" width="500">   
 
-Les clàusules **CASCADE** o **RESTRICT** (per defecte) indiquen com s'han d'eliminar els possibles permisos que es revoquen a un usuari i que aquest pot haver donat a d'altres usuaris si té el privilegi WITH GRANT OPTION.
-+ CASCADE: Elimina els permisos en cascada a tots els usuaris a qui se'ls ha donat i als que ells puguin haver donat.   
-+ RESTRICT: No elimina el permis si hi ha d'altres usuaris que l'han rebut de l'usuari al que se li vol treure.    
+Les clàusules **CASCADE** o **RESTRICT** (per defecte) indiquen com s'han d'eliminar els possibles permisos que es revoquen a un usuari i que aquest pot haver donat a d'altres usuaris si té el privilegi WITH GRANT OPTION.   
++ CASCADE: Elimina els permisos en cascada a tots els usuaris a qui se'ls ha donat i als que ells puguin haver donat.      
++ RESTRICT: No elimina el permis si hi ha d'altres usuaris que l'han rebut de l'usuari al que se li vol treure.      
+
 Exemples:   
 
 ```sql
@@ -455,6 +456,29 @@ REVOKE GRANT OPTION FOR CONNECT
 ON DATABASE hr
 FROM hruser CASCADE;
 ```   
+
+## ROLS DE GRUP
+
+És habitual utilitzar rols per agrupar privilegis de diferents usuaris.   
+Normalment crearem un rol que representarà a un grup al que afegirem altres membres (rols amb login (usuaris) i/o rols de grup)   
+Per convenció un rol de grup serà aquell que no tindrà permís de Login.   
+
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/5a0465cb-2e75-48ab-8e8f-c92b9ba59fea" width="500">   
+
+Exemple:   
+
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/aff5bbcd-ed52-466f-bb1a-4b37ddfb05fd" width="550">  
+
+Un usuari pot tenir permisos sobre un objecte per si mateix o bé per estar en un rol de grup.    
+
+Exemple:   
+
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/bba52e21-bcf4-43cd-8649-3f3f4c84c2ce" width="500">   
+
+
+ 
+
+
 
 
   
