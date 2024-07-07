@@ -363,7 +363,7 @@ La sentència **GRANT** ens permetrà atorgar permisos (o privilegis) sobre la b
 
 Exemples:
 ```sql
-   GRANT USAGE ON SCHEMA hr TO calf;
+GRANT USAGE ON SCHEMA hr TO calf;
 ```   
 
 ```sql
