@@ -258,11 +258,12 @@ WHERE pg_stat_activity.datname =='testdb1';`
 
 Un esquema és una col·lecció lògica d’objectes (taules, vistes, seqüències, indexs, etc.), per defecte cada usuari accedeix als objectes del seu
 esquema i pot accedir als objectes d’un altre usuari si aquest li concedeix privilegis.   
-
+     
 <img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/5265583d-ffb7-49b4-8fd7-88cd89ffec7c" width="350">      
-    
-<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/a263add4-de8f-4071-80f4-5c72c9d70d98" width="500">  
 
+Sentència per a crear un nou esquema:      
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/a263add4-de8f-4071-80f4-5c72c9d70d98" width="500">  
+    
 AUTHORIZATION serà el propietari (OWNER) del nou esquema.   
 
 Postgresql per defecte crea l’esquema *public*.
