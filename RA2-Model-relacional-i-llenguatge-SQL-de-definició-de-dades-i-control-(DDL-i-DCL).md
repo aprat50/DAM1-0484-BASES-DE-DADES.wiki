@@ -86,12 +86,38 @@ El problema de les superclaus és que podem tenir atributs que no són necessari
 >   
 >    EMPLEAT(CodiEmpl, Nom, Cognom, CodiDept) ON {CodiDept} REFERENCIA DEPARTAMENT    
 >    DEPARTAMENT (CodiDept, Nom)   
+>   
+> ![Representació tabular](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA2%20Model%20relacionsl%20i%20llenguatges%20DDL%20i%20DCL/Recursos/Representacio%20relacional%20empleat%20dept.png)  
+
+## OPERACIONS AMB LES RELACIONS
+
+Les operacions habituals que realitzarem amb les relacions, i per tant amb les dades de la base de dades són les que identifiquem amb l'acrònim **CRUD** (de l'anglès Create, Read, Update i Delete).   
+
+### CONSULTA (READ) 
+
+Obtenció parametritzada de dades **sense que es vegin alterades** les emmagatzemades en la base de dades.
+
+### ACTUALITZACIÓ  
+
+Les operacions d'actualització realitzen canvis en les tuples que queden reflectits en les relacions de la base de dades.
+
++ **INSERCIÓ (CREATE)**: Afegeix una o més tuples a una relació determinada.    
++ **MODIFICACIÓ (UPDATE)**: Modifica el valor d’un o més atributs d’una o més tuples d’una relació determinada.    
++ **ESBORRAT (DELETE)**: Elimina una o més tuples d’una relació determinada.   
+
+## REGLES D'INTEGRITAT
+
+Anomenem **integritat** la propietat de les dades que permet representar correctament les situacions del món real que modelitzen.   
+Per tal que les dades siguin íntegres, cal garantir que siguin correctes, i també que estiguin senceres.   
+
+**Integritat de domini**: especifica que el valor de cada atribut A ha de ser un valor simple i del domini (A).     
+**Unicitat de clau primària**: No hi pot haver dues o més tuples amb la mateixa combinació de valors en els atributs que formen la clau primària d’una relació.    
+**Entitat de la	clau primària**: Cap atribut que formi part de la clau primària pot contenir valors nuls<sup>*</sup>.  
+
+> [!Important]   
+> **Integritat referencial**: la clau forana ha de coincidir amb la clau primària a la que referencia, o bé ser nul·la.   
+
+![Integritat referencial](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA2%20Model%20relacionsl%20i%20llenguatges%20DDL%20i%20DCL/Recursos/Representacio%20relacional%20empleat%20dept%20FK.png)   
 
 
-
-
-
-
-
-
-
+<sup>*</sup> Els SGBD proporcionen mecanismes per indicar que un cert atribut pot contenir un  valor especial anomenat NUL. Significa que l’atribut no té un valor específic. Per exemple l’atribut NOTA d’un alumne en un mòdul ha de poder contenir un valor NUL, ja que al principi de curs no sabem quina nota tindrà aquell alumne. El valor NUL en  aquest cas significaria: “Aquest alumne encara no té nota assignada.”   
