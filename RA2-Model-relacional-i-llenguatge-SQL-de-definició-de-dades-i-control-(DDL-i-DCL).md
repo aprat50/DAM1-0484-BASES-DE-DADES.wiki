@@ -357,7 +357,7 @@ DROP ROLE calf;
 
 La sentència **GRANT** ens permetrà atorgar permisos (o privilegis) sobre la base de dades, esquemes i objectes de la mateixa.   
 
-+ Privilegis de sistema:   
++ Privilegis de sistema: Permisos que s'atorguen sobre bases de dades i esquemes de la base de dades.
 
 <img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/18c4fed5-3936-47a0-9b38-3447fb90c8b7" width="500">  
 
@@ -385,6 +385,48 @@ WITH GRANT OPTION;
 
 Clàusula **WITH GRANT OPTION**: Indica que el rol que rep els privilegis podrà atorgar aquests privilegis a d'altres usuaris, sense aquesta clàusula un  rol que rep determinats permisos no pot donar-los a altres rols.  
  
++ Privilegis sobre les dades: Privilegis que s'atorguen sobre la manipulació i consulta de les dades d'una taula, vista, etc. Es poden donar sobre tot l'objecte (taula, vista, ...), o bé fins hi tot sobre determinats camps d'una taula o vista.     
+
+<img src="https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/a78cba1f-e06f-4f46-88f6-45d1bd460497" width="550">   
+
+Exemples:
+
+```sql
+GRANT SELECT
+ON candidates
+TO joe; 
+```   
+```sql
+GRANT INSERT, UPDATE, DELETE
+ON candidates
+TO joe;
+```   
+```sql
+GRANT ALL 
+ON ALL TABLES
+IN SCHEMA "public"
+TO joe;
+```   
+```sql
+GRANT SELECT ON employees
+TO PUBLIC; 
+```   
+```sql
+GRANT SELECT(first_name),UPDATE(hire_date)
+ON employees
+TO alice;
+```   
+```sql
+GRANT ALL PRIVILEGES
+ON departments
+TO manuel; 
+```   
+La clàusula PUBLIC indica que tothom (tots els rols de la base de dades) tindrà permisos, inclòs els rols que es puguin crear posteriorment.   
+Per defecte en crear una base de dades s'atorguen permisos públics sobre l'esquema PUBLIC.   
+
+
+
+
 
 
 
