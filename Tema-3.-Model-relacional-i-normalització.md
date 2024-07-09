@@ -131,6 +131,103 @@ EL SGBD vetllarà en tot moment per mantenir la integritat referencial, especial
 
 <sup>* Els SGBD proporcionen mecanismes per indicar que un cert atribut pot contenir un  valor especial anomenat NUL. Significa que l’atribut no té un valor específic. Per exemple l’atribut NOTA d’un alumne en un mòdul ha de poder contenir un valor NUL, ja que al principi de curs no sabem quina nota tindrà aquell alumne. El valor NUL en  aquest cas significaria: “Aquest alumne encara no té nota assignada.”</sup> 
 
+## NORMALITZACIÓ
+
+El disseny d’una base de dades pot ser una tasca molt complexa. Hi ha diferents metodologies que permeten abordar el problema de trobar l’esquema relacional que representi millor la realitat que es vol modelitzar.   
+
+Coneixem el model ER i el procés de traducció a un model relacional. Si es segueix aquesta metodologia el model final serà el correcte. Però no sempre serà així ja que a vegades hi ha dissenyadors que no voldran perdre el temps en un model ER o perquè s’ha hagut de modificar la base de dades per noves funcionalitats.   
+
+Situacions derivades de mals dissenys:   
+
++ Repetició de la informació.    
++ Impossibilitat de representar certa informació.   
+
+Situacions derivades de bons dissenys:
+
++ Emmagatzemar tota la informació necessària amb el mínim d’informació redundant.   
++ Millorar la consultabilitat de les dades.   
++ Minimitzar els problemes d’actualització.   
+
+La teoria de la **normalització** és un mètode que permet assegurar si un disseny relacional (tant si prové de la traducció d’un diagrama ER com si
+s’ha efectuat directament en el model relacional) és més o menys correcte.  
+
+La teoria de la normalització defineix les formes normals com a indicadors per avaluar el grau de normalitat de les relacions, i es diu que una relació està en una forma normal determinada quan satisfà un conjunt determinat de condicions.   
+
+### GRAUS DE NORMALITZACIÓ
+
+Hi ha diferents graus de normalitat i, per tant, de formes normals, les quals compleixen la relació d’inclusió, a mesura que augmenta el nivell de
+la forma normal, la relació ha de complir un conjunt de condicions més restrictiu i, per tant, continua verificant les condicions de les formes normals de nivell inferior.
+
+![Diagrama formes normals](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/Diagrama%20Formes%20Normals.png) 
+
+En aquest curs veurem fins a la 3<sup>a</sup> forma normal.
+
+### 1FN - PRIMERA FORMA NORMAL   
+
+Una relació està en primera forma normal (1FN) **si tots els atributs són atòmics**. 
+> [!Note]
+> Un atribut és atòmic si els elements del domini son simples e indivisibles. 
+
+> [!Important]  
+> El procés que s’ha de seguir per assolir una 1FN és afegir tantes files com sigui necessari per a cadascun dels diferents valors del camp o camps que
+tinguin valors no atòmics.  
+
+> Exemple:  
+> Relació amb atributs multivalor, no està en 1FN.  
+> ![Exemple 1FNa](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/1FN%20Exemple%201.PNG)   
+> 
+> Relació actualitzada a 1FN   
+> ![Exempel 1FNb](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/1FN%20Exemple%202.PNG)   
+
+### 2FN - SEGONA FORMA NORMAL   
+
+Una relació està en segona forma normal (2FN) **si està en 1FN i tot atribut que no pertany a la clau té dependència funcional total de la clau**. És a dir, tots els atributs que no son clau principal han de dependre únicament de la clau principal.   
+
+>[!Note]   
+> Una dependencia funcional 𝑥→𝑦 és completament funcional si en eliminar els atributs A de X significa que la dependencia no es mantinguda, això és que:   
+![image](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/assets/113371303/791efc2a-cd14-4ceb-8ded-81e5967980a2)  
+
+> [!Important]  
+> El procés que s’ha de seguir per assolir una 2FN és dividir la relació (conservant la informació i les dependències) en tantes relacions com sigui
+necessari de manera que cada relació verifiqui que els seus atributs no-clau tenen dependència funcional total de la clau.
+
+> Exemple:  
+> Relació anterior en 1FN:  
+> ![Exemple 1FNb](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/1FN%20Exemple%202.PNG)   
+> Relacions obtingudes en el procés de normalitzar a 2FN:
+> ![Exemple 2FNa](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/2FN%20Exemple%201.PNG)  
+>   
+> ![Exemple 2FNb](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/2FN%20Exemple%202.PNG)  
+>  
+> ![Exemple 2FNc](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/2FN%20Exemple%203.PNG)   
+
+### 3FN - TERCERA FORMA NORMAL
+
+Una relació està en tercera forma normal (3FN) **si està en 2FN i cap atribut que no pertany a la clau depèn transitivament de la clau**. 
+
+> [!Note]
+> Una dependencia funcional X → Y en un esquema de relació R és una dependencia transitiva si existeix un conjunt d'atributs Z que no és un subconjunt d'alguna clau de R, on es manté X → Z i Z → Y.
+
+> [!Important]
+> El procés que s’ha de seguir per assolir una 3FN és dividir la relació (conservant la informació i les dependències) en noves relacions més simples, de manera que cada relació verifiqui que cap dels seus atributs no clau depèn transitivament de la clau.
+
+> Exemple:   
+> Analitzem la relació Comanda de l'exemple anterior, està en 2FN però conté el país del proveïdor PaisProv, aquest atribut depèn transitivament de Num a través de NomProv, per tant no està en 3FN.   
+> Així doncs per passar a 3FN dividirem la relació creant noves relacions de manera que en cada una d'elles cap atribut no clau depengui transitivament de la clau.    
+> Aquestes serien les relacions obtingudes en 3FN:   
+> ![Exemple 3FN](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/blob/master/RA6%20Model%20entitat-relaci%C3%B3%20i%20normalitzaci%C3%B3/Recursos/3FN%20Exemple.PNG) 
+
+## DESNORMALITZACIÓ
+
+La desnormalització és pot definir com la introducció de redundàncies de forma controlada en una bases de dades, per tal de fer més eficients alguns
+processos que, altrament, farien que globalment el rendiment del sistema resultés poc òptim.
+
+El que hem vist de disseny de bases de dades és des d’un punt de vista acadèmic. Moltes vegades haurem de “renunciar” a un disseny normalitzat per millorar rendiments o per complir requisits legals. 
+
+
+
+
+
 ## BASES DE DADES RELACIONALS I LLENGUATGE SQL (STRUCTURED QUERY LANGUAGE)
 
 ## SISTEMES GESTORS DE BASES DE DADES RELACIONALS (RDBMS)
