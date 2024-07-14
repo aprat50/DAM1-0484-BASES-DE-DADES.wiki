@@ -328,7 +328,7 @@ Paraules reservades:
   	ename	VARCHAR(10) NOT NULL,
   	job	VARCHAR(9),
   	mgr	NUMERIC(4),
-  	hiredate	DATE,
+  	hiredate DATE,
   	sal	NUMERIC(7,2),
    	comm	NUMERIC(7,2),
   	deptno	NUMERIC(7,2) NOT NULL,
@@ -337,10 +337,26 @@ Paraules reservades:
         ON DELETE CASCADE);
 ```   
 
+### CONSTRAINT CHECK     
+Defineix una condició que ha de satisfer cada fila. Aquesta *constraint* es pot definir, bé en l'àmbit de taula o bé, en l'àmbit de columna:
 
-
-
-   
+> Exemple:   
+```sql   
+  CREATE TABLE dept(
+     deptno NUMERIC(2) PRIMARY KEY ,
+     dname VARCHAR(14),
+     loc VARCHAR(13),
+     CONSTRAINT check_deptno_ok  
+     CHECK (deptno BETWEEN 10 AND 99),
+     CONSTRAINT check_dname_ok
+     CHECK (dname = UPPER(dname)));  
+```    
+```sql    
+  CREATE TABLE emp (
+    empno    NUMERIC(4) PRIMARY KEY,
+    empname  VARCHAR(20),
+    es_jefe  CHAR(1) CHECK (es_jefe IN('S','N')));
+```    
 
 
 
