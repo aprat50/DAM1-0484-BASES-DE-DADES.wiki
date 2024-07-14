@@ -32,7 +32,7 @@ La sentència especifica:
 
 <img src="https://github.com/user-attachments/assets/54254270-6055-4919-9ccf-8076edaf202c" width="500">   
 
-> Exemple:   
+> Exemple:
 ```sql
  CREATE TABLE accounts (
         user_id serial PRIMARY KEY,
