@@ -138,6 +138,39 @@ Podem eliminar columnes.
   DROP COLUMN job_id;
 ```   
 
+### ELIMINACIÓ D'UNA TAULA    
+
+S'esborren totes les dades i l'estructura de la taula. Tots els índexs de la taula s'esborren.   
+
+<img src="https://github.com/user-attachments/assets/0e7889e2-1662-48b6-9d4c-150bb29f376d" width="600">   
+
+Si existeixen altres objectes relacionats amb la taula (vistes, triggers, funcions...) mitjançant les clàusules **CASCADE** i **RESTRICT** inidicarem com s'ha de comportar la sentència, amb CASCADE forcem l'eliminació de la taula i de totes les seves dependències, en canvi, amb l'opció per defecte RESTRICT no s'eliminarà la taula si existeixen dependències.
+
+> Exemple:    
+```sql   
+  DROP TABLE IF EXISTS author;
+```   
+La clàusula IF EXISTS força al sistema a verificar si la taula existeix, en cas afirmatiu executa la sentència, en cas negatiu no fa res. Sense aquesta clàusula si la taula no existeix el sistema ens tornaria un error.    
+
+### CANVIAR EL NOM D'UNA TAULA    
+
+Per canviar el nom d'una taula, vista, seqüència o sinònim, executarem la instrucció ALTER [objecte] ... RENAME.
+Per poder canviar el nom d'un objecte s'ha de ser el propietari de l'objecte.    
+
+<img src="https://github.com/user-attachments/assets/a6ca9435-4d01-4f7c-820b-773eaee8cffd" width="600">    
+
+### ADDICIÓ DE COMENTARIS EN UNA TAULA    
+
+Podem afegir comentaris a una taula o columna amb la comanda COMMENT ON.
+
+> Exemples:    
+```sql   
+  COMMENT ON TABLE emp 
+  IS 'Employee Information'; 
+
+  COMMENT ON COLUMN emp.id
+  IS 'Column id Information';
+```   
 
 
 
