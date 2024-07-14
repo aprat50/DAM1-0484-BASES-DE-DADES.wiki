@@ -41,7 +41,17 @@ La sentència especifica:
         email VARCHAR 255 UNIQUE NOT NULL,
         created_on TIMESTAMP NOT NULL,
         last_login TIMESTAMP);    
-```    
+```   
+
+Podem realitzar una consulta sobre el diccionari de dades per a verificar que la taula s'ha creat correctament:
+```sql
+  SELECT table_name, column_name, data_type
+  FROM information_schema.columns
+  WHERE table_name ='accounts';
+```   
+
+
+ 
 
 
 
