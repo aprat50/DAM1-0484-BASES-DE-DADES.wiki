@@ -115,7 +115,8 @@ Utilitzarem la sentència **ALTER TABLE** per:
 
 Addició d'una columna:   
 
-<img src="https://github.com/user-attachments/assets/d1eecb8c-2a96-44c8-b448-53da9057410c" width="500">  
+<img src="https://github.com/user-attachments/assets/d1eecb8c-2a96-44c8-b448-53da9057410c" width="500">    
+
 > Exemple:      
 ```sql
  ALTER TABLE dept30
