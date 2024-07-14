@@ -120,7 +120,7 @@ Addició d'una columna:
 ```sql
  ALTER TABLE dept30
  ADD COLUMN job VARCHAR(9);
-```
+```    
 La nova columna passa a ser l'última.   
 
 Podem canviar el tipus de dada, mida i valor per defecte d'una columna. Si canvia el valor per defecte, afecta només posteriors insercions a la taula.
