@@ -5,6 +5,7 @@ Recordem que un esquema és una agrupació lògica d'objectes SQL.
 
 ### Objectes de la base de dades
 
-![Objectes bdd](https://github.com/user-attachments/assets/fbfa40a8-5a5b-4489-b71b-7cd3ec060c37)   
+<img src="https://github.com/user-attachments/assets/fbfa40a8-5a5b-4489-b71b-7cd3ec060c37" width="500">   
+  
 
 
