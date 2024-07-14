@@ -22,7 +22,7 @@ Noms de taules i columnes:
 
 Per executar aquesta sentència l'usuari ha de tenir:   
 
-+ El privilegi CREATE per a l'esquema on es vol crear la taula.
++ El privilegi *CREATE* per a l'esquema on es vol crear la taula.
 + Una àrea d'emmagatzematge.
 
 La sentència especifica:   
@@ -101,7 +101,7 @@ Diccionari de dades:
   INSERT INTO fruits(id,name)
   VALUES(DEFAULT,'Apple');
 ```   
-
+### LA SENTÈNCIA ALTER TABLE
 
 
 
