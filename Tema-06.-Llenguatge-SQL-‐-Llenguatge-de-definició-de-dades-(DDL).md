@@ -83,11 +83,11 @@ Diccionari de dades:
   + BIGSERIAL (8 bytes d'1 a 9.223.372.036.854.775.807) 
 + Les columnes tipus SERIAL generen un valor automàtic, però podem assignar-li un valor explícitament.
 
-[Postgresql Sequences](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-sequences/)   
+>Veure: [Postgresql Sequences](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-sequences/)   
 
 + A partir de la versió 10 s'introdueix la clàusula **GENERATED AS IDENTITY** que permet generar valors auto-incrementals sobre qualsevol columna de tipus SMALLINT, INT o BIGINT. (Aquesta opció s'explicarà amb més detall en el tema 9 Llenguatge DML quan veiem les sentències d'inserció de files en una taula).   
 
-[Postgresql Identity Column](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-identity-column/)    
+> Veure: [Postgresql Identity Column](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-identity-column/)    
 
 > Exemple: 
 ```sql
