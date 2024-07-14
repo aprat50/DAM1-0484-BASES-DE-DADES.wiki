@@ -101,7 +101,47 @@ Diccionari de dades:
   INSERT INTO fruits(id,name)
   VALUES(DEFAULT,'Apple');
 ```   
-### LA SENTÈNCIA ALTER TABLE
+### LA SENTÈNCIA ALTER TABLE   
+
+Utilitzarem la sentència **ALTER TABLE** per:    
+
++ Afegir una nova columna.    
++ Modificar una columna existent.   
++ Definir un valor per defecte a una columna.   
++ Esborrar una columna.   
++ Canviar el nom d'una columna.    
+
+<img src="https://github.com/user-attachments/assets/842f26f3-20ec-4e57-9ddb-f72b0a307001" width="600">   
+
+Addició d'una columna:   
+
+<img src="https://github.com/user-attachments/assets/d1eecb8c-2a96-44c8-b448-53da9057410c" width="500">  
+> Exemple:    
+```sql
+ ALTER TABLE dept30
+ ADD COLUMN job VARCHAR(9);
+```
+La nova columna passa a ser l'última.   
+
+Podem canviar el tipus de dada, mida i valor per defecte d'una columna. Si canvia el valor per defecte, afecta només posteriors insercions a la taula.
+> Exemple:    
+```sql
+  ALTER TABLE dept30
+  ALTER COLUMN ename TYPE VARCHAR(15);
+```   
+
+Podem eliminar columnes.
+> Exemple:    
+```sql
+  ALTER TABLE dept80
+  DROP COLUMN job_id;
+```   
+
+
+
+
+
+
 
 
 
