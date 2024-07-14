@@ -171,6 +171,91 @@ Podem afegir comentaris a una taula o columna amb la comanda COMMENT ON.
   COMMENT ON COLUMN emp.id
   IS 'Column id Information';
 ```   
+## RESTRICCIONS (CONSTRAINTS)    
+
+Les **restriccions** o *constraints* forcen regles en l'àmbit de taula. Les *constraints* prevenen l'esborrament d'una taula si hi ha dependències.
+Són vàlids els tipus de restriccions següents:   
+ 
++ NOT NULL     
++ UNIQUE   
++ PRIMARY KEY   
++ FOREIGN KEY    
++ CHECK    
++ DEFAULT    
+
+Podem assignar un nom a la restricció, en cas contrari el servidor en generarà un usant el format *table-name_pkey*. Es pot crear una restricció en el moment de **crear la taula**, o bé, **després que la taula ja ha estat creada**. Es pot definir una restricció, en **l'àmbit de columna** o en **l'àmbit de taula**. Podrem consultar les *constraints* mitjançant el diccionari de dades.     
+
+<img src="https://github.com/user-attachments/assets/fd9812d5-6c09-414a-b40f-419e2e9c477d" width="500">    
+
+> Exemple:    
+```sql   
+  CREATE TABLE emp(
+         empno NUMERIC(4),
+         empname VARCHAR(10),
+         deptno NUMERIC(7,2) NOT NULL,
+  CONSTRAINT emp_empno_pk PRIMARY KEY (empno));
+```   
+Les *constraint* es poden definir en l'àmbit de columna:   
+
+<img src="https://github.com/user-attachments/assets/f43f9a8d-118d-42fa-898f-e05e7b3f7fec" width="500">   
+
+O bé, es poden definir en l'àmbit de taula:    
+
+<img src="https://github.com/user-attachments/assets/cd15a71b-bf34-44ce-b4f2-560e1a17f8ab" width="500">    
+
+### CONSTRAINT NOT NULL    
+
+Assegura que els valors NULL no seran permesos per a la columna. La constraint NOT NULL es defineix sempre en l'àmbit de columna.     
+
+<img src="https://github.com/user-attachments/assets/ac925994-d9a0-49f1-8d8d-238f4e21ca25" width="450">    
+
+> Exemple    
+```sql   
+  CREATE TABLE emp( 
+     empno NUMERIC(4),
+     ename VARCHAR(10) NOT NULL,
+     job VARCHAR(9),
+     mgr NUMERIC(4),
+     hiredate DATE,
+     sal NUMERIC(7,2),
+     comm NUMERIC(7,2),
+     deptno NUMERIC(7,2) NOT NULL);
+```    
+
+### CONSTRAINT UNIQUE KEY   
+
+Assegura que els valors d'una columna, o la combinació de valors de diverses columnes, no es puguin repetir, és a dir, que siguin únics.   
+
+<img src="https://github.com/user-attachments/assets/e9acd58c-6bc6-44e3-a140-2e468a023df0" width="450">   
+
+Aquesta *constraint* es pot definir, bé en l'àmbit de taula o bé, en l'àmbit de columna:     
+
+> Exemples:    
+```sql    
+ CREATE TABLE dept(
+   deptno NUMERIC(2),
+   dname VARCHAR (14),
+   loc VARCHAR (13),
+   CONSTRAINT dept_dname_uk UNIQUE(dname));
+```   
+```sql   
+ CREATE TABLE dept(
+   deptno NUMERIC(2),
+   dname VARCHAR(14) UNIQUE,
+   loc VARCHAR(13));
+```    
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
