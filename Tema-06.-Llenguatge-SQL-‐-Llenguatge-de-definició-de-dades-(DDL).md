@@ -358,6 +358,10 @@ Defineix una condició que ha de satisfer cada fila. Aquesta *constraint* es pot
     es_jefe  CHAR(1) CHECK (es_jefe IN('S','N')));
 ```    
 
+La sintaxi és igual que la que utilitzem en una clàusula WHERE d'una consulta: <nom-del-camp> condició <valor>
+> Veure: [Clàusula Where](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/)   
+
+
 
 
 
