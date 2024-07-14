@@ -54,6 +54,26 @@ Podem realitzar una consulta sobre el diccionari de dades per a verificar que la
 
 <img src="https://github.com/user-attachments/assets/909549ee-b43a-4694-9884-703165c31a3c" width="500">   
 
+### TAULES DE LA BASE DE DADES
+
+Taules d'usuari:
+
++ Recopilació de taules creades i mantingudes per l'usuari.   
++ Contenen informació d’usuari.   
+
+Diccionari de dades:   
+
++ Recopilació de taules creades i mantingudes pel servidor de PostgreSQL.   
++ Contenen informació de la base de dades.   
+
+> Exemple, consulta en el diccionari de dades de la informació de les taules propietat d'un usuari.
+```sql
+  SELECT *
+  FROM pg_catalog.pg_tables
+  WHERE schemaname != 'pg_catalog' AND
+        schemaname != 'information_schema';
+```    
+
 
 
  
