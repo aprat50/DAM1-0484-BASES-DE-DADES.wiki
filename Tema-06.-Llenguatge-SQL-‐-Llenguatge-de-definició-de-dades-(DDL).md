@@ -32,6 +32,16 @@ La sentència especifica:
 
 <img src="https://github.com/user-attachments/assets/54254270-6055-4919-9ccf-8076edaf202c" width="500">   
 
+> Exemple:
+> ```sql
+> ``` CREATE TABLE accounts (
+        user_id serial PRIMARY KEY,
+        username VARCHAR (50) UNIQUE NOT NULL,
+        password VARCHAR 50 NOT NULL,
+        email VARCHAR 255 UNIQUE NOT NULL,
+        created_on TIMESTAMP NOT NULL,
+        last_login TIMESTAMP); ``` 
+
 
 
 
