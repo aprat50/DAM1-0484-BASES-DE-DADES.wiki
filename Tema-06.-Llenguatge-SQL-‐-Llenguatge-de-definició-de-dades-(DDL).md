@@ -244,6 +244,103 @@ Aquesta *constraint* es pot definir, bé en l'àmbit de taula o bé, en l'àmbit
    dname VARCHAR(14) UNIQUE,
    loc VARCHAR(13));
 ```    
+Podem definir múltiples columnes, en aquest cas el que no es pot repetir és qualsevol combinació de valors de les múltiples columnes.
+```sql    
+ CREATE TABLE dept(
+   deptno NUMERIC(2),
+   dname  VARCHAR(14),
+   loc	  VARCHAR(13),
+   CONSTRAINT dept_dname_uk UNIQUE(dname,loc));
+```    
+
+### CONSTRAINT PRIMARY KEY   
+
+Estableix quina columna o conjunt de columnes seran la clau primària de la taula. Recordem que els valors de la clau primària han de ser únics i no pot tenir valors NULL.    
+
+<img src="https://github.com/user-attachments/assets/e02cfec7-2df3-4998-8e61-02577ca77ca2" width="500">    
+
+Aquesta *constraint* es pot definir, bé en l'àmbit de taula o bé, en l'àmbit de columna:     
+
+> Exemples:    
+```sql   
+CREATE TABLE dept(
+ deptno NUMERIC(2),
+ dname	VARCHAR(14),
+ loc	VARCHAR(13),
+ CONSTRAINT dept_deptno_pk PRIMARY KEY(deptno));
+```   
+```sql   
+CREATE TABLE dept(
+ deptno NUMERIC(2) CONSTRAINT dept_deptno_pk PRIMARY KEY,
+ dname	VARCHAR(14),
+ loc	VARCHAR(13));
+```   
+
+Quan tenim una clau primària múltiple la única opció és definir-la en l'àmbit de taula.    
+
+> Exemple:    
+```sql    
+CREATE TABLE pelicula_actor(
+ IdPeli   NUMERIC(4),
+ IdActor  NUMERIC(5),
+ fecha	  DATE,
+ PRIMARY KEY(IdPeli, IdActor));
+```    
+### CONSTRAINT FOREIGN KEY   
+
+Estableix quina columna o conjunt de columnes seran una clau forana. Recordem que els valors de la clau forana han d'existir en la columna que referencien o bé ser NULL.    
+
+<img src="https://github.com/user-attachments/assets/baec4e2f-f9b9-4735-bfc1-b6f8baf2fbd8" width="700">    
+
+Aquesta *constraint* es pot definir, bé en l'àmbit de taula o bé, en l'àmbit de columna:   
+
+> Exemples:    
+```sql     
+  CREATE TABLE emp(
+  	empno 	NUMERIC(4) PRIMARY KEY,
+  	ename	VARCHAR(10) NOT NULL,
+  	deptno	NUMERIC(7,2) NOT NULL,
+  	sal	NUMERIC(7,2),
+  	CONSTRAINT emp_deptno_fk FOREIGN KEY (deptno)
+ 		REFERENCES dept (deptno));
+```   
+```sql    
+  CREATE TABLE emp(
+    empno NUMERIC(4) PRIMARY KEY,
+    ename VARCHAR(10) NOT NULL,
+    deptno NUMERIC(7,2) NOT NULL CONSTRAINT emp_deptno_fk REFERENCES dept(deptno),
+    sal NUMERIC(7,2),
+    comm NUMERIC(7,2));  
+```    
+
+Paraules reservades:    
+
++ FOREIGN KEY: Defineix la columna a la taula filla a nivell de constraint de taula.    
++ REFERENCES : Identifica la taula i columna a la taula.    
++ ON DELETE CASCADE : Permet esborrar a la taula pare i esborrar registres dependents de la taula filla.    
++ ON DELETE SET NULL|SET DEFAULT : Converteix els valors de clau aliena dependents en valors nuls, en el seu valor per defecte.    
++ ON DELETE RESTRICT|NO ACTION : No permet esborrar a la taula pare si existeixen valors dependents de la taula filla.    
+
+> Una altre exemple:    
+```sql    
+  CREATE TABLE emp(				
+  	empno 	NUMERIC(4) PRIMARY KEY,
+  	ename	VARCHAR(10) NOT NULL,
+  	job	VARCHAR(9),
+  	mgr	NUMERIC(4),
+  	hiredate	DATE,
+  	sal	NUMERIC(7,2),
+   	comm	NUMERIC(7,2),
+  	deptno	NUMERIC(7,2) NOT NULL,
+ 	CONSTRAINT emp_deptno_fk FOREIGN KEY (deptno)
+ 	REFERENCES dept (deptno)
+        ON DELETE CASCADE);
+```   
+
+
+
+
+   
 
 
 
