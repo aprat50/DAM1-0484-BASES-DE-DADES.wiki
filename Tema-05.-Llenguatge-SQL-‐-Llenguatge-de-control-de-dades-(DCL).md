@@ -104,6 +104,10 @@ La seguretat en la base de dades es classifica en dues categories:
 
 + **Seguretat de les dades**: Controla l’accés i ús de la base de dades a nivell d’objectes (permisos de consulta i modificació sobre taules, vistes, etc.)   
 
+## EL LLENGUATGE DCL (DATA CONTROL LANGUAGE)   
+
+El Llenguatge de Control de Dades es el sublenguatge SQL responsable de les tasques administratives de control de la pròpia base de dades, especialment la gestió d'usuaris i/o rols i la concesió i revocació de permisos de base de dades per als usuaris.   
+
 ## GESTIÓ D'USUARIS - ROLS
 
 A diferencia d’altres SGBD Postgresql no treballa amb el concepte d’usuari sinó amb el concepte de **rol**.
