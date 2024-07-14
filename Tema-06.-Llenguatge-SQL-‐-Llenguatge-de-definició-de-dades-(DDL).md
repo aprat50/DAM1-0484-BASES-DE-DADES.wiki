@@ -7,5 +7,33 @@ Recordem que un esquema és una agrupació lògica d'objectes SQL.
 
 <img src="https://github.com/user-attachments/assets/fbfa40a8-5a5b-4489-b71b-7cd3ec060c37" width="500">   
   
+## GESTIÓ DE TAULES EN LA BASE DE DADES
 
+### NOMS DELS OBJECTES DE LA BASE DE DADES
+
+Noms de taules i columnes:
+
++ Han de començar per una lletra.    
++ Només han de contenir A Z, a z, 0 9, _, $, i #.    
++ No es pot duplicar el nom d'un altre objecte que sigui propietat del mateix usuari.    
++ No ha de ser una paraula reservada del Servidor Postgresql.   
+
+### LA SENTÈNCIA CREATE TABLE    
+
+Per executar aquesta sentència l'usuari ha de tenir:   
+
++ El privilegi CREATE per a l'esquema on es vol crear la taula.
++ Una àrea d'emmagatzematge.
+
+La sentència especifica:   
+
++ Nom de taula    
++ Per a les columnes: nom, tipus de dada i mida. Addicionalment, pot especificar certes restriccions (aquest tema es tractarà més endavant).
+
+<img src="https://github.com/user-attachments/assets/54254270-6055-4919-9ccf-8076edaf202c" width="500">   
+
+
+
+
+  
 
