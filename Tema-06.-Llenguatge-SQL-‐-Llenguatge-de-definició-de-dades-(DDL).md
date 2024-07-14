@@ -50,6 +50,11 @@ Podem realitzar una consulta sobre el diccionari de dades per a verificar que la
   WHERE table_name ='accounts';
 ```   
 
+### ALGUNS TIPUS DE DADES   
+
+<img src="https://github.com/user-attachments/assets/909549ee-b43a-4694-9884-703165c31a3c" width="500">   
+
+
 
  
 
