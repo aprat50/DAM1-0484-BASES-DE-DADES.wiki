@@ -73,6 +73,36 @@ Diccionari de dades:
   WHERE schemaname != 'pg_catalog' AND
         schemaname != 'information_schema';
 ```    
+### COLUMNES AUTO-INCREMENTALS
+
++ Utilitzarem el tipus de dada **SERIAL** per definir columnes auto-incrementals. El tipus de dada serà enter.      
++ Es generarà un objecte **SEQUENCE** associat a la columna auto-incremental.    
++ Hi ha 3 tipus de dada SERIAL:   
+  + SMALLSERIAL (2 bytes d'1 a 32767)    
+  + SERIAL (4 bytes d'1 a 2.147.483.647)   
+  + BIGSERIAL (8 bytes d'1 a 9.223.372.036.854.775.807) 
++ Les columnes tipus SERIAL generen un valor automàtic, però podem assignar-li un valor explícitament.
+
+[Postgresql Sequences](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-sequences/)   
+
++ A partir de la versió 10 s'introdueix la clàusula **GENERATED AS IDENTITY** que permet generar valors auto-incrementals sobre qualsevol columna de tipus SMALLINT, INT o BIGINT. (Aquesta opció s'explicarà amb més detall en el tema 9 Llenguatge DML quan veiem les sentències d'inserció de files en una taula).   
+
+[Postgresql Identity Column](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-identity-column/)    
+
+> Exemple: 
+```sql
+  CREATE TABLE fruits(
+     id SERIAL PRIMARY KEY,
+     name VARCHAR NOT NULL);
+```   
+
+> Per inserir un element indicarem que li doni el valor per defecte perquè generi l'autoincremental.
+```sql
+  INSERT INTO fruits(id,name)
+  VALUES(DEFAULT,'Apple');
+```   
+
+
 
 
 
