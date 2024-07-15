@@ -362,6 +362,53 @@ La sintaxi és igual que la que utilitzem en una clàusula WHERE d'una consulta:
 > Veure: [Clàusula Where](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/)   
 
 
+### CONSTRAINT DEFAULT
+
+Aquesta clàusula defineix un valor per defecte quan no s’informa el valor de la columna de forma explícita. Aquesta clàusula sempre es defineix a nivell de columna.
+
+> Exemple:   
+```sql   
+   CREATE TABLE products (
+      product_no integer,
+      name text,
+      price numeric DEFAULT 9.99);
+```   
+
+### AFEGIR/ELIMNAR I ACTIVAR/DESACTIVAR CONSTRAINTS
+
+Mitjançant la comanda ALTER TABLE podem afegir *constraints* a la nostra taula, eliminar-les o bé, activar-les i/o desactivar-les. Normalment haurem de saber el nom associat a la *constraint*, ja sigui un valor conegut o el que li ha assignat el sistema per defecte, ho podem saber consultant el diccionari de dades.       
+
+<img src="https://github.com/user-attachments/assets/dff491b3-281e-4af4-9853-b43561ce771e" width="500">   
+
+> Exemple:    
+```sql    
+   ALTER TABLE emp
+   ADD CONSTRAINT emp_mgr_fk
+   FOREIGN KEY (mgr) REFERENCES emp(empno);
+```    
+> Exemple, eliminar una *constraint*:    
+```sql    
+   ALTER TABLE emp
+   DROP CONSTRAINT emp_mgr_fk; 
+```    
+> Algunes constraint, com la clau primària es poden eliminar sense necessitat de referenciar-les pel seu nom.
+```sql    
+   ALTER TABLE dept
+   DROP PRIMARY KEY;    
+```    
+Finalment, ens pot ser útil en algun moment determinat desactivar alguna constraint (per exemple una check constraint), i en qualsevol moment tornar-la a habilitar o activar.
+> Exemple:    
+```sql    
+   ALTER TABLE emp
+   DISABLE CONSTRAINT emp_empno_p k;
+```   
+```sql   
+   ALTER TABLE emp
+   ENABLE CONSTRAINT emp_empno_p k;
+```    
+
+
+
 
 
 
