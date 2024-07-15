@@ -376,7 +376,7 @@ Aquesta clàusula defineix un valor per defecte quan no s’informa el valor de 
 
 ### AFEGIR/ELIMNAR I ACTIVAR/DESACTIVAR CONSTRAINTS
 
-Mitjançant la comanda ALTER TABLE podem afegir *constraints* a la nostra taula, eliminar-les o bé, activar-les i/o desactivar-les. Normalment haurem de saber el nom associat a la *constraint*, ja sigui un valor conegut o el que li ha assignat el sistema per defecte, ho podem saber consultant el diccionari de dades.       
+Mitjançant la comanda ALTER TABLE podem afegir *constraints* a la nostra taula, eliminar-les o bé, activar-les i/o desactivar-les.    
 
 <img src="https://github.com/user-attachments/assets/dff491b3-281e-4af4-9853-b43561ce771e" width="500">   
 
@@ -393,7 +393,14 @@ Mitjançant la comanda ALTER TABLE podem afegir *constraints* a la nostra taula,
 ```sql    
    ALTER TABLE emp
    DROP CONSTRAINT emp_mgr_fk; 
-```    
+```   
+
+Normalment haurem de saber el nom associat a la *constraint*, ja sigui un valor conegut o el que li ha assignat el sistema per defecte, ho podem saber consultant el diccionari de dades.       
+```sql
+   SELECT *
+      FROM pg_catalog.pg_constraint; 
+```   
+  
 > Algunes constraint, com la clau primària es poden eliminar sense necessitat de referenciar-les pel seu nom.
 ```sql    
    ALTER TABLE dept
