@@ -380,6 +380,9 @@ Mitjançant la comanda ALTER TABLE podem afegir *constraints* a la nostra taula,
 
 <img src="https://github.com/user-attachments/assets/dff491b3-281e-4af4-9853-b43561ce771e" width="500">   
 
+<img src="https://github.com/user-attachments/assets/c8470239-c17b-4a73-ac0a-6eaca32f9862" width="500">    
+
+
 > Exemple:    
 ```sql    
    ALTER TABLE emp
