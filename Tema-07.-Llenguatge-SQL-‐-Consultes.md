@@ -19,16 +19,32 @@ A les "paraules reservades" del llenguatge que ens permeten estructura les sent�
 Clàusules bàsiques:   
 
 + **SELECT**: Identifica quines columnes.    
-+ **FROM**: Identifica quines taules[^1].   
-       
-[^1]: En alguns SGBD com Postgresql aquesta clàusula no és obligatòria.   
-
++ **FROM**: Identifica quines taules. 
+> [!Note]    
+> En alguns SGBD com Postgresql la clàusula FROM no és obligatòria.     
+> Llavors la sentència SQL no fa referència a cap taula.    
+   
 > Exemple:
-> Selecciona totes les files de la taula *dept*     
-```sql    
-  SELECT * 
-  FROM dept
-```    
+> Selecciona totes les files de la taula *departments*     
+> ```sql    
+>  SELECT * 
+>  FROM departments
+> ```    
+> <img src="https://github.com/user-attachments/assets/1e996a9e-a5b5-4684-839d-5a918d00f587" width="300">   
+
+> Exemple:    
+> Selecciona determinades columnes de la taula *departments*    
+> ```sql   
+>   SELECT DEPARTMENT_ID, LOCATION_ID
+>   FROM DEPARTMENTS; 
+> ```    
+> <img src="https://github.com/user-attachments/assets/1b5092f4-7c08-4607-bcc4-a5776c091b6e" width="200">   
+
+
+
+
+
+
 
 
 
