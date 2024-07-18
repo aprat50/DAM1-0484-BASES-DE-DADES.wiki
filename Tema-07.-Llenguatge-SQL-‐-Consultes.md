@@ -450,6 +450,8 @@ En el llenguatge SQL tenim dos tipus de funcions, les anomenades funcions d'una 
 + Accepten com entrada una cadena de caràcters.     
 + Retornen com a sortida una cadena de caràcters o un nombre.    
 
+[Postgresql String Functions](https://www.postgresqltutorial.com/postgresql-string-functions/)     
+
 #### MANIPULACIÓ DE MAJÚSCULES/MINÚSCULES    
 
 <img width="500" src="https://github.com/user-attachments/assets/6dbb4f5f-44ed-42f3-8e46-4eb3614bb968">     
@@ -478,87 +480,57 @@ En el llenguatge SQL tenim dos tipus de funcions, les anomenades funcions d'una 
 
 #### MANIUPULACIÓ DE CARÀCTERS    
 
-Aquestes són les funcions més habituals per a la manipulació de cadenes de caràcters.  
+Aquestes són les funcions més habituals per a la manipulació de cadenes de caràcters.    
 
-
+<img width="500" src="https://github.com/user-attachments/assets/baed4211-a686-4e1d-a9ba-17eeffa39c2b">  
    
+> Exemple: Seleccionem el nom, el nom i cognom concatenats, la mida del nom i la posició que ocupa la primera aparició de la lletra A en el nom de tots els empleats que el seu nom comença per Alex    
+> ```sql    
+> SELECT first_name, CONCAT(first_name, job), LENGTH(first_name),
+> POSITION('A' in ename)
+> FROM employees
+> WHERE SUBSTR(first_name,1,4) ='Alex';
+> ```     
+> <img width="350" src="https://github.com/user-attachments/assets/1dee387b-1163-4976-ba84-533b35e177af">     
 
- 
- 
-   
+### FUNCIONS NUMÈRIQUES    
 
++ Accepten com entrada un valor numèric.     
++ Retornen com a sortida un valor numèric.   
 
- 
+[Postgresql Math Functions](https://www.postgresqltutorial.com/postgresql-math-functions/)     
+
+#### FUNCIÓ ROUND    
+Obtenim un valor numèric arrodonit a n decimals. Si no indiquem l'argument numero de decimals arrodoneix a 0 decimals.    
+
+> Exemple:    
+> ```sql    
+> SELECT ROUND(45.923,2), ROUND(45.923,0), ROUND(45.923,-1);   
+> ```     
+> <img width="200" src="https://github.com/user-attachments/assets/c2c2deae-2122-450d-8a8e-30d62b723e00">   
+
+#### FUNCIÓ TRUNC    
+
+Obtenim un valor numèric truncat a partir del decimal n, si s'omet el nombre de decimals trunca a 0 decimals.    
+
+> Exemple:    
+> ```sql    
+> SELECT TRUNC(45.923,2), TRUNC(45.923,0), TRUNC(45.923,-1);   
+> ```       
+> <img width="200" src="https://github.com/user-attachments/assets/31aec6d4-72c9-4e6e-bea4-9917820424b6">     
+
+#### FUNCIÓ MOD    
+
+Obtenim el residu de dividir el nombre argument 1 per el nombre argument 2.     
+
+> Exemple:    
+> ```sql    
+> SELECT employee_id, first_name, salary, MOD(salary, 1000) 
+> FROM employees;
+> ```   
+> <img width="350" src="https://github.com/user-attachments/assets/a265a105-676f-4179-bf63-9668701bcfe4">    
+
+### TREBALL AMB DATES     
+
   
-
-
-
-    
-
-
-  
-
-
-
-   
-
-     
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
