@@ -532,5 +532,205 @@ Obtenim el residu de dividir el nombre argument 1 per el nombre argument 2.
 
 ### TREBALL AMB DATES     
 
+PostgreSql utilitza diferents tipus per emmagatzemar dates.    
+
++ **DATE**: Emmagatzema només dates (sense temps) usant 4 bytes (des de 4713 A.C. fins a 5874897 D.C.). Per defecte en el format yyyy-mm-dd.
++ **TIMESTAMP**: Emmagatzema dates i temps usant 8 bytes. Per defecte en el format yyyy-mm-dd hh:nn:ss.ds-e7     
+
+El format de data per defecte depèn de l' aplicació client que utilitzem.    
+
+Es pot modificar amb la comanda:    
+```sql  
+  SET TIMEZONE = '<descripció zona>'    
+```   
+Podem veure la nostra zona amb la comanda: 
+```sql    
+  SHOW TIMEZONE
+```     
+
+#### FUNCIÓ NOW()
+
+La función **NOW()** retorna la data i hora del servidor on tenim instal·lat el SGBD. Amb la funció **NOW()::DATE** obtindrem només la data, sense la hora. Per saber la data i hora també podem fer servir els paràmetres interns CURRENT_DATE i CURRENT_TIME.   
+
+> Exemple:     
+> ```sql    
+> SELECT NOW(), NOW()::DATE, CURRENT_DATE, CURRENT_TIME;
+> ```    
+> <img width="500" src="https://github.com/user-attachments/assets/fbea8524-0971-4abc-84a5-abe77efcfe77">      
+
+Podem sumar o restar dues dates per trobar el nombre de dies entre elles, per exemple Now () – '1 year' resta un any a la data actual.
+També podem sumar un interval de dies, mesos, anys a una data.
+
+> Exemple: Amb aquesta consulta podem saber quants dies/setmanes porten els treballadors a l’empresa
+> ```sql    
+> SELECT first_name, (now()::date - hire_date) / 7 weeks
+> FROM employees;
+> ```     
+> <img width="200" src="https://github.com/user-attachments/assets/97b53d2b-fb4d-4a25-85a6-20333f7af43e">     
+
+### FUNCIONS AMB DATES 
+
++ Accepten com entrada un valor data.     
++ Retornen com a sortida un valor data, un interval o una nombre.  
+
+[Postgresql Date Functions](https://www.postgresqltutorial.com/postgresql-date-functions/)      
+
+<img width="500" src="https://github.com/user-attachments/assets/a3a953e4-4aff-449c-9486-1a3c9e1707eb">          
+
+Alguns exemples:     
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8e0094ed-9d39-4cf0-9741-bcebda0d24c4">     
+
+### CONVERSIÓ DE DADES    
+
+En algunes ocasions serà necessàri fer conversions de dades ja sigui perquè una funció necessita un argument alfanumèric i li hem de passar un nombre, o perquè volem convertir un valor alfanumèric que sabem que és un nombre per poder realitzar alguna operació aritmètica, etc.    
+
+Els SGBD permeten realitzar dos tipus de conversions de dades: implícites i explícites.    
+
++ Conversió implícita:    
+És aquella que duu a terme automàticament el SGBD per a realitzar una assignació o avaluació d'una expressió.    
+
++ Per assignació:    
+
+<img width="400" src="https://github.com/user-attachments/assets/166d92da-a206-432b-aa57-28d6d151b414">    
+
++ Per avaluació:    
+
+<img width="400" src="https://github.com/user-attachments/assets/f940c9a0-ecd0-4729-b715-5002fcf19ef7">    
+
++ Conversió explícita:    
+
+És aquella que forcem explícitament mitjançant funcions del SGBD. Bàsicament utilitzarem les funcions: TO_NUMBER, TO_CHAR i TO_DATE.  
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8733c951-68e3-48a2-ae26-f6e0aae3456c">     
+
+#### FUNCIÓ TO_CHAR    
+
+Aquesta és una funció molt 'versàtil' que ens permet convertir valors numèrics i dates en cadenes de caràcters.    
+
++ Amb dates:    
+
+<img width="500" src="https://github.com/user-attachments/assets/3b4b8939-6726-4536-bcb8-f6fd0dc1f232">    
+
+Format:
++ S'ha de tancar entre cometes simples i és sensible a majúscules/minúscules.    
++ Inclou un element de format de data vàlid.    
++ Té un element fm (fill mode) per eliminar espais en blanc de farciment o suprimir zeros a l'esquerra.    
++ Està separat de la data per una coma.   
+
+<img width="400" src="https://github.com/user-attachments/assets/82a98cb8-bac6-4f32-a2e5-fd2b45f3d9d9">      
+
+[Postgresql TO_CHAR function](https://www.postgresqltutorial.com/postgresql-string-functions/postgresql-to_char/)     
+
+> Exemple:     
+> ```sql     
+> SELECT first_name, TO_CHAR(hire_date, 'DD MONTH YYYY') "Data contracte"
+> FROM employees;    
+> ```    
+> <img width="300" src="https://github.com/user-attachments/assets/2ee0568f-455d-4db5-9b28-2c2c0c97ae0f">     
+
++ Amb nombres:    
+
+<img width="500" src="https://github.com/user-attachments/assets/0863f1d5-e309-42ca-a773-140c478280a1">     
+
+Utilitzem aquests formats per mostrar un nombre en format alfanumèric:  
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/ec35c308-b250-4e82-9240-3b6ad33432b4">     
+
+> Exemple:    
+> ```sql    
+> SELECT TO_CHAR(salary,'99,999') SALARY
+>   FROM employees
+>   WHERE last_name = 'Chen';
+> ```    
+> <img width="100" src="https://github.com/user-attachments/assets/0b678f11-fe36-4e38-aa05-79f0e75c9e86">     
+
+#### FUNCIONS TO_NUMBER I TO_DATE    
+
+Convertirem una cadena de caràcters a un format numèric utilitzant la funció TO_NUMBER. 
+
+<img width="450" src="https://github.com/user-attachments/assets/031ac106-030b-4b66-b77c-a56fcdf2cf7c">     
+
+Convertirem una cadena de caràcters a un format data utilitzant la funció TO_DATE.    
+
+<img width="450" src="https://github.com/user-attachments/assets/89e2b8d9-d795-48a9-b6d0-85929c76faa1">    
+
+En aquestes funcions "Format model" indica el format que té la cadena de caràcters i que s'ha de donar perquè la conversió sigui possible.    
+
+### FUNCIONS GENERALS    
+
+Funcions que treballen amb qualsevol tipus de dada i estan relacionades amb l'ús de valors nuls.    
+
+#### FUNCIÓ COALESCE   
+
+Si la primera expressió no és nul·la, retorna aquesta expressió; en cas contrari, fa el mateix amb les expressions restants.  
+
+> Exemple:    
+> ```sql    
+> SELECT FIRST_NAME, COMMISION, SALARY, COALESCE(COMMISION, SALARY, 10) COMM
+> FROM EMPLOYEES;  
+> ```     
+> <img width="350" src="https://github.com/user-attachments/assets/dc85eb91-119b-4625-85d2-50bd8763894f">     
+
+### EXPRESSIONS CONDICIONALS. L'EXPRESSIÓ CASE   
+
+Facilita les consultes condicionals realitzant el treball d'una sentència IF-THEN-ELSE.    
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/1c9400b6-73a1-460f-9e82-57de5f8d5300">     
+
+> Exemple: Sintaxi 1. Avaluem el valor d'una expressió o columna.   
+> ```sql    
+> SELECT first_name, salary,  
+> CASE salary
+> WHEN 5000 THEN 'Ets mileurista'
+> WHEN 15000 THEN 'Guanyes 15000'
+> ELSE 'Misteri'
+> END
+> FROM employees;    
+> ```  
+> <img width="300" src="https://github.com/user-attachments/assets/43f17d0c-851d-417d-bc7c-71817d9d06b1">     
+
+> Exemple: Sintaxi 2. Avaluem expressions condicionals.    
+> ```sql    
+> SELECT first_name, salary,  
+> CASE 
+> WHEN salary = 5000 THEN 'Ets mileurista'
+> WHEN salary > 5000 THEN 'Guanyes més de 5000'
+> ELSE 'Guanyes menys de 5000, ets becari'
+> END
+> FROM employees;    
+> ```  
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/f3508a03-4b8f-4b0f-8cb2-8a6c5d24fcdc">     
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+ 
+
+
+
+ 
+
+
   
 
