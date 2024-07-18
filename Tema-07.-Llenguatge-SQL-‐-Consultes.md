@@ -200,13 +200,13 @@ La clàusula WHERE s'escriu després de la clàusula FROM.
 + El format data per defecte és 'yyyy-mm-dd' (on yyyy són els 4 dígits de l'any, mm són els 2 dígits del mes i dd són els 2 dígits del dia del mes).    
 + Els nombres s'escriuen sense '' i en el seu format el separador de decimals és el '.'    
 
-> El seguent exemple no retorna cap fila (tot i que hi ha un treballador amb cognom WHALEN):     
+> El seguent exemple no retorna cap fila (tot i que hi ha un treballador amb cognom Chen):     
 > ```sql    
 > SELECT *
 > FROM employees
-> WHERE last_name = 'Whalen';    
+> WHERE last_name = 'chen';    
 > ```     
-> Això és perquè en la base de dades la informació del camp last_name de la taula employees està desada amb tots els caràcters en majúsucules.    
+> Això és perquè en la base de dades la informació del camp last_name de la taula employees està desada amb el primer caràcter en majúsucules.    
 
 Els operadors de comparació utilitzats en el llenguatge SQL són:    
 
@@ -415,6 +415,77 @@ La clàusula FETCH té una sintaxi més complexe:
 > ORDER BY hire_date 
 > FETCH FIRST 2 ROW ONLY;   
 > ```     
+
+## FUNCIONS DE FILA ÚNICA     
+
+Una funció és una porció de codi independent que realitza una tasca específica, que pot ser executada en qualsevol part del codi principal (mitjançant una crida) i que pot rebre valors d'entrada (arguments) i normalment retornarà un valor de sortida.       
+
+<img width="500" src="https://github.com/user-attachments/assets/b28fd5fe-d12c-4b2f-b87f-f5fd89341ce5">     
+
+En el llenguatge SQL tenim dos tipus de funcions, les anomenades funcions d'una sola fila (reben com entrada un valor d'una fila i retornen un valor en una única fila), i les anomenades funcions de diverses files (reben com entrada els valors de diverses files i retornen un valor en una única fila).       
+
+<img width="500" src="https://github.com/user-attachments/assets/8abd123a-f00f-4084-8302-60e6a14fb418">     
+
+### CARACTERÍSTIQUES DE LES FUNCIONS D'UNA SOLA FILA    
+     
+<img width="500" src="https://github.com/user-attachments/assets/642e58fa-f047-43c0-b1e2-af9a7d2f3c94">    
+
++ Manipulen ítems de dades.    
++ Accepten arguments i retornen un valor.    
++ Actuen sobre cada fila retornada.         
++ Retornen un resultat per fila.  
++ Poden modificar el tipus de dada.    
++ Es poden aniuar.    
++ Accepten arguments columna o expressió.   
++ Es poden utilitzar en totes les clàusules, excepte en el FROM.  
+     
+<img width="500" src="https://github.com/user-attachments/assets/a3c178cd-2b2e-42fe-aed8-b012f11bfd0a">     
+  
+     
+> [!important]     
+> Les funcions són pròpies del SGBD, no són estàndard, per tant poden ser diferents en funció del SGBD utilitzat. En aquest tema ens referim a les funcions PostgreSql.    
+   
+### FUNCIONS DE CARÀCTERS    
+
++ Accepten com entrada una cadena de caràcters.     
++ Retornen com a sortida una cadena de caràcters o un nombre.    
+
+#### MANIPULACIÓ DE MAJÚSCULES/MINÚSCULES    
+
+<img width="500" src="https://github.com/user-attachments/assets/6dbb4f5f-44ed-42f3-8e46-4eb3614bb968">     
+
+> Exemples:    
+> ```sql     
+> SELECT first_name, last_name, salary
+> FROM employees 
+> WHERE last_name = 'chen'; 
+> ```     
+> No retorna cap fila.
+> ```sql    
+> SELECT first_name, last_name, salary
+> FROM employees 
+> WHERE LOWER(last_name) = 'chen'; 
+> ```    
+> <img width="350" src="https://github.com/user-attachments/assets/4e379cfd-3f5e-436b-9e3a-e8dcb9457f5a">   
+>             
+> Mateix exemple, però ara a més visualitzem el nom i cognom de l'empleat amb majúscules.        
+> ```sql     
+> SELECT UPPER(first_name) Nom, UPPER(last_name) Cognom, salary 
+> FROM employees  
+> WHERE LOWER(last_name) = 'chen';  
+> ```     
+> <img width="250" src="https://github.com/user-attachments/assets/7cd66452-69a5-43cc-9067-5c693bb5c929">      
+
+#### MANIUPULACIÓ DE CARÀCTERS    
+
+Aquestes són les funcions més habituals per a la manipulació de cadenes de caràcters.  
+
+
+   
+
+ 
+ 
+   
 
 
  
