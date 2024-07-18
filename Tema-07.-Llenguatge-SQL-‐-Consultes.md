@@ -136,6 +136,45 @@ Prioritat dels operadors:
 >```    
 > <img src="https://github.com/user-attachments/assets/334c1635-a9ed-4024-9568-b436f19c5c3c" width="150">    
 
+### CADENES DE CARÀCTERS LITERALS.     
+
++ Un literal és un caràcter, número o data inclòs a la SELECT    
++ Els valors literals de tipus data i caràcter han d’escriure's entre de cometes simples.
++ Cada cadena de caràcters té una sortida per a cada fila retornada.    
+
+> [!IMPORTANT]    
+> A diferència de la majoria de llenguatges de programació que representen les cadenes de caràcters o string amb cometes dobles " en el llenguatge SQL utilitzem cometes simples **'**     
+
+> Exemple:    
+> ```sql    
+> SELECT first_name || ' works in ' || department_name "Name and department"
+>   FROM employees e JOIN departments d
+>        ON e.department_id = d.department_id;
+> ```    
+> <img width="220" src="https://github.com/user-attachments/assets/df3496bc-6741-463b-b8a8-fac1da79241f">    
+
+### FILES DUPLICADES    
+
+Les consultes per defecte mostren totes les files, incloent-hi files duplicades.    
+ 
+> Exemple:    
+> ```sql    
+> SELECT department_id 
+>   FROM employees;
+> ```    
+> <img width="120" alt="image" src="https://github.com/user-attachments/assets/e25780c3-f2d0-4b0d-b9fb-5c050846f8b8">    
+
+Les files duplicades es poden suprimir de la sortida utilitzant la clàusula **DISTINCT**. 
+> [!IMPORTANT]    
+> Dues files estan duplicades quan el valor de cada una de les columnes és el mateix.     
+
+> Exemple:    
+> ```sql    
+> SELECT DISTINCT department_id
+>   FROM employees;
+>```    
+> <img width="110" src="https://github.com/user-attachments/assets/6b4ae0ee-4ab1-4751-9cca-c4173dab0a73">    
+
 
 
 
