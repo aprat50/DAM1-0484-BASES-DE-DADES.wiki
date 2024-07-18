@@ -175,6 +175,297 @@ Les files duplicades es poden suprimir de la sortida utilitzant la clàusula **D
 >```    
 > <img width="110" src="https://github.com/user-attachments/assets/6b4ae0ee-4ab1-4751-9cca-c4173dab0a73">    
 
+## RESTRICCIÓ I ORDENACIÓ DE DADES    
+
+Les consultes que hem vist fins ara recuperaven totes les files d'una taula, això no és pas el que ens interessa habitualment, sinó que ens interessa més limitar el nombre de files retornades.    
+
+<img width="500" src="https://github.com/user-attachments/assets/a96a2773-d024-41b8-a1e9-f2348616d055">    
+
+Per limitar les files seleccionades mitjançant una o diverses condicions utilitzarem la clàusula **WHERE**.     
+
+<img width="500" src="https://github.com/user-attachments/assets/7ae774ac-10f8-4902-a1b2-5fc2d2efcd6f">    
+
+La clàusula WHERE s'escriu després de la clàusula FROM.    
+
+> Exemple: Seleccionem el nom, numero de departament i salari de tots els empleats que cobren més de 6000.  
+> ```sql    
+> SELECT first_name, department_id, salary
+>  FROM employees
+>  WHERE salary > 6000;
+> ```    
+> <img width="250" src="https://github.com/user-attachments/assets/61cb65b4-4034-492d-a5c6-736fc60ae31d">     
+
++ Les cadenes de caràcters o les dates es tanquen entre cometes simples.    
++ Les expressions de tipus caràcter són sensibles a majúscules/minúscules i els valors de tipus data i número són sensibles al format.    
++ El format data per defecte és 'yyyy-mm-dd' (on yyyy són els 4 dígits de l'any, mm són els 2 dígits del mes i dd són els 2 dígits del dia del mes).    
++ Els nombres s'escriuen sense '' i en el seu format el separador de decimals és el '.'    
+
+> El seguent exemple no retorna cap fila (tot i que hi ha un treballador amb cognom WHALEN):     
+> ```sql    
+> SELECT *
+> FROM employees
+> WHERE last_name = 'Whalen';    
+> ```     
+> Això és perquè en la base de dades la informació del camp last_name de la taula employees està desada amb tots els caràcters en majúsucules.    
+
+Els operadors de comparació utilitzats en el llenguatge SQL són:    
+
+<img width="350" src="https://github.com/user-attachments/assets/e7944aef-16b1-4cb6-8215-db2bea2aed6b">    
+
+> Exemple: Seleccionem els empleats, salaris i comissions dels empleats on el salari sigui inferior o igual a 10000   
+> ```sql     
+> SELECT first_name, salary, commision
+>  FROM employees
+>  WHERE salary <= 10000;
+> ```     
+> 
+<img width="250" src="https://github.com/user-attachments/assets/7d0350e0-e2d7-4264-ae9a-e751ec4e58c1">    
+
+### ALTRES OPERADORS DE COMPARACIÓ    
+
+<img width="500" src="https://github.com/user-attachments/assets/7f999330-7203-4db0-a44e-ed9076a40ad0">     
+
+#### OPERADOR IN
+
+Utilitzem la condició **IN** de pertinença per comprovar si hi ha valors en una llista . Si els valors de la llista son alfanumèrics hauran d’anar entre cometes.    
+
+> Exemple: Seleccionem tots els empleats que tenen com a caps (manager) algun dels seguents identificadors: 100, 102, 103    
+> ```sql    
+> SELECT employee_id, first_name, salary, manager_id 
+>  FROM employees 
+>  WHERE manager_id IN (100, 102, 103);
+> ```    
+<img width="350" src="https://github.com/user-attachments/assets/6bfedfaa-fa76-4920-812b-dbb0e058c3b7">     
+
+#### OPERADOR BETWEEN     
+
+Utilitzem la condició **BETWEEN** per visualitzar registres basats en un rang de valors. Els límits inferior i superior estan inclosos.    
+
+> Exemple: Seleccionem tots els empleats que tenen un salari entre 10000 i 15000.     
+> ```sql    
+> SELECT  employee_id, first_name, salary
+>  FROM employees 
+>  WHERE salary BETWEEN 10000 AND 15000;
+> ```    
+<img width="300" src="https://github.com/user-attachments/assets/a769aff4-9987-48a4-9d08-25d46b6877d5">     
+
+#### OPERADOR LIKE     
+
+Utilitzarem l'operador **LIKE** per executar recerques en cadenes de caràcters que incloguin comodins.     
+Les condicions de recerca poden contenir caràcters o nombres. 
++ "%" denota zero a diversos caràcters a partir de la posició indicada.    
++ "_" denota 1 sol caràcter en la posició indicada.  
+
+> Exemple: Seleccionem tots els treballadors que el seu nom comença per la lletra S.
+> ```sql    
+> SELECT employee_id, first_name, salary
+> FROM employees 
+> WHERE first_name LIKE 'S%'; 
+> ```     
+> <img width="300" src="https://github.com/user-attachments/assets/fc1fa6e4-0ad2-42be-bf94-85a07c496488">     
+
+Es poden combinar patrons de caràcters. Es pot fer servir l'identificador ESCAPE "\" per cercar "%" i "_"
+
+> Exemple: Cercar tots els treballadors el nom dels quals comença per qualsevol lletra i a continuació conté la lletra o.
+> ```sql    
+> SELECT employee_id, first_name, salary
+> FROM employees 
+> WHERE first_name LIKE '_o%'; 
+> ```      
+> <img width="300" src="https://github.com/user-attachments/assets/e79b6f99-868f-429c-89ee-b6da87cd0801">     
+
+#### OPERADOR IS NULL     
+
+Quan necessitem verificar la presència del valor nul utilitzem l'operador **IS NULL**     
+
+> Exemple: Seleccionem les dades dels treballadors que no tenen un cap (manager) assignat.    
+> ```sql     
+> SELECT employee_id, first_name, manager_id
+> FROM employees
+> WHERE manager_id IS NULL;
+> ```     
+> <img width="300" src="https://github.com/user-attachments/assets/f650982a-eb5c-4d81-a61b-4ba7122c06ac">      
+
+> [!IMPORTANT]   
+> Quan es comença a aprendre SQL un dels principals errors és utilitzar el NULL amb l’operador '=' com per exemple “WHERE mgr = NULL”. Això es un error
+important, per què NULL no és un valor i per tant no es pot igualar a res.
+
+### OPERADORS LÒGICS     
+
+Quan necessitem establir més d'una condició en la clàusula WHERE haurem d'enllaçar-les mitjançant operadors lògics.    
+
+<img width="500" src="https://github.com/user-attachments/assets/7ae63449-9319-49a1-9d97-57f7eb4cb400">    
+
++ **AND** requereix que totes dues condicions siguin certes (TRUE).
+
+> Exemple: Seleccionem tots aquells treballadors que tenen un salari superior a 7000 i la seva feina és "Accountant" (job_id = 6)
+> ```sql     
+> SELECT employee_id, first_name, job_id, salary
+>  FROM employees
+>  WHERE salary > 7000
+>  AND job_id = 6; 
+> ```    
+> <img width="350" src="https://github.com/user-attachments/assets/1f6e3543-d9af-4b33-9be4-a251a36af138">      
+
++ **OR** requereix que alguna de les condicions sigui certa (TRUE).    
+
+> Exemple: Seleccionem tots aquells treballadors que tenen un salari superior a 7000, o bé, que la seva feina sigui "Accountant" (job_id = 6)    
+> ```sql    
+> SELECT employee_id, first_name, job_id, salary
+>  FROM employees
+>  WHERE salary > 7000
+>  OR job_id = 6; 
+> ```   
+> <img width="350" src="https://github.com/user-attachments/assets/e7ca3745-ceea-44d4-95e9-852de9e1b0fa">      
+
++ **NOT** nega una condició.   
+ 
+> Exemple: Seleccionem tots aquells treballadors que no tenen com a feina ni "President", ni "Accounting manager", ni "Accountant".    
+> ```sql     
+> SELECT employee_id, first_name, job_id, salary
+>  FROM employees
+>  WHERE NOT job_id IN (2, 4, 6); 
+> ```   
+> <img width="350" src="https://github.com/user-attachments/assets/b01589b5-5118-477f-b4a5-bc9f7806638c">      
+
+### REGLES DE PRIORITAT DELS OPERADORS 
+
+Alhora d'escriure sentències SQL és important saber com actua l'analitzador SQL alhora d'avaluar els diferents operadors ja que segueix un determinat ordre de prioritats. Recordem que sempre podem establir l'ordre utilitzant parèntesis.
+
+<img width="450" src="https://github.com/user-attachments/assets/c2f39736-3857-407b-89d9-f0b07fe457ff">      
+
+> Exemple 1: 
+> ```sql     
+> SELECT employee_id, first_name, job_id
+> FROM employees 
+> WHERE job_id = 9 
+> OR job_id = 6
+> AND salary > 8000; 
+> ```     
+>  <img width="350" src="https://github.com/user-attachments/assets/ea2f2c8e-eeac-4246-ab40-c8a8dd6a0d19">     
+>    
+> Per l'ordre que hem vist abans primer s'avaluarà AND i seguidament OR. Per tant obtindrem tots els treballadors que treballen com a "Accountant" i a més guanyen més de 8000, i també, tots els treballadors que treballen com a "Programmer".  
+
+> Exemple 2: 
+> ```sql     
+> SELECT employee_id, first_name, job_id
+> FROM employees 
+> WHERE (job_id = 9 
+> OR job_id = 6)
+> AND salary > 8000; 
+> ```     
+>  <img width="350" src="https://github.com/user-attachments/assets/3faba72d-541c-493a-96f2-1861a0020a50">    
+>    
+> En aquest cas hem forçat que s'avalui primer OR ja que està entre parèntesi i a continuació AND. Per tant obtindrem tots els treballadors que treballen com a "Accountant", o bé, com a "Programmer", i que guanyen més de 8000.  
+
+### ORDENAR EL RESULTAT. CLÀUSULA ORDER BY    
+
+Per definició en el model relacional, els registres no es guarden ordenats. Si volem obtenir resultats ordenats els hem d’ordenar explícitament.     
+
+<img width="500" src="https://github.com/user-attachments/assets/ea0bc2ef-4471-406b-bcd3-01a8da88f02d">     
+
+La clàusula ORDER BY sempre va al final de la sentència SELECT.   
+
++ **ASC** indica que l'ordre ha de ser ascendent. (És el valor per defecte).  
+  + Nombres. Ordenarà de menor a major.     
+  + Dates. Ordenarà de més antic a més nou.   
+  + Caràcters. Ordenarà en ordre ascendent segons l'ordre alfabètic A - Z     
+
++ **DESC** indica que l'ordre ha de ser descendent. 
+  + Nombres. Ordenarà de major a menor.     
+  + Dates. Ordenarà de més nou a més antic.   
+  + Caràcters. Ordenarà en ordre descendent segons l'ordre alfabètic Z - A
+
+En la clàusula ORDER BY podem indicar el nom del camp, una expressió, l'àlies de columna, i fins i tot, un nombre que representa la posició de la columna en la clàusula SELECT. 
+
+> Exemple: 
+> ```sql    
+> SELECT employee_id, first_name, 12*salary AS "Anual salari", department_id 
+> FROM employees 
+> ORDER BY department_id DESC, "Anual salari";
+> ```     
+> <img width="450" src="https://github.com/user-attachments/assets/1d8934d1-aa88-48ea-9438-9b53d836d3d1">     
+
+### CLAUSULES FETCH I LIMIT    
+
+D'avegades ens pot interessar limitar el nombre de files retornades per una consulta.
+
+<img width="500" src="https://github.com/user-attachments/assets/e47b637f-d8c4-4158-8830-ea4186950340">     
+
++ **LIMIT** no és estàndard, **FETCH** compleix amb l'estàndard SQL 2008.
++ La clàusula LIMIT/FETCH va després d'ORDER BY i s'utilitza per obtenir les primeres/últimes N files retornades per una consulta.    
+
+> Exemple: Seleccionem les dades de tots els empleats ordenades per data de contractació, però només volem les dues primeres files, que serien els dos treballadors més "antics".     
+> ```sql    
+> SELECT employee_id, first_name, hire_date 
+> FROM employees 
+> ORDER BY hire_date 
+> LIMIT 2;   
+> ```     
+> <img width="300" src="https://github.com/user-attachments/assets/3c747cca-00a9-4b4b-b11d-169c4f56728c">      
+
+La clàusula FETCH té una sintaxi més complexe:   
+
++ FETCH { FIRST|NEXT } [row_count] { ROW|ROWS } ONLY     
+
+> Exemple: Seleccionem les mateixes dades de l'exemple anterior utilitzant FETCH    
+> ```sql    
+> SELECT employee_id, first_name, hire_date 
+> FROM employees 
+> ORDER BY hire_date 
+> FETCH FIRST 2 ROW ONLY;   
+> ```     
+
+
+ 
+  
+
+
+
+    
+
+
+  
+
+
+
+   
+
+     
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
