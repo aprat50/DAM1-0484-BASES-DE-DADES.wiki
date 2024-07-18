@@ -14,7 +14,7 @@ L'estructura d'una sentència SELECT bàsica és la següent:
 
 <img src="https://github.com/user-attachments/assets/ac0c33cc-4a18-4707-938b-bd868783a4fb" width="500">    
 
-A les "paraules reservades" del llenguatge que ens permeten estructura les sentències SQL les anomenem **clàusules**.        
+A les "paraules reservades" del llenguatge que ens permeten construir les sentències SQL les anomenem **clàusules** o **paraules clau**.        
  
 Clàusules bàsiques:   
 
@@ -39,6 +39,115 @@ Clàusules bàsiques:
 >   FROM DEPARTMENTS; 
 > ```    
 > <img src="https://github.com/user-attachments/assets/1b5092f4-7c08-4607-bcc4-a5776c091b6e" width="200">   
+
+### SINTAXI SENTÈNCIES SQL    
+
++ Depèn de l'entorn són sensibles a majúscules/minúscules. Es recomana utilitzar les paraules clau SQL en majúscula.     
++ Poden ocupar una o diverses línies.     
++ Les paraules clau no poden ser abreujades ni dividides.      
++ Les clàusules solen estar col·locades en línies separades.         
++ S’utilitzen sagnies per millorar la lectura.    
+
+> Exemple:    
+> ```sql   
+> SELECT employee_id, first_name, salary
+>   FROM employees
+>   WHERE employee_id = 100;
+> ```    
+
+### EXPRESSIONS ARITMÈTIQUES    
+
+Podem crear expressions amb dades numèriques i dates mitjançant operadors aritmètics. No es poden utilitzar en la clàusula FROM.    
+
+<img src="https://github.com/user-attachments/assets/db2163de-c7f0-4f71-906d-fb421cf7a77a" width="300">   
+
+> Exemple:   
+> ```sql    
+> SELECT first_name, salary, salary + 100
+>  FROM employees;
+> ```   
+> <img src="https://github.com/user-attachments/assets/b4b56585-5b0c-4fd3-b217-a429484d94e7" width="250">   
+
+Prioritat dels operadors:    
++ La multiplicació i la divisió tenen prioritat sobre la suma i la resta.    
++ Els operadors de la mateixa prioritat s'avaluen d'esquerra a dreta.     
++ Els parèntesis poden ser usats per canviar la prioritat d'avaluació i per clarificar sentències.     
+
+> Exemples:     
+> SELECT first_name, salary, 12*salary+100    
+>   FROM employees;    
+>    
+> <img src="https://github.com/user-attachments/assets/1fd0ce82-55b4-4b47-9916-77fef15ba164" width="250">       
+>     
+> SELECT first_name, salary, 12*(salary+100)    
+>   FROM employees;     
+>   
+> <img src="https://github.com/user-attachments/assets/1dd728ca-a9a1-40ca-a05f-f4f55edf476a" width="250">     
+
+### EL VALOR NUL    
+
++ Valor **nul** és no disponible, no assignat, desconegut o no aplicable.    
++ Valor nul no és el mateix que zero ni que un espai en blanc.     
+
+> Exemple:     
+> ```sql    
+> SELECT first_name, salary, commision
+>   FROM employees;
+> ```    
+> <img src="https://github.com/user-attachments/assets/146c4021-3eef-4762-8489-9b0b6fc2bdcf" width="250">    
+
++ Depenent de l'editor (psql, pgAdmin...) el valor nul es representarà en blanc o bé amb l'anotació (null) o [null].      
+
++ Qualsevol expressió aritmètica que contingui valors nuls s'avaluarà com a nul·la.    
+
+> Exemple: Operació aritmètica sobre la columna 'commision' que té valors nul.   
+> ```sql   
+> SELECT first_name, 12*salary+commision
+>   FROM employees;
+> ```     
+> <img src="https://github.com/user-attachments/assets/48caca10-d593-4fe4-bba8-83dc4a457aef" width="250">   
+
+### DEFINICIÓ D'ÀLIES DE COLUMNA    
+
++ Com hem vist en els exemples anteriors quan utilitzem expressions el nom de la columna quan se'ns presenta en el resultat és "?column?". Un àlies de columna canvia el nom d'una capçalera de columna.    
++ És útil especialment en càlculs.   
++ Se situa darrere del nom de la columna. (la paraula **AS** és opcional i s'utilitza entre la columna i l'àlies).    
++ Requereix tancar-lo entre cometes dobles si conté caràcters especials (espais, guions, accents...)
+
+> Exemple: Us d'àlies en diferents columnes, utilitzant diferent sintaxi.
+>    
+> ```sql      
+> SELECT first_name name, salary AS sal, 12*salary AS "Anual Salary" 
+>   FROM employees;
+> ```    
+>     
+> <img src="https://github.com/user-attachments/assets/8d6ec01f-22c6-4ca5-bd1f-042d4607839c" width="250" >   
+
+### OPERADOR DE CONCATENACIÓ    
+
++ Concatena columnes o cadenes de caràcters a altres columnes.    
++ Està representat per dues barres verticals ||    
++ Crea una columna resultat que és una expressió de caràcters.    
+
+> Exemple: Consulta que concatena els valors dels camps first_name i last_name afegint un espai en blanc.
+> ```sql    
+> SELECT first_name || ' ' || last_name
+>   FROM employees;
+>```    
+> <img src="https://github.com/user-attachments/assets/334c1635-a9ed-4024-9568-b436f19c5c3c" width="150">    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
