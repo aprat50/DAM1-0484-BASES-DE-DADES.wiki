@@ -715,7 +715,34 @@ Tornant a la base de dades HR que estem utilitzant en els exemples, si ens fixem
 La clàusula JOIN .. ON ens permet realitzar la unió de dues o més taules per a obtenir informació. En el llenguatge SQL tenim diverses variants d'unió 'JOIN' que veurem a continuació.
 
 >[!Important]
-> El llenguatge SQL ens proporciona diverses formes d'unir dues o més taules per a obtenir informació. Cada SGBD té la seva pròpia forma però a partir de la revisió SQL-92 s'estandaritza mitjançant la clàusula **JOIN .. ON**. Aquesta és la forma que veurem en aquest tema i amb la que treballarem.    
+> El llenguatge SQL ens proporciona diverses formes d'unir dues o més taules per a obtenir informació. Cada SGBD té la seva pròpia forma però a partir de la revisió SQL-92 s'estandaritza mitjançant la clàusula **JOIN .. ON**.    
+
+<img src="https://github.com/user-attachments/assets/15594b09-5887-4c4a-bd23-6cca342b9c24" width="500">    
+
+Per especificar condicions arbitràries o especificar columnes per unir, s'utiliza la clàusula ON. La condició d'unión es separa d'altres condicions de cerca. La clàusula ON facilita la comprensió del codi.    
+
+> [!Important]
+> Per facilitar la comprensió del codi en la clàusula ON només posarem les condicions d'unió entre taules, no hi posarem cap altre condició, per a la resta farem servir la clàusula WHERE.     
+
+### PRODUCTE CARTESIÀ     
+
+El producte cartesià és una operació no desitjable quan realitzem consultes sobre vàries taules. El producte cartesià uneix totes les files de la primera taula amb totes les files de la segona. El producte cartesià es forma quan:     
+
++ Una condició de join s'omet.     
++ Una condició de join no és vàlida.    
+
+Per evitar un producte cartesià, s'ha d'incloure una condició de join vàlida en la clàusula ON.     
+
+> Exemple: La seguent sentència produeix un producte cartesià.
+> ```sql
+> SELECT employee_id, first_name, department_name
+> FROM employees, departments;
+> ```     
+> La taula employees té 16 registres, la taula departments té 15 registres, la consulta generarà 16x15 = 240 files.    
+
+
+
+
 
 
 
