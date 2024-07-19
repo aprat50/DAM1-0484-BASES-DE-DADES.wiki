@@ -947,6 +947,117 @@ Utilitzant la representació de la teoria de conjunts estariem davant d'una oper
 > ```   
 > <img src="https://github.com/user-attachments/assets/dceaba1c-e4ec-4804-ad37-35815de41b45" width="300">     
 
+## FUNCIONS D'AGREGAT DE DADES     
+
+Quan vàrem tractar les funcions vàrem veure que teniem funcions de fila única i funcions de files múltiples, aquestes són les funcions d'agregat de dades, és a dir, reben les dades de diverses files (agrupen la informació) i retornen un valor sobre una sola fila.    
+
+<img src="https://github.com/user-attachments/assets/7ee68558-9375-4be3-bf15-0f271955a304" width="450">     
+
+### FUNCIONS AVG I SUM     
+
+Podem utilitzar les funcions **AVG** i **SUM** per obtenir la mitjana o la suma de dades numèriques.    
+
+> Exemple: Obtenim la mitjana i la suma total dels salaris dels treballadors del departament 8   
+> ```sql     
+> SELECT AVG(salary), SUM(salary)
+> FROM	employees
+> WHERE	department_id = 8;
+> ```     
+> <img src="https://github.com/user-attachments/assets/2de1d584-8492-4687-8696-9a0feada362c" width="300">     
+
+### FUNCIONS MIN I MAX     
+
+Posem utilitzar les funcions **MIN** i **MAX** per obtenir els valors mínim i màxim amb qualsevol tipus de dades (text, numèriques o dates).    
+> Exemple: Obtenim la data de contractació dels treballadors més antic i més nou del departament 8  
+> ```sql     
+> SELECT AVG(salary), SUM(salary)
+> FROM	employees
+> WHERE	department_id = 8;
+> ```     
+> <img src="https://github.com/user-attachments/assets/adc147b4-144f-4427-8800-588f554aca61" width="250">     
+
+### FUNCIÓ COUNT     
+
+La funció **COUNT** ens serveix per contar registres.    
+La funció COUNT(*) ens serveix per contar el nombre de registres que té una taula.    
+
+> Exemple: Obtenim el nombre de treballadors assignats al departament 8  
+> ```sql     
+> SELECT COUNT(*)
+> FROM	employees
+> WHERE	department_id = 8;
+> ```    
+> <img src="https://github.com/user-attachments/assets/84bf8c61-e901-477a-a5bf-3c8c9373c345" width="100">    
+
+La funció COUNT(expressió) retorna el nombre de files 'no nul·les' de expressió.
+
+> Exemple: Obtenim el nombre de treballadors que tenen assignada comissió 
+> ```sql     
+> SELECT COUNT(comission)
+> FROM	employees;
+> ```    
+> <img src="https://github.com/user-attachments/assets/6bc08556-7d6d-4288-8579-c291293f2804" width="100">     
+
+La funció COUNT(DISTINCT expressió) retorna el nombre de valors **diferents** no nuls de expressió.     
+
+> Exemple: Obtenim el nombre de comissions diferents de la taula empleats 
+> ```sql     
+> SELECT COUNT(DISTINCT comission)
+> FROM	employees;
+> ```    
+> <img src="https://github.com/user-attachments/assets/f426dc97-a904-4422-a898-19d6eb4c399d" width="100">    
+
+Les funcions de grup ignoren els valors nuls de les columnes.    
+
+> Exemple: Obtenim la mitjana de les comissions
+> ```sql     
+> SELECT AVG(comission)
+> FROM	employees;
+> ```    
+> <img src="https://github.com/user-attachments/assets/1823c66f-71c4-4723-9192-1d0dc2090008" width="200">    
+
+Mitjançant la funció COALESCE podem forçar un valor perquè les funcions de grup puguin incloure els valors nul.   
+
+> Exemple: Obtenim la mitjana de les comissions, en cas que la comissió sigui nul la substituïm per 0.
+> ```sql     
+> SELECT AVG(COALESCE(comission,0))
+> FROM	employees;
+> ```   
+> <img src="https://github.com/user-attachments/assets/48937bc9-4603-4f92-9a91-92768daaaa56" width="200">    
+
+### AGRUPACIÓ DE DADES      
+
+Moltes vegades no ens interessa aplicar una funció de grup sobre totes les files retornades per la consulta, sinó que ens interessa agrupar els resultats segons algun camp o expressió, creant subgrups de dades.     
+
+<img src="https://github.com/user-attachments/assets/dc5bcf0d-4940-45d4-b813-1b60d0b58bd2" width="500">     
+
+Per agrupar dades utilitzarem la clàusula **GROUP BY**:     
+
+<img src="https://github.com/user-attachments/assets/f33944c7-6e55-4627-a474-242291b355c1" width="500">     
+
+> [!important]
+> Totes les columnes esmentades a la SELECT que no són funcions de grup, han d' estar a la clàusula GROUP BY.    
+
+> Exemple: Obtenim la mitjana de salaris de cada departament.
+> ```sql     
+> SELECT department_id, AVG(salary)
+> FROM   employees
+> GROUP BY department_id;
+> ```   
+> <img src="https://github.com/user-attachments/assets/108099f1-eb3a-479f-8363-00446456789a" width="500">     
+
+
+
+
+
+
+
+
+
+
+
+ 
+
 
  
 
