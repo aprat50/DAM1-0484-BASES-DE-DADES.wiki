@@ -740,6 +740,39 @@ Per evitar un producte cartesià, s'ha d'incloure una condició de join vàlida 
 > ```     
 > La taula employees té 16 registres, la taula departments té 15 registres, la consulta generarà 16x15 = 240 files.    
 
+### UNIÓ D'IGUALTAT 
+
+Aquest és el tipus d'unió més habitual, consisteix en enllaçar les taules mitjançant la igualtat dels valors de les columnes clau forana de la primera taula i clau primària de la segona.    
+
+Utilitzant la teoria de conjunts sobre els conjunts A (valors clau forana taula A) i B (valors clau primària taula B), podriem representar una unió d'igualtat mitjançant la **intersecció**, és a dir, aquells valors que són coincidents en ambdòs conjunts:    
+
+<img src="https://github.com/user-attachments/assets/35a37791-7e4c-40a0-9174-55cef1ec783d" width="350">    
+
+Podem recuperar registres amb les següents unions d'igualtat:     
+ 
++ NATURAL JOIN
++ Clàusula USING
++ INNER JOIN (o simplement JOIN)
+
+#### NATURAL JOIN     
+
+Natural Join s'utilitza quan els camps que enllacen les dues taules tenen el mateix nom.   
+
+> Exemple:   
+> ```sql   
+> SELECT employee_id, first_name, salary, department_name
+> FROM employees
+> NATURAL JOIN departments;
+> ```     
+> <img src="https://github.com/user-attachments/assets/f1e1dce0-edca-4b38-8ccd-68b14a870dc4" witdh="150">    
+
+   
+
+
+
+
+
+
 
 
 
