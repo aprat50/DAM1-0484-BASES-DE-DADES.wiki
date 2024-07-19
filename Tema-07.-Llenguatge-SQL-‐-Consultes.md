@@ -1040,11 +1040,53 @@ Per agrupar dades utilitzarem la clàusula **GROUP BY**:
 
 > Exemple: Obtenim la mitjana de salaris de cada departament.
 > ```sql     
-> SELECT department_id, AVG(salary)
+> SELECT department_id, ROUND(AVG(salary),2) Mitjana
 > FROM   employees
-> GROUP BY department_id;
+> GROUP BY department_id
+> ORDER BY department_id;
 > ```   
-> <img src="https://github.com/user-attachments/assets/108099f1-eb3a-479f-8363-00446456789a" width="500">     
+> <img src="https://github.com/user-attachments/assets/d9d325bd-0129-4169-890a-b827e90a8a23" width="250">    
+
+La columna referència per GROUP BY no és obligatori que estigui a la clàusula SELECT. 
+
+> Exemple: Consulta d'agrupació utilitzant més d'una columna
+> SELECT department_id, job_id, ROUND(AVG(salary),2) Mitjana
+> FROM   employees
+> GROUP BY department_id, job_id
+> ORDER BY department_id;
+> ```   
+> <img src="https://github.com/user-attachments/assets/123c7cc0-36e5-479c-8fda-49cb08ff3a22" width="300">     
+
+Qualsevol columna o expressió en la SELECT que no sigui una funció agregada, ha de ser especificada en la clàusula GROUP BY.    
+
+<img src="https://github.com/user-attachments/assets/7852aaeb-2a09-4173-8355-3bee0ef59dc4" width="500">     
+
+No podem fer servir una clàusula WHERE per restringir grups. En aquest cas hem d'utilitzar la clàusula HAVING per restringir grups.    
+
+<img src="https://github.com/user-attachments/assets/c1e3b09b-cb48-4d32-bd0c-c49064731b1e" width="500">     
+
+Utilitzem la clàusula **HAVING** per restringir grups:
++ Els registres són agrupats.
++ S'aplica la funció de grup.
++ Els grups que es corresponen amb la clàusula HAVING es visualitzen
+
+<img src="https://github.com/user-attachments/assets/5902d0ba-4c04-41f2-9f52-f897f5a0c856" width="500">    
+
+> Exemple: Consulta que retorna el valor del salari màxim de cada departament, però només aquells departaments que el seu salari màxim sigui superior a 10000    
+> ```sql    
+> SELECT department_id, MAX(salary)
+> FROM   employees
+> GROUP BY department_id
+> HAVING MAX(salary) > 10000;    
+> ```     
+> <img src="https://github.com/user-attachments/assets/0e562f51-511a-42ae-9841-bfe2f5200d18" width="300">     
+
+
+
+
+
+
+ 
 
 
 
