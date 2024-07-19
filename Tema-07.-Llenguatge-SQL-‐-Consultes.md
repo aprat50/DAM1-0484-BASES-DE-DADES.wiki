@@ -702,7 +702,26 @@ Facilita les consultes condicionals realitzant el treball d'una sentència IF-TH
 > ```  
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/f3508a03-4b8f-4b0f-8cb2-8a6c5d24fcdc">     
 
+## CONSULTES AVANÇADES - CONSULTES SOBRE VÀRIES TAULES
+
+Fins ara totes les consultes que hem vist obtenien la informació d'una sola taula. En el model relacional les taules (relacions) es relacionen entre elles mitjançant les claus foranes, que referencien una clau primària d'una altra taula amb les que tenen relació. Amb aquest model de dades el més habitual és tenir que obtenir dades de diferents taules que estan relacionades entre elles, per exemple, les dades de la capçalera d'una factura, que incloguin dades concretes del client, formes de pagament, etc. dades que estarien en altres taules.
+
+Tornant a la base de dades HR que estem utilitzant en els exemples, si ens fixem amb les taules employees i departments, aquestes estan relacionades mitjançant la clau forana department_id de la taula employees que referencia a la clau primària department_id de la taula departments. Aquesta relació expressa el departament que té assignat cada treballador.    
+
+<img src="https://github.com/user-attachments/assets/1e3a04d0-35fd-40f1-a828-2ceb7584c675" width="500">    
+
+### UNIÓ DE TAULES
+
+La clàusula JOIN .. ON ens permet realitzar la unió de dues o més taules per a obtenir informació. En el llenguatge SQL tenim diverses variants d'unió 'JOIN' que veurem a continuació.
+
+>[!Important]
+> El llenguatge SQL ens proporciona diverses formes d'unir dues o més taules per a obtenir informació. Cada SGBD té la seva pròpia forma però a partir de la revisió SQL-92 s'estandaritza mitjançant la clàusula **JOIN .. ON**. Aquesta és la forma que veurem en aquest tema i amb la que treballarem.    
+
+
+
  
+ 
+
 
 
 
