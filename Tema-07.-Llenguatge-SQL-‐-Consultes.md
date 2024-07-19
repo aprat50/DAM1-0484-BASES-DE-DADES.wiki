@@ -764,52 +764,187 @@ Natural Join s'utilitza quan els camps que enllacen les dues taules tenen el mat
 > FROM employees
 > NATURAL JOIN departments;
 > ```     
-> <img src="https://github.com/user-attachments/assets/f1e1dce0-edca-4b38-8ccd-68b14a870dc4" witdh="150">    
+> <img src="https://github.com/user-attachments/assets/f3c8e0d4-c086-417e-8e65-14627116dd2a" width="400">     
 
+#### CLÀUSULA USING    
+
+Using també s'utilitza quan el nom dels camps que enllacen les dues taules tenen el mateix nom, però en aquest cas hem d'especificar quin és el camp que actua de clau forana i clau primària a cada taula.    
+
+> Exemple:    
+> ```sql    
+> SELECT employee_id, first_name, salary, department_id, department_name
+> FROM employees
+> INNER JOIN departments USING(department_id);
+> ```     
+> <img src="https://github.com/user-attachments/assets/c3235c4d-04c0-45f4-be21-0cf6e96e52d5" width="500">    
+
+La diferència amb INNER JOIN que veurem a continuació és que només es mostra una de les dues columnes department_id i no tenim el problema de clau ambigua que veurem a continuació.
+
+#### INNER JOIN     
+
+La clàusula INNER JOIN estableix quines taules unim i mitjançant la clàusula ON establim la condició d'igualtat amb els camps que enllacen ambdues taules, que no tenen perquè dir-se igual. La clàusula INNER és opcional, no cal posar-la.     
+
+> Exemple:    
+> ```sql    
+> SELECT employee_id, first_name, salary, department_name
+> FROM employees e
+> INNER JOIN departments d ON e.department_id = d.department_id;
+> ```     
+> <img src="https://github.com/user-attachments/assets/88f10897-b230-481b-a82c-30ba403bf2a1" width="400">    
+
++ Condicions addicionals: Qualsevol condició addicional de la consulta s'escriurà en la clàusula WHERE. 
+
++ Qualificació de noms de camps ambiguus: Haurem d'utilitzar prefixos de taula per a qualificar noms de columnes que estiguin en ambdues taules, en cas contrari el SGBD no sap a quin camp ens referim i ens donarà un error. Els prefixos de taula també ens ajuden a millorar el rendiment. Podem distingir columnes d'idèntic nom però que pertanyen a diferents taules utilitzant àlies de columna. 
+
+També podem utilitzar **àlies de taula** per a simplificar la sintaxi de la sentència. 
+
+> Exemple: Utilitzant prefixos de taula
+> ```sql     
+> SELECT employees.employee_id, employees.first_name, employees.salary,departments.department_id, departments.department_name
+> FROM employees 
+> INNER JOIN departments ON employees.department_id = departments.department_id;
+> ```  
+
+> Exemple: Utilitzant àlies de taula    
+> ```sql     
+> SELECT emp.employee_id, emp.first_name, emp.salary,dep.department_id, dep.department_name
+> FROM employees emp
+> INNER JOIN departments dep ON emp.department_id = dep.department_id;
+> ```  
+
+### UNIÓ DE DIVERSES TAULES     
+
+<img src="https://github.com/user-attachments/assets/24b7079d-fd9a-4102-b9d8-1cead4aeba66" width="500">     
+
+> Exemple:         
+> ```sql     
+> SELECT employee_id, city, department_name
+> FROM employees e JOIN departments d
+> ON (e.department_id = d.department_id)
+> JOIN locations l
+> ON d.location_id = l.location_id;
+> ```  
+> <img src="https://github.com/user-attachments/assets/87ee2eb5-6df7-47f3-b532-23cbcfc5acec" width="350">    
+
+### UNIONS DE NO IGUALTAT    
+
+<img src="https://github.com/user-attachments/assets/a916886b-e3a7-4175-b771-1b7c62612c74" width="500">    
+
+> Exemple:   
+> ```sql     
+> SELECT e.first_name, e.salary, j.job_title
+> FROM employees e
+> JOIN jobs j ON e.salary BETWEEN j.min_salary AND j.max_salary
+> WHERE j.job_id = 1;
+> ```   
+> <img src="https://github.com/user-attachments/assets/05002bed-9125-464e-9b60-53c8b0a2290c" width="400">    
+
+### UNIONS EXTERNES     
+
+Les claus foranes referencien una clau primària o són nul·les, en aquest cas els registres que no tenen un valor assignat a la seva clau primària no es recuperaran mai mitjançant una unió d'igualtat. En aquests casos utilitzarem unions externes anomenades també **OUTER JOIN**.  
+
+<img src="https://github.com/user-attachments/assets/b56682f9-0987-4b0f-af13-62ddaca2e1b7" width="450">    
+
++ La unió que retorna només files coincidents és una unió interna.     
++ La unió que retorna files coincidents, així com les files no coincidents de la tabla esquerra o dreta, es una unió externa esquerra o dreta.     
++ La unió que retorna files d'una unió interna i d'una unió esquerra i dreta és una unió externa complerta.    
+
+#### LEFT JOIN
+
+Retorna els valors coincidents d'ambdues taules, així com els no coincidents de la taula que està a l'esquerra de la clàusula join.   
+
+Utilitzant la teoria de conjunts sobre els conjunts A (valors clau forana taula A) i B (valors clau primària taula B), podriem representar el LEFT JOIN amb aquells valors que pertanyen a A (coincidents i no coincidents):    
+
+<img src="https://github.com/user-attachments/assets/df258e4d-5a2e-4738-8918-1e9de9c82742" width="300">    
+
+> Exemple: Volem les dades de TOTS els empleats amb el nom del seu departament.
+> ```sql     
+> SELECT e.last_name, e.department_id, d.department_name
+> FROM employees e
+> LEFT JOIN departments d
+> ON (e.department_id = d.department_id);
+> ```   
+> <img src="https://github.com/user-attachments/assets/89a05fcc-3d4c-4d05-b613-8bffd8f92475" width="300">    
+
+Els valors dels camps de la taula dreta quan no hi ha correspondència seran NUL.  
+
+#### RIGHT JOIN
+
+Retorna els valors coincidents d'ambdues taules, així com els no coincidents de la taula que està a la dreta de la clàusula join.   
+
+Utilitzant la teoria de conjunts sobre els conjunts A (valors clau forana taula A) i B (valors clau primària taula B), podriem representar el RIGHT JOIN amb aquells valors que pertanyen a B (coincidents i no coincidents):    
+
+<img src="https://github.com/user-attachments/assets/020aa64a-ed8f-4de4-9a3a-6d40b1b94c3e" width="300">     
    
 
+> Exemple: Volem les dades de TOTS els departaments amb algunes dades dels empleats que hi treballen.
+> ```sql     
+> SELECT e.last_name, e.department_id, d.department_name
+> FROM employees e
+> RIGHT JOIN departments d
+> ON (e.department_id = d.department_id);
+> ```   
+> <img src="https://github.com/user-attachments/assets/27b0856b-185c-4cd9-8123-0e4756b15e9c" width="300">     
 
+#### FULL JOIN
 
+Retorna els valors coincidents d'ambdues taules, així com els no coincidents de les taules que estan a dreta i esquerra de la clàusula join.     
 
+Utilitzant la teoria de conjunts sobre els conjunts A (valors clau forana taula A) i B (valors clau primària taula B), podriem representar el FULL JOIN mitjançant la operació UNIÓ:    
 
+<img src="https://github.com/user-attachments/assets/67bcc556-bb30-436c-8dd3-2c0c134189ab" width="300">     
 
+> Exemple: Volem les dades de TOTS els departaments amb algunes dades dels empleats que hi treballen.
+> ```sql     
+> SELECT e.last_name, e.department_id, d.department_name
+> FROM employees e
+> FULL JOIN departments d
+> ON (e.department_id = d.department_id);
+> ```   
+> <img src="https://github.com/user-attachments/assets/bd6b76b8-5de1-47a5-bd8e-798973616197" width="350">    
 
+Amb les clàusules LEFT o RIGHT JOIN podem descartar també els elements coincidents (de la intersecció), per tant, que només ens retorni els elements no coincidents de la taula esquerra o dreta del join. Per fer això afegirem una condició de Nul mitjançant una clàusula Where.
 
+Utilitzant la representació de la teoria de conjunts estariem davant d'una operació de diferència: A - B i B - A: 
 
+<img src="https://github.com/user-attachments/assets/9880ab4b-a31e-4ab8-8df9-85c5679baf18" width="300">    
 
+<img src="https://github.com/user-attachments/assets/a36fe4bf-e8b0-46fb-a8e7-6b5898bdb48e" width="300">     
 
-
- 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
- 
-
-
-
- 
-
+> Exemple 1: Volem obtenir les dades de tots els empleats que no estan assignats a cap departament.     
+> ```sql         
+> SELECT e.last_name, e.department_id, d.department_name
+> FROM employees e
+> LEFT JOIN departments d
+> ON (e.department_id = d.department_id)
+> WHERE d.department_id IS NULL;
+> ```   
+> <img src="https://github.com/user-attachments/assets/dd9df6b0-de87-4cb2-a1d6-257a77d33043" width="300">     
+>      
+> Exemple 2: Volem obtenir les dades de tots els departaments que no tenen assignats cap treballador.     
+> ```sql         
+> SELECT e.last_name, e.department_id, d.department_name
+> FROM employees e
+> RIGHT JOIN departments d
+> ON (e.department_id = d.department_id)
+> WHERE e.employee_id IS NULL;
+> ```   
+> <img src="https://github.com/user-attachments/assets/0b33b842-f798-435d-a707-5b1de3fea1e3" width="300">     
 
   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
