@@ -931,6 +931,25 @@ Utilitzant la representació de la teoria de conjunts estariem davant d'una oper
 > ```   
 > <img src="https://github.com/user-attachments/assets/0b33b842-f798-435d-a707-5b1de3fea1e3" width="300">     
 
+Amb la clàusula FULL JOIN podem descartar també els elements coincidents (de la intersecció), per tant, que només ens retorni els elements no coincidents de la taula esquerra i dreta del join. Per fer això afegirem una condició de Nul mitjançant una clàusula Where.
+
+Utilitzant la representació de la teoria de conjunts estariem davant d'una operació de diferència simètrica entre A i B:    
+
+<img src="https://github.com/user-attachments/assets/50578a96-03dc-4e0a-84e1-a9a4d0386edc" width="300">     
+
+> Exemple 2: Volem obtenir les dades de tots els departaments que no tenen assignats cap treballador i dels treballadors que no tenen assignat cap departament.    
+> ```sql         
+> SELECT e.last_name, e.department_id, d.department_name
+> FROM employees e
+> FULL JOIN departments d
+> ON (e.department_id = d.department_id)
+> WHERE e.employee_id IS NULL OR d.department_id IS NULL;
+> ```   
+> <img src="https://github.com/user-attachments/assets/dceaba1c-e4ec-4804-ad37-35815de41b45" width="300">     
+
+
+ 
+
   
 
 
