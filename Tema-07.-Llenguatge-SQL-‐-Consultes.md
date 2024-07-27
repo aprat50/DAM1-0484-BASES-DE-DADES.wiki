@@ -1123,7 +1123,7 @@ Utilitzarem subconsultes quan volem aplicar un filtre sobre dades que no coneixe
 
   <img src="https://github.com/user-attachments/assets/96442dc3-fe95-4b9f-811e-8a811360fa41" width="350">   
 
-> Exemple: Volem algunes dades dels empleats que treballen en el mateix departament que l'empleat amb id = 102 i que cobren un 
+> Exemple: Volem algunes dades dels empleats que treballen en la mateixa feina que l'empleat amb id = 102 i que cobren un 
 >          salari superior al de l'empleat amb id = 110.    
 > ```sql    
 > SELECT first_name, last_name, job_id 
