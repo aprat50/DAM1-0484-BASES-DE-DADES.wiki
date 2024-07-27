@@ -1210,7 +1210,7 @@ En tots els exemples que hem vist fins ara sempre comparem el valor d'una dada a
 
 ### SUBCONSULTES EN LA CLÀUSULA FROM    
 
-Fins ara hem vist l'us méa habitual de les subconsultes, que és en la clàusula WHERE per a resoldre els problemes que platejavem en l'inici d'aquest apartat. Una altre us, potser no tant habitual, és el d'executar una subconsulta en la clàusula FROM de manera que actui com una vista. En aquest cas s'executa la subconsulta i el resultat de la mateixa és una taula temporal o vista que podem utilitzar per combinar amb d'altres taules de la base de dades.    
+Fins ara hem vist l'us més habitual de les subconsultes, que és en la clàusula WHERE per a resoldre els problemes que platejavem en l'inici d'aquest apartat. Una altre us, potser no tant habitual, és el d'executar una subconsulta en la clàusula FROM de manera que actui com una vista. En aquest cas s'executa la subconsulta i el resultat de la mateixa és una taula temporal o vista que podem utilitzar per combinar amb d'altres taules de la base de dades.    
 
 > Exemple: Volem obtenir el nom, salari, departament i salari mitjà del departament on treballa cada treballador, però només dels empleats el salari dels quals sigui superior a la mitjana del departament. D'entrada no tenim cap taula on registrem la mitjana del salari de cada departament, per això utilitzarem una subconsulta, que ens proporcionarà aquesta informació.    
 > ```sql    
@@ -1221,35 +1221,3 @@ Fins ara hem vist l'us méa habitual de les subconsultes, que és en la clàusul
 > ON a.department_id = b.department_id
 > WHERE a.salary > b.mitjana;
 > ```     
-
-
- 
-
-
-
-
-
-
-    
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
