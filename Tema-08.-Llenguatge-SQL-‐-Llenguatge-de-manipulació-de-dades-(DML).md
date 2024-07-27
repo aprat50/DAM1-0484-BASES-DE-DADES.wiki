@@ -236,39 +236,107 @@ Mitjançant la sentència **TRUNCATE TABLE** considerada una sentència DDL, pod
 > TRUNCATE TABLE managers; 
 > ```     
 
+### CLÀUSULA RETURNING    
+
+Les sentències INSERT, UPDATE i DELETE, tenen opcionalment la clàusula RETURNING on podem indicar * o bé una llista de camps separats per coma.    
+Aquesta clàusula provoca que s'executi una sentència SELECT una vegada executada la sentència INSERT, UPDATE o DELETE que ens mostrarà les files inserides, actualitzades o eliminades.    
+
 ### TRANSACCIONS    
 
-Les transaccions són **l'element fonamental** de les bases de dades relacionals que ens permeten complir amb les propietats [ACID](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)#propietats-acid) explicades en el [Tema 1](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)).  
- 
+Les transaccions són **l'element fonamental** de les bases de dades relacionals que ens permeten complir amb les propietats [ACID](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)#propietats-acid) explicades en el [Tema 1](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)).   ç
 
- 
+Contenen una de les sentències següents:
++ Conjunt de sentències DML que decideixen un canvi consistent sobre les dades. (Llenguatge de modificació de dades INSERT/UPDATE/DELETE)     
++ Una sentència DDL . (Llenguatge de definició de dades CREATE/DROP)   
++ Una sentència DCL (Llenguatge de control de les dades: GRANT, REVOKE)   
 
+PostgreSQL utilitza l’'AUTOCOMMIT' per a la validació de les sentències executades.   
+Des de psql:     
+\echo :AUTOCOMMIT    
+\set AUTOCOMMIT [ on|off ]    
+Amb AUTOCOMMIT OFF s'iniciarà una transacció implícita quan executem qualsevol sentència DML, DDL, DCL, haurem de tancar-la amb COMMIT o ROLLBACK.    
+Amb AUTOCOMMIT ON s'iniciarà una transacció implícita quan executem qualsevol sentència DML, DDL, DCL, aquesta transacció es tancarà després de l'execució de la sentència amb COMMIT si tot ha funcionat o ROLLBACK si hi ha algun error.     
 
+Per treballar amb transaccions i iniciar una nova transacció ho farem amb la sentència **BEGIN [WORK|TRANSACTION]**   
+Tancarem la transacció amb: 
++ **COMMIT [WORK|TRANSACTION]**, si volem confirmar els canvis.
++ **ROLLBACK [WORK|TRANSACTION]**, si volem desfer els canvis.    
 
+Avantatges de les transaccions:    
++ Asseguren la consistència de les dades.      
++ Poden visualitzar els canvis sobre les dades abans de fer les permanents.      
++ Agrupen lògicament tasques relacionades entre si.     
 
+<img src="https://github.com/user-attachments/assets/9053a4d6-4e33-4ea2-a410-923aef4bb735" width="500">     
 
+#### ESTAT DE LES DADES ABANS DE COMMIT/ROLLBACK     
 
++ Pot recuperar l'estat anterior de les dades.     
++ L'usuari actual pot revisar els resultats d'operacions DML usant la sentència SELECT.    
++ Altres usuaris no poden veure els resultats de les sentències DML executades per l'usuari actual, ja que s'executen en un entorn aïllat.     
++ Les files afectades són bloquejades, altres usuaris no poden canviar les dades pertanyents a aquestes files.     
 
+> Exemple: Operació d'actualització dins una transacció
+> ```sql   
+> BEGIN;   
+>   
+> UPDATE employees
+> SET department_id = 10
+> WHERE department_id = 20; 
+>   
+> COMMIT;   
+> ```   
 
+#### ESTAT DE LES DADES DESPRÉS D'UN COMMIT     
 
++ Els canvis en les dades són escrits a la base de dades.     
++ L'estat anterior de les dades es perd permanentment.      
++ Tots els usuaris poden veure els resultats.    
++ S'alliberen els bloquejos aplicats a les files afectades; aquestes files estan ara disponibles perquè altres usuaris les facin servir.     
 
+> Exemple: Operació d'esborrat dins una transacció que desfem. 
+> ```sql 
+> BEGIN; 
+>     
+> DELETE FROM departments; 
+>   
+> ROLLBACK;    
+> ```     
 
+#### ESTAT DE LES DADES DESPRÉS D'UN ROLLBACK     
 
++ Els canvis de dades es desfan.    
++ Es restaura l'estat anterior de les dades.     
++ S'alliberen tots els bloquejos sobre les files afectades.     
 
+#### CONSISTÈNCIA EN LA LECTURA DE DADES     
 
++ La consistència en lectura garanteix una vista consistent de les dades en qualsevol circumstància.     
++ Els canvis realitzats per un usuari no creen conflictes amb els canvis realitzats per un altre usuari.     
++ Assegura que sobre les mateixes dades les lectures no esperen a les escriptures i viceversa.     
 
+<img src="https://github.com/user-attachments/assets/7d447cce-1762-44c8-92d2-dc7a9a125d0e" width="500">     
 
+#### BLOQUEJOS    
 
++ Prevenen la interacció destructiva entre transaccions concurrents.     
++ No requereixen accions de l'usuari.     
++ Automàticament utilitzen el nivell més baix de restricció.     
++ Es mantenen mentre dura la transacció.    
 
+Els SGBD tenen bàsicament dues maneres de realitar bloquejos:    
++ Explícit    
++ Implícit    
 
-   
+Bloqueig implícit: Realitzat per el SGBD segons l'operació que s'està executant.    
 
++ Dos tipus de bloqueig:    
+  + Exclusiu : Bloqueja altres usuaris    
+  + Compartit : Permet accés a altres usuaris    
 
-
-
-
-
-
-
-
++ Alt nivell de simultaneïtat de dades:     
+  + DML: Permet compartir la taula, és exclusiu de fila.     
+  + Consultes: No requereixen bloquejos.   
+  + DDL: Protegeix les definicions d'objectes.     
+  + Bloquejos mantinguts fins a COMMIT o ROLLBACK  
 
