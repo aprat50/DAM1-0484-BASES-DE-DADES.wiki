@@ -1159,6 +1159,38 @@ Utilitzarem subconsultes quan volem aplicar un filtre sobre dades que no coneixe
 >                        WHERE department_id = 20 )
 > ```    
 
+> [!Important]    
+> La següent subconsulta no funcionaria: (Proveu-la)
+> ```sql    
+> SELECT employee_id, first_name
+> FROM employees
+> WHERE salary = (SELECT MIN(salary)
+>                 FROM employees
+>                 GROUP BY department_id) 
+> ```    
+> Hem d'anar molt amb compte amb el fet que les subconsultes retornin una sola fila quan utilitzem els operadors =, >, <, >=, <= i <> o !=     
+
+### SUBCONSULTES DE DIVERSES FILES     
+
++ Retornen diverses files.
++ Utilitzem comparadors de diverses files.    
+
+<img src="https://github.com/user-attachments/assets/40b475d4-f984-4d31-8844-9ac5e9d4d2c0" width="350">    
+
++ Utilitzant ANY, la condició s'ha de donar per a qualsevol valor retornat per la subconsulta.    
+<img src="https://github.com/user-attachments/assets/55b6ae37-2ecd-416d-a57c-add5fdd37e7b" width="500">    
+
++ Utilitzant ALL, la condició s'ha de donar per a tots els valors retornats per la subconsulta.    
+<img src="https://github.com/user-attachments/assets/010974bf-64e6-4123-a07a-d73e8231f584" width="500">    
+
+
+
+ 
+
+
+
+
+
 
     
 
