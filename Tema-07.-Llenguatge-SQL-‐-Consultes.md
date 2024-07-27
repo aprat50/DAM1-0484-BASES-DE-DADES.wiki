@@ -1081,29 +1081,92 @@ Utilitzem la clàusula **HAVING** per restringir grups:
 > ```     
 > <img src="https://github.com/user-attachments/assets/0e562f51-511a-42ae-9841-bfe2f5200d18" width="300">     
 
+## SUBCONSULTES
+
+Utilitzarem subconsultes quan volem aplicar un filtre sobre dades que no coneixem d'entrada, però que podem obtenir mitjançant una consulta.     
+
++ Davant del següent problema:    
+
+  Qui té un salari superior al de l'empleat amb cognom 'Jones'?    
+
+  <img src="https://github.com/user-attachments/assets/47af273f-2a05-4240-be2c-df8c2717a532" width="500">   
+
++ La subconsulta s'executa una vegada i abans de la consulta principal.     
++ El resultat de la subconsulta és usat per la consulta principal externa.    
+
+<img src="https://github.com/user-attachments/assets/1361c9a0-d56c-40f5-b4f3-582af565457a" width="500">   
+
+<img src="https://github.com/user-attachments/assets/0d0b574f-fca5-4178-b3df-893d33a90421" width="500">    
+
+### INSTRUCCIONS PER LES SUBCONSULTES
+
++ Escriu les subconsultes entre parèntesis.    
++ Una subconsulta ha d'aparèixer a la dreta de l'operador.    
++ No afegeixis ORDER BY a una subconsulta.    
++ Utilitza operadors a nivell de fila per subconsultes que retornin només una fila.    
++ Utilitza operadors que actuen sobre diversos registres per subconsultes que retornin més d'una fila.    
+
+### TIPUS DE SUBCONSULTES    
+
++ Subconsultes d'una sola fila:    
+
+  <img src="https://github.com/user-attachments/assets/8b1d9159-b7c7-4685-b378-9dc10eb608b1" width="400">    
+
++ Subconsultes de diverses files:    
+
+  <img src="https://github.com/user-attachments/assets/abfb4f7a-82c7-4c42-92e3-57b083aebd07" width="400">   
+
+### SUBCONSULTES D'UNA SOLA FILA    
+
++ Retornen una sola fila.
++ Utilitzem comparadors d'una sola fila. 
+
+  <img src="https://github.com/user-attachments/assets/96442dc3-fe95-4b9f-811e-8a811360fa41" width="350">   
+
+> Exemple: Volem algunes dades dels empleats que treballen en el mateix departament que l'empleat amb id = 102 i que cobren un 
+>          salari superior al de l'empleat amb id = 110.    
+> ```sql    
+> SELECT first_name, last_name, job_id 
+> FROM employees
+> WHERE job_id = ( SELECT job_id 
+>                  FROM employees
+>                  WHERE employee_id = 102 )
+> AND salary > ( SELECT salary
+>                FROM employees
+>                WHERE employee_id = 110 )
+> ```     
+
++ Una subconsulta pot ser de qualsevol tipus, per tant, podem utilitzar funcions d'agregat de dades.       
+
+> Exemple: Volem obtenir les dades de tots els empleats que cobren el salari més baix.    
+> ```sql     
+> SELECT first_name, last_name, job_id, salary
+> FROM employees
+> WHERE salary = ( SELECT min(salary)
+>                  FROM employees )
+> ```    
+
++ Quan la consulta principal conté funcións d'agregat de dades, de la mateixa manera que utilitzem la clàusula WHERE podem utilitzar la clàusula HAVING amb una subconsulta.    
+
+> Exemple: Volem obtenir el salari del treballador que cobra menys de cada departament, però només d'aquells departaments on el treballador que 
+>          cobra menys cobri més que el salari menor del departament 20.   
+> ```sql     
+> SELECT department_id, MIN(salary)
+> FROM employees
+> GROUP BY department_id
+> HAVING MIN(salary) > ( SELECT MIN(salary)
+>                        FROM employees
+>                        WHERE department_id = 20 )
+> ```    
+
+
+    
 
 
 
 
 
  
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
- 
-
-  
 
 
 
