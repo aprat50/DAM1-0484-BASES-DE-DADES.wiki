@@ -1177,12 +1177,50 @@ Utilitzarem subconsultes quan volem aplicar un filtre sobre dades que no coneixe
 
 <img src="https://github.com/user-attachments/assets/40b475d4-f984-4d31-8844-9ac5e9d4d2c0" width="350">    
 
-+ Utilitzant ANY, la condició s'ha de donar per a qualsevol valor retornat per la subconsulta.    
++ Utilitzant l'operador ANY, la condició s'ha de donar per a qualsevol valor retornat per la subconsulta.    
 <img src="https://github.com/user-attachments/assets/55b6ae37-2ecd-416d-a57c-add5fdd37e7b" width="500">    
 
-+ Utilitzant ALL, la condició s'ha de donar per a tots els valors retornats per la subconsulta.    
++ Utilitzant l'operador ALL, la condició s'ha de donar per a tots els valors retornats per la subconsulta.    
 <img src="https://github.com/user-attachments/assets/010974bf-64e6-4123-a07a-d73e8231f584" width="500">    
 
++ Utilitzant l'operador IN, la condició s'ha de donar si la dada a comparar pertany a la llista de valors retornats per la subconsulta.
+> Exemple: Volem obtenir el nom i cognom de tots els empleats que no son caps (manager).   
+> ```sql     
+> SELECT emp.first_name, emp.last_name 
+> FROM employees emp
+> WHERE emp.mployee_id NOT IN (SELECT mgr.manager_id
+>                           FROM employees mgr)
+> ```    
+
++ Si ens fixem bé: NOT IN és equivalent a <> ALL, i IN és equivalent a = ANY     
+
+### SUBCONSULTES MULTI-COLUMNA
+
+En tots els exemples que hem vist fins ara sempre comparem el valor d'una dada amb el valor o valors retornats per la subconsulta. En certes ocasions ens pot interessar comparar el conjunt de valors que formen les dades de diverses columnes amb els retornats per la subconsulta.    
+
+> Exemple: Visualitzar el nom, número de departament, salari i comissió de qualsevol empleat el salari i la comissió del qual es corresponguin (ambdós) 
+           amb la comissió i salari de qualsevol empleat del departament 30.
+> ```sql    
+> SELECT first_name, department_id, salary, COALESCE(commision)
+> FROM employees
+> WHERE (salary, COALESCE(commision))  IN (SELECT salary, COALESCE(commision)
+>                                          FROM employees
+>                                          WHERE department_id = 30);
+> ```     
+
+### SUBCONSULTES EN LA CLÀUSULA FROM    
+
+Fins ara hem vist l'us méa habitual de les subconsultes, que és en la clàusula WHERE per a resoldre els problemes que platejavem en l'inici d'aquest apartat. Una altre us, potser no tant habitual, és el d'executar una subconsulta en la clàusula FROM de manera que actui com una vista. En aquest cas s'executa la subconsulta i el resultat de la mateixa és una taula temporal o vista que podem utilitzar per combinar amb d'altres taules de la base de dades.    
+
+> Exemple: Volem obtenir el nom, salari, departament i salari mitjà del departament on treballa cada treballador, però només dels empleats el salari dels quals sigui superior a la mitjana del departament. D'entrada no tenim cap taula on registrem la mitjana del salari de cada departament, per això utilitzarem una subconsulta, que ens proporcionarà aquesta informació.    
+> ```sql    
+> SELECT a.first_name, a.salary, a.department_id, b.mitjana
+> FROM employees a JOIN (SELECT department_id, AVG(salary) mitjana
+>                        FROM employees
+>                        GROUP BY department_id) b
+> ON a.department_id = b.department_id
+> WHERE a.salary > b.mitjana;
+> ```     
 
 
  
