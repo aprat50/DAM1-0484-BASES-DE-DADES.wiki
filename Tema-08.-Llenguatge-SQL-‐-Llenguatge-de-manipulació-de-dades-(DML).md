@@ -125,6 +125,23 @@ Han de coincidir el nombre de columnes especificades amb les de la subconsulta. 
 > WHERE department_id = 30;
 > ```    
 
+### COPIA DE FILES DES D'UNA ALTRA TAULA    
+
+Mitjançant la sentència **INSERT INTO** podem inserir les files retornades per una consulta a una taula existent.    
+
++ Escriure la comanda INSERT amb una subconsulta (subquery)     
++ No hem d'utilitzar la clàusula VALUES    
++ Observar que coincideixi el nombre de columnes en la clàusula INSERT amb les de la subconsulta.    
+
+> Exemple: Imaginem que hem creat una taula anomenada 'managers' amb l'identificador d'empleat, nom, salari i data de contractació. Inserim tots els empleats que tinguin com a feina 'MANAGER'. 
+> ```sql      
+> INSERT INTO maanagers (id, name, salary, hire_date)
+> SELECT employee_id, first_name, salary, hire_date
+> FROM employees
+> WHERE job_id = 1;
+> ```     
+
+
 
 
 
