@@ -141,6 +141,112 @@ Mitjançant la sentència **INSERT INTO** podem inserir les files retornades per
 > WHERE job_id = 1;
 > ```     
 
+### CANVI DE LES DADES D'UNA TAULA    
+
+<img src="https://github.com/user-attachments/assets/f935d7ff-22ab-4db2-8610-9f0cf307dced" width="500">    
+
++ Modifiquem registres existents amb la sentència **UPDATE**     
++ La modificació pot afectar més d'una fila alhora.     
+
+<img src="https://github.com/user-attachments/assets/fdb15e44-87fe-48be-bb37-da7a77e8ab41" width="500">     
+
++ Les files a modificar s'indiquen mitjançant la clàusula WHERE.     
+> Exemple: Canviem el codi de departament de l'empleat amb id = 104.  
+> ```sql       
+> UPDATE employees
+> SET department_id = 20  
+> WHERE employee_id = 104;
+> ```     
+
+>[!Important]    
+> **Si s'omet la clàusula WHERE es modifiquen totes les files de la taula.**     
+> La següent consulta assigna a tots els empleats el departament 20.      
+> UPDATE employees    
+> SET department_id = 20;      
+
+Podem utilitzar subconsultes en la sentència UPDATE per modificar registres d'una taula, basats en valors d'una altra taula.     
+
+> Exemple: Update utilitzant subconsultes. Actualitzem el departament de tots els empleats que tenen la mateixa feina que l'empleat 102 amb el departament de l'empleat 101.    
+> ```sql    
+> UPDATE employees
+> SET department_id = (SELECT department_id 
+>                      FROM employees
+>                      WHERE employee_id = 101)
+> WHERE job_id = (SELECT job_id
+>                 FROM employees
+>                 WHERE employee_id = 102);
+> ```    
+
+Es poden utilitzar també la condició de 'JOIN' per actualitzar les dades d'una taula a partir de les dades d'una altra.     
+
+> Exemple: Actualitzem el salari dels treballadors del departament 10 amb el salari mínim de la feina que tenen assignada incrementat en un 10%
+> ```sql     
+> UPDATE employees e
+> SET e.salary = j.min_salary * 1.10
+> FROM jobs j 
+> WHERE e.job_id = j.job_id 
+> AND e.department_id = 10;   
+> ```     
+
+### ELIMINACIÓ DE FILES EN UNA TAULA     
+
+<img src="https://github.com/user-attachments/assets/915b558b-524f-4dc1-8ff8-eb4718d48633" width="500">     
+
++ Eliminem les files d'una taula mitjançant la sentència **DELETE**    
+
+<img src="https://github.com/user-attachments/assets/da8cd5bd-5029-4b49-9aff-adccf0815c1f" width="500">     
+
++ Les files a eliminar s'indiquen mitjançant la clàusula WHERE.  
+> Exemple: Eliminem el departament 80
+> ```sql    
+> DELETE FROM departments
+> WHERE department_id = 80;   
+> ```     
+
+>[!Important]    
+> **Si s'omet la clàusula WHERE s'eliminen totes les files de la taula.**     
+> La següent consulta elimina tots els departaments.      
+> DELETE FROM departments;    
+
+Podem utilitzar subconsultes en la sentència DELETE per eliminar registres d'una taula, basats en valors d'una altra taula.     
+
+> Exemple: Delete utilitzant subconsultes. Eliminem els treballadors del departament anomenat 'Operations'.    
+> ```sql    
+> DELETE employees
+> WHERE department_id = (SELECT department_id
+>                        FROM departments
+>                        WHERE department_name = 'Operations');
+> ```    
+
+Es poden utilitzar també la condició de 'JOIN' per eliminar dades d'una taula a partir de les dades d'una altra.     
+
+> Exemple: Eliminen les files d'una taula 'contacts' a partir de les files existents a la taula 'blacklist'.    
+> ```sql     
+> DELETE FROM contacts
+> USING blacklist
+> WHERE contacts.phone = blacklist.phone;
+> ```       
+
+### ELIMINACIÓ DE LES DADES D'UNA TAULA AMB TRUNCATE TABLE     
+
+Mitjançant la sentència **TRUNCATE TABLE** considerada una sentència DDL, podem eliminar totes les files d'una taula, mantenint només l'estructura de la mateixa. Seria l'equivalent a fer un DELETE FROM sense especificar clàusula WHERE.    
+
+> Exemple: Eliminem totes les files de la taula 'managers'   
+> ```sql    
+> TRUNCATE TABLE managers; 
+> ```     
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
