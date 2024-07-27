@@ -79,7 +79,7 @@ Postgresql permet inserir diverses files en una mateixa sentència INSERT.
 
 ### CREACIÓ DE TAULES AMB DADES A PARTIR D'UNA CONSULTA     
 
-En el Tema 3 vàrem veure com crear noves taules amb la sentència CREATE TABLE. Aquestes taules es creen des de 'zero' i sense dades, és a dir, només creem l'estructura de la taula, a partir d'aquí inserirem dades amb la sentència INSERT.   
+En el [Tema 3](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-03.-Model-relacional-i-normalitzaci%C3%B3) vàrem veure com crear noves taules amb la sentència CREATE TABLE. Aquestes taules es creen des de 'zero' i sense dades, és a dir, només creem l'estructura de la taula, a partir d'aquí inserirem dades amb la sentència INSERT.   
 
 Tenim l'opció però, de crear taules a partir d'una consulta, i per tant amb les dades resultants d'aquesta.   
 
@@ -235,6 +235,14 @@ Mitjançant la sentència **TRUNCATE TABLE** considerada una sentència DDL, pod
 > ```sql    
 > TRUNCATE TABLE managers; 
 > ```     
+
+### TRANSACCIONS    
+
+Les transaccions són **l'element fonamental** de les bases de dades relacionals que ens permeten complir amb les propietats [ACID](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)#propietats-acid) explicades en el [Tema 1](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)).  
+ 
+
+ 
+
 
 
 
