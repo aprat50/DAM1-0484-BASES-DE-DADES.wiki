@@ -368,8 +368,7 @@ d’una manera o altre.
 > end $$;
 > ```      
 
-[Missatges d'error predefinits de PostgreSql](https://www.postgresql.org/docs/current/errcodes appendix.html
-590)      
+[Missatges d'error predefinits de PostgreSql](https://www.postgresql.org/docs/current/errcodes-appendix.html)      
 
 
 
