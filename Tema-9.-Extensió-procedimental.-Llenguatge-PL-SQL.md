@@ -237,6 +237,141 @@ Una altra de les instruccions condicionals que ens ofereix PL/pgSQL és la instr
 > end; $$ 
 > ```     
 
+### INSTRUCCIONS ITERATIVES    
+
+Com en la majoria de llenguatges de programació, PL/pgSQL també ens ofereix diferents alternatives per a realitzar iteracions.    
+
+**LOOP**: És una estructura iterativa infinita, podem sortir mitjançant la comanda **EXIT**.    
+
+<img src="https://github.com/user-attachments/assets/f492b526-806f-4419-8b1c-b3faff39bb89" width="500">     
+
+> Exemple: Sèrie de Fibbonacci
+> ```    
+> do $$
+> declare
+>    n integer:= 10;
+>    fib integer := 0;
+>    counter int> eger := 0 ; 
+>    i integer := 0 ; 
+>    j integer := 1 ;
+> begin
+>    if (n < 1) then
+>       fib := 0;
+>    end if; 
+>    loop 
+>      exit when counter = n ; 
+>      counter := counter + 1 ; 
+>      select j, i + j into i,	j ;
+>    end loop; 
+>    fib := i;
+>    raise notice '%', fib; 
+> end; $$
+> ```     
+
+**WHILE .. LOOP**: Instrucció iterativa que avalua una condició inicial que s'ha de complir per continuar iterant.    
+
+<img src="https://github.com/user-attachments/assets/ad55e193-264d-4fab-bb7f-11ffcc2f9865" width="500">    
+
++ **condition**: S’avalua abans d’executar qualsevol instrucció.
++ Dins la instrucció while haurem de canviar algunes variables perquè canviï la condició a avaluar.     
+
+> Exemple: Mostrar els 5 primers nombres enters a partir de 0
+> ```     
+> do $$
+> declare 
+>    counter integer := 0;
+> begin
+>    while counter < 5 loop
+>       raise notice 'Counter %', counter;
+>       counter := counter + 1;
+>    end loop;
+> end$$;
+> ```    
+
+**FOR .. LOOP**: La instrucció FOR .. LOOP ens permet iterar un nombre definit de vegades.    
+
+<img src="https://github.com/user-attachments/assets/1b58b8d1-6d19-4986-a66d-adfc87e1eedc" width="500">     
+
++ **loop_counter**: Variable de tipus enter que es genera en la pròpia sentència Loop i que només té visibilitat dins la pròpia sentència. Serveix com a comptador i per defecte s’incrementa de 1 en 1.    
++ **Reverse**: En comptes de sumar, resta per tant servirà per fer recorreguts de més a menys.     
++ **From .. To**: Rang de valors sobre el que s’executarà la sentència.    
++ **By step**: Per incrementar/decrementar amb un valor diferent de 1.    
+
+> Exemple 1: Mostrar els 5 primers nombres enters a partir de l'1
+> ```    
+> do $$
+> begin
+>    for counter in 1..5 loop
+>      raise notice 'counter: %', counter;
+>    end loop;
+> end; $$
+> ```         
+> Exemple 2: Mostrar els 5 primers nombres enters en ordre invers a partir del 5
+> ```   
+> do $$
+> begin
+>    for counter in reverse 5..1 loop
+>       raise notice 'counter: %', counter;
+>    end loop;
+> end; $$
+> ```     
+> Exemple 3: Mostrar els 3 primers nombres enters imparells a partir de l'1
+> ```     
+> do $$
+> begin 
+>   for counter in 1..6 by 2 loop
+>     raise notice 'counter: %', counter;
+>   end loop;
+> end; $$
+> ```     
+
+### MISSATGES A L'USUARI - INSTRUCCIÓ RAISE     
+
+Mitjançant la instrucció RAISE podem enviar missatges a l’usuari. Tenim diferents nivells de missatge i en funció de cada nivell (level) es reporten
+d’una manera o altre.    
+
+<img src="https://github.com/user-attachments/assets/efa2777d-21aa-4bab-ad89-3367fee803f3" width="500">    
+
++ **Level**: Disposem dels següents nivells: *debug*, *info*, *log*, *warning*, *notice* i *exception* (nivell per defecte)      
++ **Format**: Cadena de caràcters que representa el missatge a mostrar, utilitza el comodí % per substituir el valor dels paràmetres que li passarem, separats per ','. Hi ha d’haver el mateix nombre de % que paràmetres.      
+
+> Exemple:    
+> <img src="https://github.com/user-attachments/assets/d8faefbf-b7a0-4fdf-9a85-87854bbe1cad" width="500">      
+>    
+> Sortida:    
+> <img src="https://github.com/user-attachments/assets/c3402ae6-0960-4f15-b56d-ee29a8bb58e4" width="500">     
+
+#### INSTRUCCIÓ RAISE EXCEPTION     
+
++ Quan volem enviar un missatge d’error treballarem amb el nivell Exception (per defecte).    
++ A més podem afegir informació addicional amb la comanda *using*.    
+
+<img src="https://github.com/user-attachments/assets/336bf7a7-b5e8-4398-a0e7-c3d8601b214b" width="500">     
+
++ **Option**:     
+  + message : Missatge d’error mostrat a l'usuari.     
+  + hint : Informació resumida per clarificar l’error.    
+  + detail: Informació detallada de l'error.    
+  + errcode : Informació d’identificació de l'error. Es pot expressar per nom de l’error o codi d’error (SQLSTATE)
+
+> Exemple:     
+> ```    
+> do $$ 
+> declare
+>   email varchar(255) := 'info@postgresqltutorial.com';
+> begin 
+>   -- check email for duplicate
+>   -- ...
+>   -- report duplicate email
+>   raise exception 'duplicate email: %', email 
+>                    using hint = 'check the email again';
+> end $$;
+> ```      
+
+[Missatges d'error predefinits de PostgreSql](https://www.postgresql.org/docs/current/errcodes appendix.html
+590)      
+
+
 
 
 
