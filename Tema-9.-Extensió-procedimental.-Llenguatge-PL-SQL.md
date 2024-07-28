@@ -370,6 +370,110 @@ d’una manera o altre.
 
 [Missatges d'error predefinits de PostgreSql](https://www.postgresql.org/docs/current/errcodes-appendix.html)      
 
+### CURSORS       
+
+Els cursors representen un element molt important en el llenguatge PL/pgSQL. Els cursors representen consultes SELECT sql que retornen més d’una fila i
+que permeten l’accés a cadascun dels registres. Això significa que el cursor sempre té un punter a una de les files del SELECT que representa el cursor.
+
+Es processen amb quatre passes:  
+   
+1. Declarar el cursor     
+2. Obrir el cursor. Després d’obrir el cursor, aquest apuntarà a la primera fila (si n’hi ha).      
+3. Avançar el cursor. La instrucció FETCH permet recórrer el cursor registre a registre fins que el punter arribi al final.      
+4. Tancar el cursor.       
+
+<img src="https://github.com/user-attachments/assets/e05934c0-9ed8-4376-bce7-fcb07b58666d" width="500">      
+
+#### PAS 1. DECLARAR EL CURSOR     
+
+<img src="https://github.com/user-attachments/assets/628f11b9-1fbb-423a-871a-55e17bd600cd" width="500">    
+
+> Exemple:    
+> ```     
+> declare
+>     cur_films  cursor for 
+> 		select * 
+> 		from film;
+>     cur_films2 cursor (year integer) for 
+> 		select * 
+> 		from film 
+> 		where release_year = year;
+> ```    
+
+#### PAS 2. OBRIR EL CURSOR     
+
+<img src="https://github.com/user-attachments/assets/0c12b4d2-9fc5-498b-9542-c2384edb4142" width="500">     
+
+La seqüencia de passes que segueix en executar-se la comanda OPEN és la següent:     
+1. Reservar memòria suficient pel cursor.     
+2. Executar la sentència SELECT que defineix el cursor.      
+3. Situar el punter a la primera fila.    
+
+Si no hi ha registres per mostrar PostgreSQL no retorna cap error.    
+
+#### PAS 3. AVANÇAR EL CURSOR     
+
+<img src="https://github.com/user-attachments/assets/b8ae0261-a2ff-41fd-b35e-35ec9b54bb28" width="500">    
+
++ **Direction**: Indica la direcció d’avanç, pot ser: NEXT, LAST, PRIOR, FIRST, ABSOLUTE cont , RELATIVE cont , FORWARD, BACKWARD    
+
+Quan avancem el cursor primer ens retornarà les dades del registre o fila actual i seguidament avançarà fins al següent registre.    
+
+Podem moure el cursor però sense retornar les dades de la fila amb la sentència **MOVE** que admet els mateixos paràmetres que FETCH.     
+
+> Exemple:     
+>    
+> <img src="https://github.com/user-attachments/assets/d87f4f3f-8fc1-4167-a5fb-8ff030dbe54f" width="350">    
+
+#### PAS 4. TANCAR EL CURSOR.     
+
+<img src="https://github.com/user-attachments/assets/1ce0b28e-4a3c-4907-83be-b3bafa34d692" width="500">    
+
+Quan es tanca el cursor s’allibera la memòria que ocupa i s’impedeix que s’utilitzi.       
+
+> Exemple:    
+> ```    
+> do $$
+> Declare
+>     titles text default ‘’;
+>     rec_film   record;
+>     cur_films cursor(p_year integer) 
+>     for select title, release_year
+>         from film
+>         where release_year = p_year;
+> begin
+>    -- open the cursor
+>    open cur_films(p_year:=2006);
+> 	
+>    loop
+>     -- fetch row into the film
+>       fetch cur_films into rec_film;
+>     -- exit when no more row to fetch
+>       exit when not found;
+> 
+>     -- build the output
+>       if rec_film.title like ‘%FUL%' then 
+>          titles := titles || ',' || rec_film.title || ':' || rec_film.release_year;
+>       end if;
+>    end loop;
+>   
+>    -- close the cursor
+>    close cur_films;
+> 
+>    raise notice '%', titles;
+> end $$;
+> ```     
+
+#### VARIABLES TIPUS RECORD     
+
++ Quan volem assignar un conjunt de dades d’una fila retornada per una consulta podem utilitzar el tipus record.     
++ Aquestes variables no tenen una estructura predeterminada sinó que vindrà donada per el resultat de la consulta on la utilitzem.     
++ Recordem que també tenim la possibilitat de declarar variables tipus %ROWTYPE.    
+
+
+
+
+
 
 
 
