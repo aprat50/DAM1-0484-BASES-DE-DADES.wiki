@@ -52,7 +52,8 @@ Estructura bàsica d'un bloc anònim:
 > ```     
 
 + **do**: Aquesta instrucció no forma part del bloc anònim, sinó que s’utilitza per executar-lo.
-+ **$$**: Els blocs anònims s’escriuen entre cometes simples igual que qualsevol literal en SQL, el problema és que dins hi pot haver molts caràcters com ' o que requereixen l’ús de caràcters d’escapament. PostgreSQL mitjançant l’opció $$ permet escriure qualsevol literal sense utilitzar caràcters d’escapament.    
++ **$$**: Els blocs anònims s’escriuen entre cometes simples igual que qualsevol literal en SQL, el problema és que dins hi pot haver molts caràcters com ' o que requereixen l’ús de caràcters d’escapament. PostgreSQL mitjançant l’opció $$ permet escriure qualsevol literal sense utilitzar caràcters d’escapament.  
++ **RAISE NOTICE**: Ens permet escriure dades en la zona de missatges per a l'usuari.       
 
 Execució d'un bloc anònim en el pgAdmin4:    
 
@@ -62,8 +63,119 @@ Execució d'un bloc anònim en el pgAdmin4:
 2. Cliquem el botó Play per executar el codi.    
 3. Si tot ha anat bé podem veure el resultat en la pestanya 'Messages'.     
 
+### VARIABLES I CONSTANTS    
+
++ Variables: S’utilitzen entre altres coses per emmagatzemar temporalment una dada i manipular valors emmagatzemats anteriorment.         
+
+Les variables PL/pgSQL s’han de declarar dins la secció corresponent i sempre abans de la seva utilització, és a dir, dins la secció DECLARE.    
+
+<img src="https://github.com/user-attachments/assets/d361a1ea-a4d8-4c48-9ddc-21a90e2079db" width="500">     
+
++ variable_name: Identificador de la variable.    
++ data_type: Tipus de dada de la variable.    
++ NOT NULL: Per forçar que la variable tingui un valor. En aquest cas l’haurem d’inicialitzar amb l’operador d'assignació (:=)    
+
++ Constants: S’utilitzen per inicialitzar valors que es mantindran invariables en el nostre programa.   
+
+<img src="https://github.com/user-attachments/assets/a10cb565-1fc0-485f-ab86-568a6cabdc0c" width="500">     
+
+> Exemple:    
+> ```    
+> do $$
+> declare   
+>   vat constant numeric := 0.1;
+>   net_price numeric 20.5;
+> begin
+>   raise notice 'Selling price is %', net_price * (1+vat);
+> end $$  
+> ```   
+
++ Clàusula **TYPE**: Permet declarar una variable del mateix tipus que una altra, o que una columna d’una taula.     
+
+<img src="https://github.com/user-attachments/assets/46842d39-7f3b-4f07-bb26-e2d58fedc526" width="500">    
+
++ Clàusula **ROWTYPE**: Permet crear una variable de registre on els seus camps es corresponen amb les columnes d’una taula o vista de la base de dades.     
+
+<img src="https://github.com/user-attachments/assets/af7a3030-108a-496e-b987-613a1d1d2702" width="500">     
+
+> Exemple:    
+> ```    
+> do $$
+> declare
+>   selected_actor actor%rowtype;
+> begin
+>  -- select actor with id 10
+> select *
+> from actor
+> into selected_actor
+> where actor_id=10;
+> -- show the name of actor
+> raise notice 'The actor name is % %', selected_actor.first_name, selected_actor.last_name;
+> end $$ 
+> ```     
+
+#### CLASSIFICACIÓ DE LES VARIABLES PL/PGSQL    
+
+Dos tipus de variables:    
+
++ **Escalar**: Contenen un sol valor. Són els tipus més comuns que podem trobar amb PL/pgSQL, com ara VARCHAR, NUMERIC, DATE, CHAR, BOOL, etc.    
++ **Composta**: S’utilitzen per definir i manipular grups de camps dins de blocs PL/pgSQL. Són les taules PL/pgSQL i registres PL/pgSQL.    
+
+Els blocs poden contenir altres blocs dins seu, per tant, s'estableix una jerarquia de bloc pare i bloc fill. Això afecta a la visibilitat de les variables. Les variables definides en el bloc pare són visibles en els blocs fills, per contra, les variables definides en els blocs fills es destrueixen en finalitzar aquest bloc i, per tant, no tenen visibilitat en els blocs pare.   
+
+<img src="https://github.com/user-attachments/assets/b2aa92c9-eff6-4347-8f61-32ef99ca61c1" width="500">    
+### OPERADORS    
+
+Es poden utilitzar tots els operadors de SQL.    
++ Aritmètics:  +, -, *, /      
++ Condicionals: <, >, <>, !=, =, >=, <=, NOT, AND, OR       
++ Concatenació: ||     
+
+### INSTRUCCIONS CONDICIONALS     
+
+Una de les instruccions condicionals que ens ofereix PL/pgSQL com en la majoria de llenguatges de programació és la instrucció **IF**.     
+
+<img src="https://github.com/user-attachments/assets/2072ebee-66d9-4529-a364-d1f32d6dcff7" width="500">    
+
+'Condition' serà qualsevol expressió que retorni un valor booleà (cert o fals)     
+
+> Exemple:   
+> ```   
+> do $$
+> declare
+>   v_film film%rowtype;
+>   len_description varchar(100);
+> begin  
+> 
+>   select * from film
+>   into v_film
+>   where film_id = 100;
+>   
+>   if not found then
+>      raise notice 'Film not found';
+>   else
+>       if v_film.length >0 and v_film.length <= 50 then
+> 		 len_description := 'Short';
+> 	  elsif v_film.length > 50 and v_film.length < 120 then
+> 		 len_description := 'Medium';
+> 	  elsif v_film.length > 120 then
+> 		 len_description := 'Long';
+> 	  else 
+> 		 len_description := 'N/A';
+> 	  end if;
+>     
+>        raise notice 'The % film is %.', v_film.title, len_description;
+>   end if;
+> end $$  
+> ```    
 
 
 
 
 
+
+
+
+  
+
+ 
