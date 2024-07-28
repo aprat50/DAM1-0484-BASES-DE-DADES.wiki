@@ -548,6 +548,129 @@ A vegades un cursor ens podrà fer servei per actualitzar els seus registres. Un
 > set release_year = p_year 
 > where current of cur_films;
 
+### SUBPROGRAMES: STORED PROCEDURE I FUNCTION      
+
+#### STORED PROCEDURES     
+
+A diferència dels blocs anònims els stored procedure i function s’emmagatzemen al servidor i s’executen cada vegada que s’invoquen.    
+Els stored procedures NO retornen un valor.   
+
+<img src="https://github.com/user-attachments/assets/7eb770c1-1819-42cb-a7e5-05e6905472e8" width="500">     
+
+La crida a un stored procedure es fa mitjançant la comanda **CALL**: *call stored_procedure_name(argument_list)*    
+
+> Exemple:    
+> ```    
+> create or replace procedure transfer(sender int, receiver int, amount dec)
+> language plpgsql
+> as $$
+> begin
+> --subtracting the amount from the sender's account
+> update accounts
+> set balance = balance - amount
+> where id = sender;
+> --adding the amount to the receiver's account
+> update accounts
+> set balance = balance + amount
+> where id = receiver;
+> commit;
+> end;$$   
+> ```  
+
+#### FUNCTIONS    
+
+S’emmagatzema al servidor i s’executa cada vegada que s’invoca. Les funcions retornen un valor.     
+
+<img src="https://github.com/user-attachments/assets/ab1ffa0b-816b-421d-82b8-b9c11806f2bb" width="500">     
+
++ **RETURN**: amb aquesta sentència retornem la dada des de la funció. Una funció que no retorna res (void) seria com un stored procedure.    
+
+> Exemple:   
+> ```   
+> create or replace function find_film_by_id(p_film_id int)
+> returns varchar
+> language plpgsql
+> as $$
+> declare
+>    film_title film.title%type;
+> begin
+>   -- find film title by id
+>   select title into film_title
+>   from film where film_id = p_film_id;
+>   
+>   return film_title;
+>   
+> end;$$
+> ```     
+
+#### CRIDES A SUBPROGRAMES     
+
+Les funcions es poden cridar des d'una comanda SELECT.    
+
+<img src="https://github.com/user-attachments/assets/07efc91b-0cb6-4ec2-9afb-8f0581739e7a" width="500">     
+
+En el cas tant de procediments com de funcions podem cridar-los des d'un bloc anònim.    
+
+<img src="https://github.com/user-attachments/assets/54e6b115-d5ba-4044-b94c-b61c352d8f7d" width="500">   
+
+#### PAS DE PARÀMETRES     
+
+**IN**: . Són els paràmetres que en altres llenguatges s’anomenen *per valor*. El procediment rep una copia del valor o variable que s’utilitza com a paràmetre al cridar el procediment. Aquests paràmetres poden ser: valors literals (18 per exemple), variables ( v_num per exemple) o expressions (com v_num+18). A aquests paràmetres se’ls hi pot assignar un valor per defecte. Si no especifiquem cap clàusula en el pas de paràmetres per defecte s'enten que és un paràmetre tipus IN.       
+
+> Exemple:  
+> ```     
+> create or replace function find_film_by_id(IN p_film_id int)
+> returns varchar
+> language plpgsql
+> as $$
+> declare
+>    film_title film.title%type;
+> begin
+>   -- find film title by id
+>   select title into film_title
+>   from film where film_id = p_film_id;
+>   
+>   return film_title;
+>   
+> end;$$
+> ```     
+
+**OUT**: Relacionats amb el pas *per variable o referència* d’altres llenguatges. Només poden ser variables i no poden tenir un valor per defecte. Son variables que es poden utilitzar per enviar un valor al procediment i/o perquè el procediment hi guardi algun valor. És a dir, els paràmetres OUT són variables que s’envien al procediment de manera que si en el procediment canvia el seu valor, aquest valor es manté quan el procediment acaba.    
+
+> Exemple: 
+> ```    
+> create or replace function get_film_stat(
+>     out min_len int,
+>     out max_len int,
+>     out avg_len numeric) 
+> language plpgsql
+> as $$
+> begin
+>   
+>   select min(length),
+>          max(length),
+>          avg(length)::numeric(5,1)
+>   into min_len, max_len, avg_len
+>   from film;
+> 
+> end;$$
+> ```    
+
+**INOUT**: Són una combinació dels dos anteriors. Es tracta de variables on el valor es pot utilitzar pel procediment que, a més a més, pot guardar hi un valor. No se’ls hi pot assignar un valor per defecte.    
+
+> Exemple:    
+> ```    
+> create or replace function swap(
+> 	inout x int,
+> 	inout y int) 
+> language plpgsql	
+> as $$
+> begin
+>    select x,y into y,x;
+> end; $$;
+> ```     
+
+
 
 
 
