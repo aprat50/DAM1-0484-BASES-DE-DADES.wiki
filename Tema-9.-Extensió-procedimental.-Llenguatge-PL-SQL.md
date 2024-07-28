@@ -124,6 +124,7 @@ Dos tipus de variables:
 Els blocs poden contenir altres blocs dins seu, per tant, s'estableix una jerarquia de bloc pare i bloc fill. Això afecta a la visibilitat de les variables. Les variables definides en el bloc pare són visibles en els blocs fills, per contra, les variables definides en els blocs fills es destrueixen en finalitzar aquest bloc i, per tant, no tenen visibilitat en els blocs pare.   
 
 <img src="https://github.com/user-attachments/assets/b2aa92c9-eff6-4347-8f61-32ef99ca61c1" width="500">    
+
 ### OPERADORS    
 
 Es poden utilitzar tots els operadors de SQL.    
@@ -168,6 +169,73 @@ Una de les instruccions condicionals que ens ofereix PL/pgSQL com en la majoria 
 >   end if;
 > end $$  
 > ```    
+
+Una altra de les instruccions condicionals que ens ofereix PL/pgSQL és la instrucció **CASE**, que ja havíem utilitzat en el llenguatge SQL, en els dos formats que havíem vist.    
+
+<img src="https://github.com/user-attachments/assets/8a390f1b-af1c-48e4-995e-468868c77df2" width="500">    
+
++ Search expression: Qualsevol expressió que volem avaluar amb Case.    
++ Expression_1, expression_2,... : Valors amb els que compararà utilitzant l’operador =    
+
+> Exemple:    
+> ```    
+> do $$
+> declare 
+> 	rate   film.rental_rate%type;
+> 	price_segment varchar(50);
+> begin
+>     -- get the rental rate
+>     select rental_rate into rate 
+>     from film 
+>     where film_id = 100;
+> 	
+>     -- assign the price segment
+>     if found then
+>        case rate
+>             when 0.99 then 
+>                price_segment =  'Mass’;
+>             when 2.99 then
+>                price_segment = 'Mainstream’;
+>             when 4.99 then
+>                price_segment = 'High End’;
+>             else
+> 	 price_segment = 'Unspecified’;
+>        end case;
+>        raise notice '%', price_segment;  
+>     end if;
+> end; $$
+> ```     
+
+<img src="https://github.com/user-attachments/assets/940b2c12-cdee-4bd5-bd78-67c6f218003d" width="500">    
+
++ boolean expression : Qualsevol expressió retorni una condició booleana (cert o fals).    
+
+> Exemple:    
+> ```    
+> do $$ 
+> declare
+>     total_payment numeric; 
+>     service_level varchar(25) ;
+> begin
+>      select sum(amount) into total_payment
+>      from Payment
+>      where customer_id = 100; 
+> 	 
+>      if found then
+>         case 
+>            when total_payment > 200 then
+>                service_level = 'Platinum' ;
+>            when total_payment > 100 then
+> 	 service_level = 'Gold' ;
+>            else
+>                service_level = 'Silver' ;
+>         end case;
+>         raise notice 'Service Level: %', service_level;
+>      else
+>         raise notice 'Customer not found’;
+>      end if;
+> end; $$ 
+> ```     
 
 
 
