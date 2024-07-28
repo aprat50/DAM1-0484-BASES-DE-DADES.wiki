@@ -470,6 +470,84 @@ Quan es tanca el cursor s’allibera la memòria que ocupa i s’impedeix que s�
 + Aquestes variables no tenen una estructura predeterminada sinó que vindrà donada per el resultat de la consulta on la utilitzem.     
 + Recordem que també tenim la possibilitat de declarar variables tipus %ROWTYPE.    
 
+> Exemple: Us d'una variable tipus registre
+> ```    
+> do $$
+> declare
+> 	rec record;
+> begin
+> 	-- select the film 
+> 	select film_id, title, length 
+> 	into rec
+> 	from film
+> 	where film_id = 200;
+> 	
+> 	raise notice '% % %', rec.film_id, rec.title, rec.length;   	
+> end; $$    
+> ```      
+
+#### RECORREGUT DE CURSORS AMB LA INSTRUCCIÓ FOR     
+
+La instrucció FOR ens proporciona la forma més normal de recórrer totes les files d’un cursor. És un bucle FOR que s’encarrega de fer tres tasques:
+
++ Obre el cursor (fa l’OPEN abans de començar el bucle).     
++ Recorre totes les files del cursor (a cada iteració es genera un FETCH implícit) i emmagatzema el contingut de cada fila en una variable de registre (que no cal declarar a la zona DECLARE).     
++ Tanca el cursor (quan acaba el FOR).     
+
+<img src="https://github.com/user-attachments/assets/ca973a82-ea89-4ce3-8697-e44a358c4467" width="500">    
+
+> Exemple 1: Utilitzant una variable tipus cursor   
+> ```    
+> do $$
+> declare  
+>    cur_films cursor(p_year integer) 
+>    for select title, release_year
+>        from film
+>        where release_year = p_year;
+>    titles text := '';
+> begin   
+>    -- open and fetch cursor 
+>    for rec_film in cur_films(p_year:=2006) loop
+>     -- build the output
+>       if rec_film.title like '%FUL%' then 
+>          titles := titles || ',' || rec_film.title || ':' || rec_film.release_year;
+>       end if;
+>    end loop;
+>   raise notice '%', titles;
+> end $$;     
+> ```     
+> Exemple 2: Escrivint la comanda SELECt dins del propi bucle.  
+> ```     
+> do $$
+> declare 
+>    titles text := '';
+>    rec_film record;
+>    p_year int := 2006;
+> begin  
+>    -- open the cursor
+>    for rec_film in (select title, release_year from film 
+>                     where release_year = p_year)  loop
+>     -- build the output
+>       if rec_film.title like '%FUL%' then 
+>          titles := titles || ',' || rec_film.title || ':' || rec_film.release_year;
+>       end if;
+>    end loop;
+>    raise notice '%', titles;
+> end $$;
+> ```    
+
+#### CURSORS PER ACTUALITZAR REGISTRES     
+
+A vegades un cursor ens podrà fer servei per actualitzar els seus registres. Una vegada el cursor està obert podem actualitzar o eliminar el registre apuntat utilitzant la clàusula **CURRENT OF**.   
+
+<img src="https://github.com/user-attachments/assets/127cf241-3836-4e4d-81f1-1882345d4f89" width="500">     
+
+> Exemple:    
+> ```    
+> update film 
+> set release_year = p_year 
+> where current of cur_films;
+
 
 
 
