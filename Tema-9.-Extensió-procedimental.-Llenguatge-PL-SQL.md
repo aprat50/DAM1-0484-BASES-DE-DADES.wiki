@@ -670,6 +670,202 @@ En el cas tant de procediments com de funcions podem cridar-los des d'un bloc an
 > end; $$;
 > ```     
 
+### EXCEPCIONS - BLOC EXCEPTION     
+
+S’anomena excepció a una acció que li succeeix a un programa que provoca que la seva execució acabi. Òbviament això causa que el programa
+acabi de forma anòmala.   
+
+Quan es produeix una excepció?
+
++ Quan es produeixi un error detectat per Postgresql (per exemple si un SELECT no retorna dades es produeix l’error P0002 també anomenat NO_DATA_FOUND).    
++ Quan el programador les provoqui (comanda RAISE).        
+
+Per capturar les excepcions i fer-ne el tractament corresponent per evitar l’acabament inesperat del codi PL/pgSQL utilitzarem el bloc **EXCEPTION**.    
+
+Si el programador no tracta una excepció aquesta serà gestionada per Postgresql.     
+Tipus d'excepcions:    
++ Excepcions preestablertes. Ja tenen assignat un nom d’excepció.     
++ Excepcions del postgresql sense definir. No tenen nom assignat però se’ls pot tractar mitjançant SQLSTATE i el seu codi d’excepció.     
++ Definides per l’usuari. Les ha de cridar el programador.     
+
+<img src="https://github.com/user-attachments/assets/e6a70982-bdc4-4f9d-9e11-431e250b5626" width="500">     
+
+Les possibles excepcions s’avaluen en l’ordre que les hem escrit.     
+**WHEN OTHERS**, per tractar qualsevol excepció no controlada prèviament.     
+
+> Exemple:   
+> ```    
+> do $$
+> declare
+>   x numeric :=0;
+>   y numeric :=3;
+>   res numeric;
+> begin
+>   res := y/x;
+>   raise notice '%', res;
+> exception
+>   when division_by_zero then
+>     raise notice 'No es pot dividir per zero.';
+>   when others then
+>     raise notice 'Error no esperat.';
+> end $$;
+> ```     
+
+En el Postgresql totes les excepcions tenen un codi i un nom associat, podem però tractar les utilitzant només el codi amb la variable global **SQLSTATE**.    
+
+> Exemple:   
+> ```    
+> do $$
+> declare
+>   x numeric :=0;
+>   y numeric :=3;
+>   res numeric;
+> begin
+>   res := y/x;
+>   raise notice '%', res;
+> exception
+>   when SQLSTATE '22012' then
+>     raise notice 'No es pot dividir per zero.';
+>   when others then
+>     raise notice 'Error no esperat.';
+> end $$;
+> ```    
+
+### DISPARADORS - TRIGGERS    
+
++ Un trigger és una 'funció' invocada automàticament quan es produeix un determinat event associat a una taula.     
++ Aquest event pot ser un dels següents: INSERT, UPDATE, DELETE o TRUNCATE.     
++ Un trigger és una funció d’usuari especial associada a una taula.    
++ Per a crear triggers haurem de definir primer una funció tipus 'trigger' i a continuació associar aquesta funció a una taula.     
++ La diferència entre un trigger i una funció d’usuari és que el trigger s’executarà automàticament.     
+
+#### TIPUS DE DISPARADORS     
+
+Disparadors **d'instrucció**: El cos del trigger s’executa una única vegada per cada esdeveniment que fa que s'activi el trigger. Aquesta és la opció per defecte. El codi s’executa encara que la instrucció DML no afecti a cap fila.    
+
+Disparadors **de fila**: El codi s’executa una vegada per cada fila afectada per l’esdeveniment. Per exemple, si una instrucció UPDATE que activa un trigger i aquest UPDATE actualitza 10 files si el trigger és de fila llavors s’executa una vegada per cada fila.   
+
+> Exemple: Us de trigger de fila
+> 1. Crearem la funció de trigger.
+> <img src="https://github.com/user-attachments/assets/d93f1b17-3895-4b34-858f-6c582b2fe055" width="500">  
+> ```    
+> CREATE OR REPLACE FUNCTION log_last_name_changes()
+>   RETURNS TRIGGER 
+>   LANGUAGE PLPGSQL
+>   AS $$
+> BEGIN
+>   IF NEW.last_name <> OLD.last_name THEN
+>      INSERT INTO employee_audits(employee_id,last_name,changed_on)
+>      VALUES(OLD.id,OLD.last_name,now());
+>   END IF;
+>   RETURN NEW;
+> END; $$
+> ```     
+
+Les funcions que retornen un trigger reben dades del propi entorn que les ha cridat mitjançant estructures de dades especials anomenades TriggerData que contenen un conjunt de variables locals. Per exemple, **OLD** i **NEW** representen els estats d’una fila de la taula abans i després de l’execució del trigger.   
+
+> 2. Crearem el trigger i l'associarem a la funció.    
+> <img src="https://github.com/user-attachments/assets/53bc38c7-a8b4-4233-a76c-e62c99f984d8" width="500">    
+> ```    
+> CREATE TRIGGER last_name_changes
+>   BEFORE UPDATE
+>   ON employees
+>   FOR EACH ROW
+>   EXECUTE PROCEDURE log_last_name_changes();
+> ```     
+
+> Exemple: Us de trigger d'instrucció 
+> Abans de crear el trigger crearem una nova taula anomenada 'auditoria_depts':
+> ```sql   
+> CREATE TABLE auditoria_depts (
+>    usuari    varchar(50),
+>    data      timestamp,
+>    operacio  char(1),
+>    primary key (usuari,data));
+> ```     
+> A continuació crearem la funció de trigger.
+> ```    
+> CREATE OR REPLACE FUNCTION process_dept_audit() 
+> RETURNS TRIGGER AS $dept_audit$
+> DECLARE 
+>   var_operacio char(1);
+> BEGIN  
+>       IF TG_OP = 'DELETE' THEN  
+>        var_operacio := 'D'; 
+>       ELSIF TG_OP = 'INSERT' THEN  
+>        var_operacio := 'I';
+>       ELSEIF TG_OP = 'UPDATE' THEN
+>        var_operacio := 'U';
+>       END IF;
+>       
+>       INSERT INTO auditoria_depts values (user, now(), 
+>                   var_operacio);
+>       RETURN NULL;
+> END;  
+> $dept_audit$ LANGUAGE plpgsql;
+> ```    
+> Seguidament creem el trigger i li associem la funció anterior. 
+> ```    
+> CREATE TRIGGER control_depts  
+>     BEFORE INSERT OR DELETE OR UPDATE ON employees
+>     FOR EACH STATEMENT EXECUTE PROCEDURE process_dept_audit();
+> ```    
+> Possible resultat: 
+> <img src="https://github.com/user-attachments/assets/b3a75f5a-a0c6-4444-8861-bf8e539ecc13" width="500">    
+
+#### VALORS DE RETORN D'UN TRIGGER     
+
+Les funcions de TRIGGER sempre es declaren amb una “RETURNS TRIGGER", però el que realment es torna és:    
++ per als TRIGGERS de nivell d’instrucció, el valor NULL.
++ per als TRIGGERS de nivell de fila, una fila de la taula en què es defineix el disparador
+El valor de retorn s'ignora per als triggers de nivell de fila AFTER , de manera que també podem tornar NULL en aquest cas. Això deixa el nivell de fila BEFORE dels TRIGGERS com l'únic cas interessant.    
+
+En el nivell de fila BEFORE dels activadors, el valor de retorn té el significat següent:
++ si el disparador retorna NULL, l'operació d'activació s’aborta i la fila no es modificarà.   
++ per als activadors INSERT i UPDATE, la fila retornada és l'entrada per a la declaració DML que s'activa
+
+Tinguem en compte també que podem tenir més d’un TRIGGER BEFORE a nivell de fila activat en una taula. En aquest cas, els TRIGGERS s'executen en
+l'ordre alfabètic del seu nom i el resultat de la funció TRIGGER anterior es converteix en l'entrada per a la següent funció TRIGGER.    
+
+#### NEW i OLD EN ELS TRIGGER DE FILA     
+
+Les variables especials NEW i OLD en una funció TRIGGER de nivell de fila contenen la versió nova(NEW) i antiga(OLD) de la fila. Es poden modificar i
+utilitzar en la declaració RETURN.     
+Tinguem en compte que NEW és NUL als TRIGGERS ON DELETE i OLD és NULL als TRIGGERS ON INSERT.     
+
+<img src="https://github.com/user-attachments/assets/5e93357d-3f83-449a-b42e-892d173af9f6" width="500">     
+
+<img src="https://github.com/user-attachments/assets/16ef62a8-640a-496e-b98d-4a793f45c1ab" width="500">    
+
+#### ADMINISTRACIÓ DE TRIGGERS     
+
+Esborrar triggers:   
+
+<img src="https://github.com/user-attachments/assets/c4d7c055-5f89-4b5c-a361-e6e0c77bfd0f" width="500">   
+
+Desactivar un trigger:  
+  
+<img src="(https://github.com/user-attachments/assets/dc13b06a-87a7-4534-a339-252d2217f106" width="500">   
+
+Activar un trigger:     
+
+<img src="https://github.com/user-attachments/assets/16bf188c-4192-406f-b7ce-d0b5049c0f0b" width="500">   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
