@@ -810,7 +810,7 @@ Les funcions que retornen un trigger reben dades del propi entorn que les ha cri
 >     BEFORE INSERT OR DELETE OR UPDATE ON employees
 >     FOR EACH STATEMENT EXECUTE PROCEDURE process_dept_audit();
 > ```    
-> Possible resultat: 
+> Possible resultat:    
 > <img src="https://github.com/user-attachments/assets/b3a75f5a-a0c6-4444-8861-bf8e539ecc13" width="500">    
 
 #### VALORS DE RETORN D'UN TRIGGER     
@@ -845,7 +845,7 @@ Esborrar triggers:
 
 Desactivar un trigger:  
   
-<img src="(https://github.com/user-attachments/assets/dc13b06a-87a7-4534-a339-252d2217f106" width="500">   
+<img src="https://github.com/user-attachments/assets/dc13b06a-87a7-4534-a339-252d2217f106" width="500">   
 
 Activar un trigger:     
 
