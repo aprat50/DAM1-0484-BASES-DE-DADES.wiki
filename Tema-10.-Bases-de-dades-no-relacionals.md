@@ -181,49 +181,42 @@ Sintaxi: **(sort(propietat: [1|-1])**
 >
 > <img src="https://github.com/user-attachments/assets/9cb8554e-22e9-4cbd-8972-70303c4e32b2" width="500">    
 
+**db.<collection_name>.countDocuments()**: Conta el nombre de documents que conté la colecció <collection_name>.     
 
+> Exemple: Volem saber quants documents té la col·lecció 'places' de la base de dades 'parking'.    
+> 
+> <img src="https://github.com/user-attachments/assets/8f253866-b3e6-4944-92c6-dd224256a472" width="500">     
 
+Podem afegir una condició, llavors contará quants documents compleixen la condició.     
 
+> Exemple: Volem saber quants documents on el camp 'grandaria' tingui el valor 'gran' que té la col·lecció 'places' de la base de dades 'parking'.    
+> 
+> <img src="https://github.com/user-attachments/assets/eef4fd64-de08-4a0d-b4fc-d1f0f164776e" width="500">   
 
+**db.<collection_name>.updateOne(\<condition\>, \<set statement\>)**: Actualitza un document de la col·lecció <collection_name> segons la condició <condition>. Si la condició retorna més d’un document només actualitza el primer.   
 
+> Exemple: Volem actualitzar el nom de l'autor amb id 4 de la col·lecció 'autors' de la base de dades 'biblioteca'  
+> 
+> <img src="https://github.com/user-attachments/assets/8c299379-7bfa-4b57-bdc7-422adac75733" width="500">
 
+**db.<collection_name>.updateMany(\<condition\>, \<set statement\>): Actualitza diversos documents de la colecció <collection_name> segons la condició <condition>. Per actualitzar tots els documents de la colecció deixem la condició en blanc amb {}      
 
- 
+> Exemple: Consultem tots els autors de la col·lecció 'autors' de la base de dades 'biblioteca'
+> 
+> <img src="https://github.com/user-attachments/assets/bf182522-2c69-4578-8dec-58c8c47dbbf5" width="500">    
+> 
+> A continuació, actualitzem el nom de tots els autors amb id igual o superior a 2
+>
+> <img src="https://github.com/user-attachments/assets/9a8b90eb-81d9-4236-95e0-5c4a58cbec16" width="500">    
 
+**db.<collection_name>.deleteOne(<condition>): Elimina un document de la col·lecció <collection_name>. Si la condició <condition> retorna més d’un document només elimina el primer.         
 
+> Exemple: Eliminem l'autor amb nom 'Josep' de la col·lecció 'autors' de la base de dades 'biblioteca'
+> 
+> <img src="https://github.com/user-attachments/assets/2e3219cf-2a7e-45f5-b8e1-8f6d0b2c7e4b" width="500">   
 
+**db.<collection_name>.deleteMany(<condition>): Elimina tots els documents de la col·lecció <collection_name> que compleixin la condició <condition>. Per eliminar tots els documents de la colecció deixem la condició en blanc amb {}     
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
-
-
-
-
-
-
-   
-
- 
-
-
- 
-
-   
-
-
-
-
-
+> Exemple: Eliminem tots els documents de la col·lecció 'autors' de la base de dades 'biblioteca'
+> 
+> <img src="https://github.com/user-attachments/assets/f4c73163-302c-49bc-9235-391e3b027c28" width="500">   
