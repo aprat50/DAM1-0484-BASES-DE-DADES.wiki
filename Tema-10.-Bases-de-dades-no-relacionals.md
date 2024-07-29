@@ -31,7 +31,108 @@ Els diferents documents s'emmagatzemen en format BSON, o Binary JSON, que és un
 
 ### INSTAL·LACIÓ DE MONGODB       
 
+MongoDB ens ofereix diferents opcions per treballar amb la seva base de dades:        
+
++ Instal·lació On-Premise de MongoDB Community o Enterprise Edition, en un servidor Linux, Windows, MacOS o en contenidors Docker.    
+  + [Instal·lació MongoDB en Linux](https://www.mongodb.com/docs/manual/administration/install-on-linux/)    
+  + [Instal·lació MongoDB en Windows](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/)     
+
++ Creació d’un cluster en l’anomenada plataforma multi-cloud MongoDB Atlas.     
+  + [Registre MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register)      
+
+En una instal·lació On-premise en un servidor Linux es crearà un servei anomenat **mongod** que és qui gestiona l’accés a la base de dades, i que inicialment s’haurà d’habilitar i engegar.    
+
+<img src="https://github.com/user-attachments/assets/4053f77b-9f07-4757-83b9-399a7171d1f5" width="700">   
+
+A més del servei mongod trobarem un fitxer de configuració a /etc anomenat **mongod.conf**. En ell podem trobar informació com la ruta on es desen 
+els fitxers de la base de dades, els fitxers de Log, el port i la IP per on escolta el servei mongod o la configuració regional.    
+
+<img src="https://github.com/user-attachments/assets/f1159ac0-fc2c-4bca-ac18-34f724f4612d" width="600">   
+  
+<sub>[Opcions de configuració](https://www.mongodb.com/docs/manual/reference/configuration-options/)</sub>    
+
+### EINES DE TREBALL AMB MONGODB    
+
+Tant si hem instal·lat MongoDB en el nostre servidor com si hem creat un cluster en el cloud [MongoDB Atlas](https://www.mongodb.com/products/platform/atlas-database), tenim principalment dues eines per connectar i treballar directament amb la base de dades:
+
++ **mongosh**: Entorn CLI que ens permet gestionar la base de dades mitjançant comandes.    
+
++ **MongoDBCompass**: Entorn gràfic que permet gestionar la base de dades mitjançant eines gràfiques i/o comandes. [MongoDBCompass](https://www.mongodb.com/products/tools/compass)     
+
+### PRIMERES COMANDES AMB MONGODB    
+
+En aquest tema ens centrarem en les comandes de l'entorn CLI Mongodb Shell.    
+
+Executem mongosh des del servidor i accedim al SGBD MongoDB. El primer que veurem és la cadena de connexió (en verd). Aquesta servirà per connectar amb la base de dades des de la línia d'ordres, o bé, des d’una aplicació externa.      
+
+<img src="https://github.com/user-attachments/assets/cfc4122c-d804-4b0a-bdae-dee41635bde5" width="700">    
+
+Algunes comandes interessants:    
+
+**help**: La comanda help ens ofereix una llista de les comandes més comunes amb la seva descripció.    
+> [!Important]
+> L'entorn mongosh és 'case sensitive', per tant diferencia entre majúscules i minúscules.   
+
+**show**: Comanda per visualitzar diferents objectes: bases de dades, col·leccions, usuaris, rols.    
+> Exemple: Visualitzar quines bases de dades tenim instal·lades.    
+>
+> <img src="https://github.com/user-attachments/assets/42481a6c-2635-46b1-b45c-5d1ba6d3bedb" width="300">     
+
+**use**: Per connectar a una base de dades i treballar amb ella, o fins i tot crear una nova base de dades.    
+
+> Exemple: Connectar i treballar amb la base de dades 'admin'.    
+>
+> <img src="https://github.com/user-attachments/assets/08136d36-12ff-4781-ac06-f8841cb5e0a4" width="250">     
+
+### TREBALL AMB BASES DE DADES     
+
+**db**: Mostra el nom de la base de dades en ús. Per defecte test.    
+**db.stats()**: Mostra la informació d’estat de la base de dades en ús.    
+
+> Exemple: Mostrar informació de la base de dades 'admin'.     
+>
+> <img src="https://github.com/user-attachments/assets/bbf0e440-15ab-4cdf-a162-4fd5d6092532" width="400">    
+
+**use <database_name>**: Crea una nova base de dades o connecta amb la base de dades si ja existeix. Amb la comanda *show dbs* o *show databases* no veurem la base de dades perquè només mostra les bases de dades no buides.     
+
+> Exemple: Creem la base de dades 'angel' i mostrem les bases de dades.
+> 
+> <img src="https://github.com/user-attachments/assets/bc49c41a-2197-410a-a5d5-4d3885705ac2" width="350">    
+
+**db.dropDatabase()**: Elimina la base de dades en ús.     
+
+<img src="https://github.com/user-attachments/assets/b2d00b44-bfb2-4ea0-9c9f-fa1f5fb056ef" width="350">    
+
+**db.createCollection(<collection_name>)**: Crea una nova colecció a la base de dades en ús anomenada <collection_name>.     
+
+> Exemple: Creem una col·lecció anomenada 'test' en la base de dades 'biblioteca'.
+> 
+> <img src="https://github.com/user-attachments/assets/dccb0e3f-7f7d-4666-a9c3-a42038341f24" width="350">    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
    
+
+
+
+
+
+
+
+   
+
+ 
 
 
  
