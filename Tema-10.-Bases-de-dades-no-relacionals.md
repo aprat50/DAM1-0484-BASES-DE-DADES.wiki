@@ -101,13 +101,64 @@ Algunes comandes interessants:
 
 **db.dropDatabase()**: Elimina la base de dades en ús.     
 
-<img src="https://github.com/user-attachments/assets/b2d00b44-bfb2-4ea0-9c9f-fa1f5fb056ef" width="350">    
+> Exemple: Eliminem la base de dades anomenada 'angel'.
+> 
+> <img src="https://github.com/user-attachments/assets/b2d00b44-bfb2-4ea0-9c9f-fa1f5fb056ef" width="350">    
+
+### TREBALL AMB COL·LECCIONS     
 
 **db.createCollection(<collection_name>)**: Crea una nova colecció a la base de dades en ús anomenada <collection_name>.     
 
 > Exemple: Creem una col·lecció anomenada 'test' en la base de dades 'biblioteca'.
 > 
 > <img src="https://github.com/user-attachments/assets/dccb0e3f-7f7d-4666-a9c3-a42038341f24" width="350">    
+
+**db.<collection_name>.drop()**: Elimina la col·lecció anomenada <collection_name>.      
+
+> Exemple: Eliminem la col·lecció anomenada 'test' de la base de dades 'biblioteca'
+>
+> <img src="https://github.com/user-attachments/assets/fabba215-c9f6-4084-88cc-7124466c1fa8" width="350">    
+
+### COMANDES CRUD     
+
+**db.<collection_name>.insertOne**: Insereix un document a la col·lecció <collection_name>      
+
+> Exemple: Inserim un autor a la col·lecció 'autors' de la base de dades 'biblioteca'      
+> 
+> <img src="https://github.com/user-attachments/assets/fb013560-87fb-4b07-8704-cdb54a5d5775" width="700">    
+
+**db.<collection_name>.insertMany**: Insereix diversos documents a la col·lecció <collections_name>      
+
+> Exemple: Inserim diversos autors a la col·lecció 'autors' de la base de dades 'biblioteca'      
+> 
+> <img src="https://github.com/user-attachments/assets/791ac0a9-3f21-4816-bbd0-49b03818fdde" width="600">   
+
+**db.<collection_name>.find(): Cerca tots els documents de la col·lecció <collection_name>     
+
+> Exemple: Obtenir tots els documents de la col·lecció 'autors' de la base de dades 'biblioteca'    
+> 
+> <img src="https://github.com/user-attachments/assets/7e7c1608-1d1f-4e70-a2e4-02a5c3552439" width="400">    
+
+**db.<collection_name>.find(<condition>)**: En la funció find podem utilitzar condicions de cerca.     
+
+> Exemple 1: Cercar l'autor amb identificador 3.   
+> 
+> <img src="https://github.com/user-attachments/assets/5f7f4e67-166a-434b-a97f-a54828f07e8b" width="400">    
+>
+> Exemple 2: Cercar els autors amb nom 'victor'.     
+> 
+> <img src="https://github.com/user-attachments/assets/ea6829a7-df66-4d64-9e41-893e6eeb8a71" width="400">    
+> 
+> Exemple 3: Cercar els autors amb identificador menor o igual que 3.   
+> 
+> <img src="https://github.com/user-attachments/assets/4e4f133f-0243-4701-a7cc-aecf470adeab" width="400">     
+
+
+
+ 
+
+
+
 
 
 
