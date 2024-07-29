@@ -153,6 +153,39 @@ Algunes comandes interessants:
 > 
 > <img src="https://github.com/user-attachments/assets/4e4f133f-0243-4701-a7cc-aecf470adeab" width="400">     
 
+**db.<collection_name>.find().projection(\<fields\>)**: Amb la funció find també podem utilitzar *projeccions*, és a dir no mostrar el valor de totes les propietats d’un document.      
+Sintaxi: ***projection({propietat1: [0|1], propietat2: [0|1], … , propietatN: [0|1]})***     
+  + 0: No mostrar la propietat.    
+  + 1: Mostrar la propietat.    
+
+> Exemple 1: Quan utilitzem la comanda find per mostrar dades dels documents d'una col·lecció per defecte sempre ens mostra l'id intern que MongoDB assigna a tots els documents, el camp anomenat _id. En aquest exemple volem veure els documents de la col·lecció 'places' de la base de dades 'parking' però no volem que ens mostri l'id intern.    
+>
+> <img width="400" src="https://github.com/user-attachments/assets/21fb89ee-b503-4059-af45-84da08cf5bac">    
+>
+> Exemple 2: En aquest exemple volem veure els documents de la col·lecció 'places' de la base de dades 'parking' però només volem que ens mostri els camps id i ocupada.    
+> 
+> <img src="https://github.com/user-attachments/assets/fce28ef1-11ac-4fb7-8825-3254f72fb222" width="400">    
+
+**db.<collection_name>.find().sort(\<fields\>): Amb la funció find també podem *ordenar* la sortida segons alguna propietat.   
+Sintaxi: **(sort(propietat: [1|-1])**    
++  1: Ordre ascendent.     
++ -1: Ordre descendent.    
+
+> Exemple: Wolem veure els documents de la col·lecció 'places' de la base de dades 'parking' però només volem que ens mostri els camps id, ocupada i planta, a més que la sortida estigui ordenada per planta en ordre descendent.   
+>
+> <img width="500" src="https://github.com/user-attachments/assets/3460b574-913b-4220-9708-bbfed9f9b2ec">     
+
+**db.<collection_name>.distinct(\<field\>): Mostra tots els documents amb diferent valor en la propietat <field> de la col·lecció <collection_name>. Podem utilitzar més d’una propietat separant per el caràcter coma.    
+
+> Exemple: Volem veure els noms diferents que existeixen a la col·lecció 'autors' de la base de dades 'biblioteca'.
+>
+> <img src="https://github.com/user-attachments/assets/9cb8554e-22e9-4cbd-8972-70303c4e32b2" width="500">    
+
+
+
+
+
+
 
 
  
