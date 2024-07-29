@@ -199,7 +199,7 @@ Podem afegir una condició, llavors contará quants documents compleixen la cond
 > 
 > <img src="https://github.com/user-attachments/assets/8c299379-7bfa-4b57-bdc7-422adac75733" width="500">
 
-**db.<collection_name>.updateMany(\<condition\>, \<set statement\>): Actualitza diversos documents de la colecció <collection_name> segons la condició <condition>. Per actualitzar tots els documents de la colecció deixem la condició en blanc amb {}      
+**db.<collection_name>.updateMany(\<condition\>, \<set statement\>)**: Actualitza diversos documents de la colecció <collection_name> segons la condició <condition>. Per actualitzar tots els documents de la colecció deixem la condició en blanc amb {}      
 
 > Exemple: Consultem tots els autors de la col·lecció 'autors' de la base de dades 'biblioteca'
 > 
@@ -209,13 +209,13 @@ Podem afegir una condició, llavors contará quants documents compleixen la cond
 >
 > <img src="https://github.com/user-attachments/assets/9a8b90eb-81d9-4236-95e0-5c4a58cbec16" width="500">    
 
-**db.<collection_name>.deleteOne(<condition>): Elimina un document de la col·lecció <collection_name>. Si la condició <condition> retorna més d’un document només elimina el primer.         
+**db.<collection_name>.deleteOne(<condition>)**: Elimina un document de la col·lecció <collection_name>. Si la condició <condition> retorna més d’un document només elimina el primer.         
 
 > Exemple: Eliminem l'autor amb nom 'Josep' de la col·lecció 'autors' de la base de dades 'biblioteca'
 > 
 > <img src="https://github.com/user-attachments/assets/2e3219cf-2a7e-45f5-b8e1-8f6d0b2c7e4b" width="500">   
 
-**db.<collection_name>.deleteMany(<condition>): Elimina tots els documents de la col·lecció <collection_name> que compleixin la condició <condition>. Per eliminar tots els documents de la colecció deixem la condició en blanc amb {}     
+**db.<collection_name>.deleteMany(<condition>)**: Elimina tots els documents de la col·lecció <collection_name> que compleixin la condició <condition>. Per eliminar tots els documents de la colecció deixem la condició en blanc amb {}     
 
 > Exemple: Eliminem tots els documents de la col·lecció 'autors' de la base de dades 'biblioteca'
 > 
