@@ -166,7 +166,7 @@ Sintaxi: ***projection({propietat1: [0|1], propietat2: [0|1], … , propietatN: 
 > 
 > <img src="https://github.com/user-attachments/assets/fce28ef1-11ac-4fb7-8825-3254f72fb222" width="400">    
 
-**db.<collection_name>.find().sort(\<fields\>): Amb la funció find també podem *ordenar* la sortida segons alguna propietat.   
+**db.<collection_name>.find().sort(\<fields\>)**: Amb la funció find també podem *ordenar* la sortida segons alguna propietat.   
 Sintaxi: **(sort(propietat: [1|-1])**    
 +  1: Ordre ascendent.     
 + -1: Ordre descendent.    
@@ -175,7 +175,7 @@ Sintaxi: **(sort(propietat: [1|-1])**
 >
 > <img width="500" src="https://github.com/user-attachments/assets/3460b574-913b-4220-9708-bbfed9f9b2ec">     
 
-**db.<collection_name>.distinct(\<field\>): Mostra tots els documents amb diferent valor en la propietat <field> de la col·lecció <collection_name>. Podem utilitzar més d’una propietat separant per el caràcter coma.    
+**db.<collection_name>.distinct(\<field\>)**: Mostra tots els documents amb diferent valor en la propietat <field> de la col·lecció <collection_name>. Podem utilitzar més d’una propietat separant per el caràcter coma.    
 
 > Exemple: Volem veure els noms diferents que existeixen a la col·lecció 'autors' de la base de dades 'biblioteca'.
 >
