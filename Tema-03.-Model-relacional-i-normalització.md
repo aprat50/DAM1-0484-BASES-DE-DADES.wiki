@@ -131,6 +131,9 @@ EL SGBD vetllarà en tot moment per mantenir la integritat referencial, especial
 
 <sup>* Els SGBD proporcionen mecanismes per indicar que un cert atribut pot contenir un  valor especial anomenat NUL. Significa que l’atribut no té un valor específic. Per exemple l’atribut NOTA d’un alumne en un mòdul ha de poder contenir un valor NUL, ja que al principi de curs no sabem quina nota tindrà aquell alumne. El valor NUL en  aquest cas significaria: “Aquest alumne encara no té nota assignada.”</sup> 
 
+## PAS A MODEL RELACIONAL
+
+
 ## NORMALITZACIÓ
 
 El disseny d’una base de dades pot ser una tasca molt complexa. Hi ha diferents metodologies que permeten abordar el problema de trobar l’esquema relacional que representi millor la realitat que es vol modelitzar.   
