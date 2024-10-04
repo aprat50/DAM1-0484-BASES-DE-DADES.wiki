@@ -133,6 +133,19 @@ EL SGBD vetllarà en tot moment per mantenir la integritat referencial, especial
 
 ## PAS A MODEL RELACIONAL
 
+A partir de **l’esquema conceptual** que hem obtingut amb el diagrama entitat-relació obtindrem **l’esquema lògic** amb el model relacional. Hem de tenir clar el concepte de clau primària i clau forana. 
+Per transformar un diagrama ER a Model Relacional seguirem les següents regles:
+
+### ENTITATS FORTES
+
+Per cada entitat forta del diagrama ER crearem un nou esquema de relació amb els atributs de cada entitat. Indicarem quin o quins atributs formen la clau primària.
+
+> Exemple:  
+> <img width="396" alt="image" src="https://github.com/user-attachments/assets/99e17923-8c96-4952-ac8c-be7df130ebe9">
+> 
+
+
+
 
 ## NORMALITZACIÓ
 
