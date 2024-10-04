@@ -140,9 +140,81 @@ Per transformar un diagrama ER a Model Relacional seguirem les següents regles:
 
 Per cada entitat forta del diagrama ER crearem un nou esquema de relació amb els atributs de cada entitat. Indicarem quin o quins atributs formen la clau primària.
 
-> Exemple:  
-> <img width="396" alt="image" src="https://github.com/user-attachments/assets/99e17923-8c96-4952-ac8c-be7df130ebe9">
-> 
+> Exemple:    
+> <img width="396" src="https://github.com/user-attachments/assets/99e17923-8c96-4952-ac8c-be7df130ebe9">     
+> EMPLEAT (CodiEmpl, Nom, Cognom,...      
+> DEPARTAMENT( CodiDep, Nom,...    
+
+### RELACIONS 1:1
+
+En les relacions 1:1 escollim un dels esquemes de relació i ***afegim com a clau forana la clau primària de l’altre***. Si una de les entitats té participació total escollirem aquesta per afegir-hi l’atribut de clau forana i els atributs de la interrelació si en tenim.    
+
+> Exemple: 
+>      
+> <img width="363" alt="image" src="https://github.com/user-attachments/assets/2e0c923e-5dac-406f-95db-5b243d9f74fd">    
+> EMPLEAT( DNI, Nom, Cognom, ...)    
+> DEPARTAMENT (codiDep, NomDep, DNIDirector, dataInici ) ON {DNIDirector} REFERENCIA EMPLEAT {DNI}    
+> En aquest cas escollim afegir a DEPARTAMENT la clau forana degut a que tot departament sempre té un empleat que el dirigeix. D’aquesta manera evitarem tenir valors nulls. Si ho féssim al revés (afegir a la relació EMPLEAT la clau forana) ens trobaríem que molts empleats no dirigeixen cap departament, de manera que aquesta  clau forana contindria molts valors nulls.   
+> Si la relació fos 1:1 podríem escollir indistintament una de les dues relacions per afegir la clau forana.    
+
+### RELACIONS 1:N
+
+En les relacions 1:N afegim una clau forana a l’esquema de relació al costat N que fa referència a la clau primària de l’entitat del costat 1. Afegirem també els possibles atributs de la interrelació com atributs de l’esquema de relació del costat N.   
+
+> Exemple:    
+>     
+> <img width="425" alt="image" src="https://github.com/user-attachments/assets/35547d97-dc50-4a55-ac8a-abae6dbe6663">    
+> EMPLEAT (DNI, Cognom, codiDep, data Inici) ON {codiDep} REFERENCIA DEPARTAMENT { codiDep }    
+> DEPARTAMENT (codiDep, Nom)    
+
+### RELACIONS N:M    
+ 
+En les relacions N:M, afegim un nou esquema de relació.    
+La clau primària d’aquest nou esquema serà la combinació de les claus primàries de les entitats que intervenen en la relació. Cadascuna d’elles serà alhora clau forana dels esquemes de relació corresponents. Afegirem també els possibles atributs de la relació com atributs del nou esquema de relació.    
+
+> Exemple:    
+>    
+> <img width="384" alt="image" src="https://github.com/user-attachments/assets/307512ba-bda3-4994-8675-fb7fd7a5a677">    
+> ALUMNE (DNI, nom, cognom)    
+> CREDIT (codi, nom, hores)    
+> MATRICULA (DNI, codiCredit, Nota)  ON {DNI} REFERENCIA ALUMNE {DNI} I {codiCredit} REFERENCIA CREDIT {codi}    
+
+### ENTITATS FEBLES    
+
+Per cada entitat feble crearem un esquema de relació que contingui tots els atributs de l’entitat.  Afegim com a clau forana la clau primària de l’entitat forta de qui depèn. La clau primària d’aquesta relació es forma amb la combinació de l’entitat forta més l’atribut discriminant de la feble.    
+
+> Exemple:    
+>    
+> <img width="396" alt="image" src="https://github.com/user-attachments/assets/89611f55-95ef-48d0-934f-899fa1006fd0">     
+> COMPTE (Númerocom)    
+> TRANSACCIÓ ( Númerocom, Númerotran, data, import) ON {Númerocom}  REFERENCIA COMPTE {Númerocom}     
+
+### RELACIONS REFLEXIVES    
+
+Aquest tipus de relacions es tracten igual que si fossin relacions de tipus 1:1, 1:N o N:M,  amb la particularitat que només intervé una entitat.   
+
+> Exemple:   
+>   
+> <img width="306" alt="image" src="https://github.com/user-attachments/assets/c31f63c6-40a7-4353-9869-2759f940dc3a">    
+> TREBALLADOR (Codi, Nom, CodiSupervisor) ON { CodiSupervisor} REFERENCIA TREBALLADOR {Codi}    
+
+### RELACIONS TERNÀRIES    
+
+Tractarem el cas de les relacions ternàries per ser les més comunes, però és extensible a qualsevol relació amb n >= 3.    
+
+#### RELACIONS N:M:P    
+Es crea una nova interrelació on la clau primària està formada per tots els atributs que  formen les claus primàries de les entitats relacionades. En cas que la relació contingui atributs s’afegeixen a la nova relació.    
+
+> Exemple:    
+>    
+> <img width="418" alt="image" src="https://github.com/user-attachments/assets/3f19d0a2-9664-456c-9be9-cedab748e328">    
+> ALUMNE (DNI, Nom, Cognoms)    
+> ESPORT (Codi, Descripció)    
+> CURS (Codi)    
+> PRACTICAR ( DNIAlumne, CodiCurs, CodiEsport, DiaSemana)  ON {DNIAlumne} REFERENCIA ALUMNE {DNI} I {CodiCurs} REFERENCIA CURS {Codi} I {CodiEsport} REFERENCIA ESPORT {Codi}    
+
+
+
 
 
 
