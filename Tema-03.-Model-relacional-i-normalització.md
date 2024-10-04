@@ -164,7 +164,7 @@ En les relacions 1:N afegim una clau forana a l’esquema de relació al costat 
 > Exemple:    
 >     
 > <img width="425" src="https://github.com/user-attachments/assets/35547d97-dc50-4a55-ac8a-abae6dbe6663">      
->        
+>         
 > EMPLEAT (DNI, Cognom, codiDep, data Inici) ON {codiDep} REFERENCIA DEPARTAMENT { codiDep }    
 > DEPARTAMENT (codiDep, Nom)    
      
