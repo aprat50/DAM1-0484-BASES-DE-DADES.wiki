@@ -151,7 +151,7 @@ En les relacions 1:1 escollim un dels esquemes de relació i ***afegim com a cla
 
 > Exemple: 
 >      
-> <img width="363" alt="image" src="https://github.com/user-attachments/assets/2e0c923e-5dac-406f-95db-5b243d9f74fd">    
+> <img width="363" alt="image" src="https://github.com/user-attachments/assets/2e0c923e-5dac-406f-95db-5b243d9f74fd">       
 > EMPLEAT( DNI, Nom, Cognom, ...)    
 > DEPARTAMENT (codiDep, NomDep, DNIDirector, dataInici ) ON {DNIDirector} REFERENCIA EMPLEAT {DNI}    
 > En aquest cas escollim afegir a DEPARTAMENT la clau forana degut a que tot departament sempre té un empleat que el dirigeix. D’aquesta manera evitarem tenir valors nulls. Si ho féssim al revés (afegir a la relació EMPLEAT la clau forana) ens trobaríem que molts empleats no dirigeixen cap departament, de manera que aquesta  clau forana contindria molts valors nulls.   
@@ -163,7 +163,7 @@ En les relacions 1:N afegim una clau forana a l’esquema de relació al costat 
 
 > Exemple:    
 >     
-> <img width="425" alt="image" src="https://github.com/user-attachments/assets/35547d97-dc50-4a55-ac8a-abae6dbe6663">    
+> <img width="425" alt="image" src="https://github.com/user-attachments/assets/35547d97-dc50-4a55-ac8a-abae6dbe6663">     
 > EMPLEAT (DNI, Cognom, codiDep, data Inici) ON {codiDep} REFERENCIA DEPARTAMENT { codiDep }    
 > DEPARTAMENT (codiDep, Nom)    
 
@@ -174,7 +174,7 @@ La clau primària d’aquest nou esquema serà la combinació de les claus prim�
 
 > Exemple:    
 >    
-> <img width="384" alt="image" src="https://github.com/user-attachments/assets/307512ba-bda3-4994-8675-fb7fd7a5a677">    
+> <img width="384" alt="image" src="https://github.com/user-attachments/assets/307512ba-bda3-4994-8675-fb7fd7a5a677">       
 > ALUMNE (DNI, nom, cognom)    
 > CREDIT (codi, nom, hores)    
 > MATRICULA (DNI, codiCredit, Nota)  ON {DNI} REFERENCIA ALUMNE {DNI} I {codiCredit} REFERENCIA CREDIT {codi}    
@@ -185,7 +185,7 @@ Per cada entitat feble crearem un esquema de relació que contingui tots els atr
 
 > Exemple:    
 >    
-> <img width="396" alt="image" src="https://github.com/user-attachments/assets/89611f55-95ef-48d0-934f-899fa1006fd0">     
+> <img width="396" alt="image" src="https://github.com/user-attachments/assets/89611f55-95ef-48d0-934f-899fa1006fd0">        
 > COMPTE (Númerocom)    
 > TRANSACCIÓ ( Númerocom, Númerotran, data, import) ON {Númerocom}  REFERENCIA COMPTE {Númerocom}     
 
@@ -195,7 +195,7 @@ Aquest tipus de relacions es tracten igual que si fossin relacions de tipus 1:1,
 
 > Exemple:   
 >   
-> <img width="306" alt="image" src="https://github.com/user-attachments/assets/c31f63c6-40a7-4353-9869-2759f940dc3a">    
+> <img width="306" alt="image" src="https://github.com/user-attachments/assets/c31f63c6-40a7-4353-9869-2759f940dc3a">        
 > TREBALLADOR (Codi, Nom, CodiSupervisor) ON { CodiSupervisor} REFERENCIA TREBALLADOR {Codi}    
 
 ### RELACIONS TERNÀRIES    
@@ -207,7 +207,7 @@ Es crea una nova interrelació on la clau primària està formada per tots els a
 
 > Exemple:    
 >    
-> <img width="418" alt="image" src="https://github.com/user-attachments/assets/3f19d0a2-9664-456c-9be9-cedab748e328">    
+> <img width="418" alt="image" src="https://github.com/user-attachments/assets/3f19d0a2-9664-456c-9be9-cedab748e328">      
 > ALUMNE (DNI, Nom, Cognoms)    
 > ESPORT (Codi, Descripció)    
 > CURS (Codi)    
