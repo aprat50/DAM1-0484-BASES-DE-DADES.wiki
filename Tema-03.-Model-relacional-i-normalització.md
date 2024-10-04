@@ -149,13 +149,13 @@ Per cada entitat forta del diagrama ER crearem un nou esquema de relació amb el
 
 En les relacions 1:1 escollim un dels esquemes de relació i ***afegim com a clau forana la clau primària de l’altre***. Si una de les entitats té participació total escollirem aquesta per afegir-hi l’atribut de clau forana i els atributs de la interrelació si en tenim.    
 
-> Exemple: 
+> Exemple:    
 >      
-> <img width="363" alt="image" src="https://github.com/user-attachments/assets/2e0c923e-5dac-406f-95db-5b243d9f74fd">       
+> <img width="363" alt="image" src="https://github.com/user-attachments/assets/2e0c923e-5dac-406f-95db-5b243d9f74fd">         
 > EMPLEAT( DNI, Nom, Cognom, ...)    
 > DEPARTAMENT (codiDep, NomDep, DNIDirector, dataInici ) ON {DNIDirector} REFERENCIA EMPLEAT {DNI}    
 > En aquest cas escollim afegir a DEPARTAMENT la clau forana degut a que tot departament sempre té un empleat que el dirigeix. D’aquesta manera evitarem tenir valors nulls. Si ho féssim al revés (afegir a la relació EMPLEAT la clau forana) ens trobaríem que molts empleats no dirigeixen cap departament, de manera que aquesta  clau forana contindria molts valors nulls.   
-> Si la relació fos 1:1 podríem escollir indistintament una de les dues relacions per afegir la clau forana.    
+> Si la relació fos 1:1 podríem escollir indistintament una de les dues relacions per afegir la clau forana.      
 
 ### RELACIONS 1:N
 
@@ -163,7 +163,8 @@ En les relacions 1:N afegim una clau forana a l’esquema de relació al costat 
 
 > Exemple:    
 >     
-> <img width="425" alt="image" src="https://github.com/user-attachments/assets/35547d97-dc50-4a55-ac8a-abae6dbe6663">     
+> <img width="425" alt="image" src="https://github.com/user-attachments/assets/35547d97-dc50-4a55-ac8a-abae6dbe6663">    
+>        
 > EMPLEAT (DNI, Cognom, codiDep, data Inici) ON {codiDep} REFERENCIA DEPARTAMENT { codiDep }    
 > DEPARTAMENT (codiDep, Nom)    
 
