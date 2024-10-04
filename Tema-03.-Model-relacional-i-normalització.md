@@ -154,7 +154,9 @@ En les relacions 1:1 escollim un dels esquemes de relació i ***afegim com a cla
 > <img width="363" src="https://github.com/user-attachments/assets/2e0c923e-5dac-406f-95db-5b243d9f74fd">         
 > EMPLEAT( DNI, Nom, Cognom, ...)    
 > DEPARTAMENT (codiDep, NomDep, DNIDirector, dataInici ) ON {DNIDirector} REFERENCIA EMPLEAT {DNI}    
-> En aquest cas escollim afegir a DEPARTAMENT la clau forana degut a que tot departament sempre té un empleat que el dirigeix. D’aquesta manera evitarem tenir valors nulls. Si ho féssim al revés (afegir a la relació EMPLEAT la clau forana) ens trobaríem que molts empleats no dirigeixen cap departament, de manera que aquesta  clau forana contindria molts valors nulls.   
+> En aquest cas escollim afegir a DEPARTAMENT la clau forana degut a que tot departament sempre té un empleat que el dirigeix. D’aquesta manera    
+> evitarem tenir valors nulls. Si ho féssim al revés (afegir a la relació EMPLEAT la clau forana) ens trobaríem que molts empleats no dirigeixen cap 
+> departament, de manera que aquesta  clau forana contindria molts valors nulls.   
 > Si la relació fos 1:1 podríem escollir indistintament una de les dues relacions per afegir la clau forana.          
 
 ### RELACIONS 1:N    
@@ -207,20 +209,77 @@ Tractarem el cas de les relacions ternàries per ser les més comunes, però és
 Es crea una nova interrelació on la clau primària està formada per tots els atributs que  formen les claus primàries de les entitats relacionades. En cas que la relació contingui atributs s’afegeixen a la nova relació.    
 
 > Exemple:       
->    
+>  
 > <img width="418" src="https://github.com/user-attachments/assets/3f19d0a2-9664-456c-9be9-cedab748e328">         
 > ALUMNE (DNI, Nom, Cognoms)    
 > ESPORT (Codi, Descripció)    
 > CURS (Codi)    
 > PRACTICAR ( DNIAlumne, CodiCurs, CodiEsport, DiaSemana)  ON {DNIAlumne} REFERENCIA ALUMNE {DNI} I {CodiCurs} REFERENCIA CURS {Codi} I {CodiEsport} REFERENCIA ESPORT {Codi}      
 
+#### RELACIONS 1:N:M    
 
+Es crea una nova relació que conté tots els atributs de les entitats relacionades. La clau primària està composta per tots els atributs que formen les claus primàries de les dues entitats que són N-M. En cas que la relació contingui atributs s’afegeixen a la nova relació.    
 
+> Exemple:    
 
+> <img width="418" alt="image" src="https://github.com/user-attachments/assets/b649198a-29db-41ea-a167-641717c6e76b">    
 
+> ALUMNE (DNI, Nom, Cognoms)   
+> ESPORT (Codi, Descripció)    
+> CURS (Codi)      
+> PRACTICAR ( DNIAlumne, CodiCurs, CodiEsport, DiaSemana)  ON {DNIAlumne} REFERENCIA ALUMNE {DNI} I {CodiCurs} REFERENCIA CURS {Codi} I {CodiEsport} REFERENCIA ESPORT {Codi}     
 
+#### RELACIÓ 1:1:N    
 
+Es crea una nova relació que conté tots els atributs de les entitats relacionades. La clau primària està composta per l’atribut que forma la clau primària del costat N. En cas que la relació contingui atributs s’afegeixen a la nova relació.     
 
+> Exemple:    
+
+> <img width="414" alt="image" src="https://github.com/user-attachments/assets/441b9188-f00d-4307-9098-53db907bb15b">     
+
+> ALUMNE (DNI, Nom, Cognoms)    
+> ESPORT (Codi, Descripció)    
+> CURS (Codi)     
+> PRACTICAR ( DNIAlumne, CodiCurs, CodiEsport, DiaSemana)  ON {DNIAlumne} REFERENCIA ALUMNE {DNI} I {CodiCurs} REFERENCIA CURS {Codi} I {CodiEsport} REFERENCIA ESPORT {Codi}    
+
+### MODEL ER ESTÈS    
+
+Per cada tipus d’entitat superclasse de l’esquema ER estès es crea una nova relació que contingui tots els seus atributs. Per cada tipus d’entitat subclasse es crea una nova relació que conté tots els seus atributs específics i s’hi afegeix com a clau forana la clau primària de la superclasse de la que en depèn. Aquesta clau també actuarà com a clau primària.    
+
+> Exemple:    
+
+> <img width="245" alt="image" src="https://github.com/user-attachments/assets/18cc4793-e341-4dee-92c6-7b7c272b9608">    
+
+> PERSONA (DNI, Nom)     
+> ALUMNE ( DNI, DataNaix) ON {DNI} REFERENCIA PERSONA {DNI}     
+> PROFESSOR ( DNI, anyInici) ON {DNI} REFERENCIA PERSONA {DNI}      
+
+### ATRIBUTS COMPOSTOS, MULTIVALUATS I DERIVATS     
+
+#### ATRIBUTS COMPOSTOS    
+
+Es desglossen i es posen com a atributs simples en l’esquema relacional.    
+
+> Exemple:     
+
+> <img width="172" alt="image" src="https://github.com/user-attachments/assets/f65ec67d-7ba9-4f5a-9033-66a6bbd97497">     
+
+> ALUMNE ( DNI, Nom, Cognom1, Cognom2)     
+
+#### ATRIBUTS MULTIVALUATS     
+
+En cas d’utilitzar atributs multivaluats es crea una nova relació que conté com a atributs la clau primària de l’entitat i l’atribut simple. La clau primària estarà formada per ambdós atributs. A la relació forta no es posa l’atribut multivaluat.      
+
+> Exemple:   
+
+> <img width="216" alt="image" src="https://github.com/user-attachments/assets/c143f6ed-87b1-4817-b73c-d5750c0f2e6f">     
+
+> ALUMNE (DNI, Nom )    
+> ALUMNE_TELEFON (DNI, Telefon) ON {DNI} REFERENCIA ALUMNE { DNI }    
+
+#### ATRIBUTS DERIVATS    
+
+Com que el valor dels atributs derivats es pot obtenir a partir d'una altre atribut de la relació en aquest cas els atributs derivats no es representen en l'esquema de la relació, per tant, es queden en el model ER com a informació de les especificacions del model.    
 
 ## NORMALITZACIÓ
 
