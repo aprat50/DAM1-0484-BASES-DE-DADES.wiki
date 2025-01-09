@@ -243,7 +243,7 @@ Aquesta clàusula provoca que s'executi una sentència SELECT una vegada executa
 
 ### TRANSACCIONS    
 
-Les transaccions són **l'element fonamental** de les bases de dades relacionals que ens permeten complir amb les propietats [ACID](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)#propietats-acid) explicades en el [Tema 1](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)).   ç
+Les transaccions són **l'element fonamental** de les bases de dades relacionals que ens permeten complir amb les propietats [ACID](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)#propietats-acid) explicades en el [Tema 1](https://github.com/aprat50/DAM1-0484-BASES-DE-DADES/wiki/Tema-01.-Introducci%C3%B3-a-les-bases-de-dades-i-sistemes-gestors-de-bases-de-dades-(SGBD)).     
 
 Contenen una de les sentències següents:
 + Conjunt de sentències DML que decideixen un canvi consistent sobre les dades. (Llenguatge de modificació de dades INSERT/UPDATE/DELETE)     
