@@ -970,7 +970,7 @@ Podem utilitzar les funcions **AVG** i **SUM** per obtenir la mitjana o la suma 
 Posem utilitzar les funcions **MIN** i **MAX** per obtenir els valors mínim i màxim amb qualsevol tipus de dades (text, numèriques o dates).    
 > Exemple: Obtenim la data de contractació dels treballadors més antic i més nou del departament 8  
 > ```sql     
-> SELECT AVG(salary), SUM(salary)
+> SELECT MIN(hire_date), MAX(hire_date)
 > FROM	employees
 > WHERE	department_id = 8;
 > ```     
