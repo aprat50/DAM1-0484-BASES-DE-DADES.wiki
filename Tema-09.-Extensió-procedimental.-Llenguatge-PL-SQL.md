@@ -251,7 +251,7 @@ Com en la majoria de llenguatges de programació, PL/pgSQL també ens ofereix di
 > declare
 >    n integer:= 10;
 >    fib integer := 0;
->    counter int> eger := 0 ; 
+>    counter integer := 0 ; 
 >    i integer := 0 ; 
 >    j integer := 1 ;
 > begin
