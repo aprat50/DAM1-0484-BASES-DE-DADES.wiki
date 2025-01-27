@@ -1050,6 +1050,7 @@ Per agrupar dades utilitzarem la clàusula **GROUP BY**:
 La columna referència per GROUP BY no és obligatori que estigui a la clàusula SELECT. 
 
 > Exemple: Consulta d'agrupació utilitzant més d'una columna
+> ```sql
 > SELECT department_id, job_id, ROUND(AVG(salary),2) Mitjana
 > FROM   employees
 > GROUP BY department_id, job_id
