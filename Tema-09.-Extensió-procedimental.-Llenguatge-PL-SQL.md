@@ -745,9 +745,9 @@ Disparadors **d'instrucció**: El cos del trigger s’executa una única vegada 
 
 Disparadors **de fila**: El codi s’executa una vegada per cada fila afectada per l’esdeveniment. Per exemple, si una instrucció UPDATE que activa un trigger i aquest UPDATE actualitza 10 files si el trigger és de fila llavors s’executa una vegada per cada fila.   
 
-> Exemple: Us de trigger de fila
-> 1. Crearem la funció de trigger.
-> <img src="https://github.com/user-attachments/assets/d93f1b17-3895-4b34-858f-6c582b2fe055" width="500">  
+> Exemple: Us de trigger de fila     
+> 1. Crearem la funció de trigger.    
+> <img src="https://github.com/user-attachments/assets/d93f1b17-3895-4b34-858f-6c582b2fe055" width="500">    
 > ```    
 > CREATE OR REPLACE FUNCTION log_last_name_changes()
 >   RETURNS TRIGGER 
