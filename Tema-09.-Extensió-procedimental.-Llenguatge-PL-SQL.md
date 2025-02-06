@@ -748,7 +748,8 @@ Disparadors **de fila**: El codi s’executa una vegada per cada fila afectada p
 > Exemple: Us de trigger de fila     
 > 1. Crearem la funció de trigger.    
 > <img src="https://github.com/user-attachments/assets/d93f1b17-3895-4b34-858f-6c582b2fe055" width="500">    
-> ```    
+>    
+> ```sql    
 > CREATE OR REPLACE FUNCTION log_last_name_changes()
 >   RETURNS TRIGGER 
 >   LANGUAGE PLPGSQL
@@ -766,7 +767,8 @@ Les funcions que retornen un trigger reben dades del propi entorn que les ha cri
 
 > 2. Crearem el trigger i l'associarem a la funció.    
 > <img src="https://github.com/user-attachments/assets/53bc38c7-a8b4-4233-a76c-e62c99f984d8" width="500">    
-> ```    
+>       
+> ```sql   
 > CREATE TRIGGER last_name_changes
 >   BEFORE UPDATE
 >   ON employees
@@ -775,7 +777,8 @@ Les funcions que retornen un trigger reben dades del propi entorn que les ha cri
 > ```     
 
 > Exemple: Us de trigger d'instrucció 
-> Abans de crear el trigger crearem una nova taula anomenada 'auditoria_depts':
+> Abans de crear el trigger crearem una nova taula anomenada 'auditoria_depts':      
+>    
 > ```sql   
 > CREATE TABLE auditoria_depts (
 >    usuari    varchar(50),
