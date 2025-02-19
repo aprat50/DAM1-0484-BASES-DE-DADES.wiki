@@ -133,7 +133,7 @@ Algunes comandes interessants:
 > 
 > <img src="https://github.com/user-attachments/assets/791ac0a9-3f21-4816-bbd0-49b03818fdde" width="600">   
 
-**db.<collection_name>.find(): Cerca tots els documents de la col·lecció <collection_name>     
+**db.<collection_name>.find()**: Cerca tots els documents de la col·lecció <collection_name>     
 
 > Exemple: Obtenir tots els documents de la col·lecció 'autors' de la base de dades 'biblioteca'    
 > 
